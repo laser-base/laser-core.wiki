@@ -2,7 +2,7 @@
 <img src="https://user-images.githubusercontent.com/10873335/283954768-97685a6d-7b86-4bba-a3e6-07ac22d5a2b3.png" alt="LASER logo" width="600px"/>
 </p>
 
-Welcome to the laser wiki!
+Welcome to the LASER wiki!
 
 See [here](https://github.com/InstituteforDiseaseModeling/laser/wiki/Status) for latest status.
 
