@@ -4,6 +4,6 @@
 
 Welcome to the laser wiki!
 
-See [here] for latest status.
+See [here](https://github.com/InstituteforDiseaseModeling/laser/wiki/Status) for latest status.
 
 > Superficial simplicity isn’t the goal of design. Some things are, by nature, complex. In such cases, you should aim for clarity rather than “simplicity.” Users will be better served if you strive to make complex systems more understandable and learnable than simply simple.
