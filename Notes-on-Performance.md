@@ -18,7 +18,7 @@ PyCUDA provides access to CUDA's PRNG primitives, but, on their own, these are n
 
 # [Taichi](https://www.taichi-lang.org/)
 
-Taichi appears to have a great advantage of transparently switching between compiling for CPU, CUDA, and Metal (Apple SIMD API). However, Taichi also seems to have even less support for PRNGs than PyCUDA. It is not clear yet how to share PRNG state for a set of agents in Taichi.
+Taichi appears to have a great advantage of transparently switching between compiling for CPU, CUDA, and Metal (Apple SIMD API). 
 
 # Examples
 
