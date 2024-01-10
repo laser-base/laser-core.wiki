@@ -20,6 +20,21 @@ PyCUDA provides access to CUDA's PRNG primitives, but, on their own, these are n
 
 Taichi appears to have a great advantage of transparently switching between compiling for CPU, CUDA, and Metal (Apple SIMD API). 
 
+# Other
+
+## C/C++
+
+## [Rust](https://www.rust-lang.org/)
+
+- Extending Python with Rust
+  - [Maturin](https://www.maturin.rs/)
+  - [PyO3](https://github.com/PyO3/pyo3)
+  - [rust-numpy](https://github.com/PyO3/rust-numpy)
+
+## [Julia](https://julialang.org/)
+
+[Julia Interoperability](https://www.juliawiki.com/wiki/Interoperability)
+
 # Examples
 
 - All numbers below are from an Apple MacBook Pro with Apple M1 Max Silicon and 32GB of RAM.
