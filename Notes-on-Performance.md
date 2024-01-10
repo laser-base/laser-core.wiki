@@ -26,6 +26,13 @@ Taichi appears to have a great advantage of transparently switching between comp
 - Reading a random sine value from the results come from my C++ days where the compiler would optimize all the computation away if the results were not used.
 - We run each function once before timing to make sure all code is already JITted.
 
+|TLDR|2x10<sup>8</sup> elements|Speed Up|
+|----|-------------------------|:------:|
+|NumPy|1.8670 seconds|1x|
+|Numba|1.5907 seconds|~1.2x|
+|Numba optimized|0.2674 seconds|~7x|
+|Taichi|0.0206 seconds|~90x|
+
 ```python
 import time
 import numpy as np
