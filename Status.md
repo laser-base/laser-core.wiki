@@ -1,3 +1,56 @@
+## 2024-01-22
+
+- JB: [SQL with Polars](https://github.com/jonathanhhb/laser/blob/sql_experiments/sql_modeling/src/sir_sql_polars.py) model implementation
+- JB: Investigated EULAs (Epidemiologically Uninteresting Light Agents) in his models.
+- JB: Implemented equivalent models in SQL/Polars/NumPy
+- JB: Looked at Python implementation with performance sensitive functions calling out to compiled C.
+- JB: Working on models with vital dynamics.
+- JB: Looking at priority queues for scheduled events, e.g. RI for individuals.
+- KR: Implemented [Julia versions of SIR and SEIR models](https://github.com/krosenfeld-IDM/laser/tree/0e6386070ccd06a1be7c87c2310407c51972ad6c/julia)
+- KR: Identified bug in CL's SIR model. CL fixed and verified fix.
+- KR: Started [LASER technology comparison repository](https://github.com/krosenfeld-IDM/laser-technology-comparison)
+- KM: Started document on standard modeling scenario for comparison purposes (implementation and performance)
+- KM: Reviewed earlier work on potential for measles eradication in Nigeria
+- CL: Wrote up [notes on Performance](https://github.com/InstituteforDiseaseModeling/laser/wiki/Notes-on-Performance)
+- CL: Got spatial SEIR (Nigeria) working on Taichi. Taichi implementation worked unchanged on Windows w/CUDA and with one minor change on Ubuntu w/CUDA.
+- CL: Took a stab at a Julia implementation of SEIR - didn't get impressive performance. Need to look at multi-threading and GPU computing with Julia.
+
+### Discussion Points
+
+- scientific validation tests
+- [Clinton's list of ABM tools](https://wiki.idmod.org/display/~ccollins@idmod.org/Open-source+modeling+frameworks+and+tools)
+- technology assessment axes:
+  - performance on one or more common scenarios
+  - ease of development
+  - ease of use/ramp-up
+  - other?
+    - comprehensibility
+    - scalability
+    - AI readiness?
+
+### LASER Team Meeting Summary
+
+The meeting transcript you provided is from a weekly team meeting of the LASER Core team, dated January 17, 2024. Here is a high-level summary:
+
+1. **Technology Evaluation and Decision-Making**: The team discusses evaluating and choosing technologies for their projects. There is an emphasis on conducting direct comparisons and performance tests between different technologies. Kevin McCarthy highlights the need for careful decision-making and suggests assembling a set of performance tests for direct comparison between technologies.
+
+2. **Experiences with Various Technologies**: Team members share their experiences with different technologies, particularly Python and its various libraries like NumPy and Numba. There's a discussion about the feasibility of running models on CPUs and the successful use of Apple Silicon for specific tasks. 
+
+3. **Consideration of Julia Language**: Julia is considered as a potential technology choice. Katherine Rosenfeld expresses optimism about Julia, citing its speed and the evolving ecosystem. However, there are concerns about the learning curve associated with new languages and technologies, especially given the team's existing expertise in Python.
+
+4. **Debate Over Technology Adoption**: The discussion includes the challenges of convincing people to adopt new technologies or programming languages. They discuss the difficulty in shifting from established methods to new ones, even when the new methods might be more efficient or powerful.
+
+5. **Integration of AI and Machine Learning**: There's a segment where the role of AI and machine learning in their work is discussed. They consider how AI might assist in model development and configurations, potentially bridging skill gaps.
+
+6. **Practical Applications and Future Plans**: The team discusses practical applications of their work, including running different models and simulations. They explore the idea of integrating AI more deeply into their toolset and consider how to make their technology choices more data-driven.
+
+7. **Collaboration and Sharing of Expertise**: Throughout the meeting, there is a strong emphasis on collaboration, sharing of expertise, and learning from each other. The team members are encouraged to contribute their knowledge and perspectives to the decision-making process.
+
+The meeting reflects a thoughtful and collaborative approach to technology decision-making, with a focus on performance, user experience, scalability, and the potential for integrating advanced technologies like AI.
+
+
+
+
 ## 2024-01-05
 
 * Several meetings between various team members, Kevin, Katherine, Jonathan, and Christopher since the IDM retreat and foundation week.
