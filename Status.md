@@ -29,7 +29,7 @@
 - What is the upper limit on size required for IDM needs? ~200M agents (Nigeria, Pakistan) ~1.4B agents (Africa, India, China)?
 - Most scenarios have large “epidemiologically uninteresting” cohorts (post-exposure or vaccination, pre-debut for STIs, inactive-TB, etc.). What’s the design of cohorts to enable quicker compute and lower memory requirements?
 - If the community or node implementation is pluggable, would it be useful to have compartmental model nodes or something like a neuronal network (not _neural_ network) with activation (infection) thresholds and refractory periods (delay until subsequent re-infection is possible)?
- 
+- Kevin starting a document for us to collectively lay out technology decision-making process - defining specific test scenarios for performance comparisons across technologies, plus other non-perf considerations (ease of use, ease of dev, community, ...)
 ----
 
 - Visualization is still an open question. Some options:
