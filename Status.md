@@ -1,3 +1,90 @@
+## 2024-02-02
+
+- all: iterating on LASER language/technology decision criteria document
+  - scenario proposals:
+    - Measles in England and Wales 1944-1964
+    - Multi-Node SEIR with a Part II of adding a [re-infected individuals feature](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3724053/)
+    - Single Node SIR
+  - still iterating on how to assess "approachability" of various languages and implementations
+  - some additional considerations, among others:
+    - availability of or ease of setting up development and modeling environments, e.g. notebook environments or GitHub codespaces
+    - AI assistance for model implementation (new features)
+    - [AI assistance for model development](https://wiki.idmod.org/display/~jproctor@idmod.org/Teaching+GPT+to+build+and+run+a+disease+model) (composing features into a model and parameterizing simulations)
+
+### January 24th Team Meeting
+
+> The meeting transcript from January 24, 2024, primarily involved discussions among the LASER Core team members, Kevin McCarthy, Katherine Rosenfeld, and others (Jonathan Bloedow and Christopher Lorton), focusing on various technical aspects of disease modeling and simulations.
+> 
+> Key points discussed include:
+> 
+> 1. **Collaboration and Feedback from Other Teams:** Kevin McCarthy mentioned reaching out to Jillian from the Cholera team and attending a malaria meeting to gather additional features for simulations. He also discussed getting feedback from the polio team, specifically from Steve [Kroiss], who emphasized the need for incorporating features like seasonality in transmission, migration, and a method for handling viral evolution.
+> 
+> 2. **Cohort Modeling and Distribution:** There was a detailed discussion on cohort modeling and distributions, particularly in the context of epidemiologically "uninteresting" agents. The idea was to simplify simulations by grouping these agents and potentially reactivating them if they become relevant again.
+> 
+> 3. **Use of Different Technologies and Languages:** The team discussed the importance of using idiomatic code in different programming languages (like Julia, MATLAB, Lisp) to implement common algorithms for the simulations.
+> 
+> 4. **Scenario Definition and Performance Benchmarking:** Katherine Rosenfeld emphasized the need for defining scenarios for disease modeling, which would help in benchmarking performance across different technologies. She suggested creating detailed scenarios that include reactive interventions and other specific agent behaviors.
+> 
+> 5. **Handling of Epidemiologically Interesting Agents:** The discussion delved into the technicalities of managing agents in simulations, particularly those that might become interesting again due to factors like waning immunity. Various approaches to modeling these agents were discussed.
+> 
+> 6. **Next Steps and Asynchronous Work:** The team concluded with a plan for asynchronous follow-up, particularly on defining scenarios for simulations. Katherine Rosenfeld highlighted the importance of considering emergent phenomena and how they might be incorporated into the models.
+> 
+> In summary, the meeting focused on technical discussions about disease modeling, with a particular emphasis on how to efficiently manage different types of agents in simulations, the use of various programming languages and technologies, and the need for defining clear scenarios for benchmarking performance. The next steps involve further asynchronous collaboration to refine these ideas and integrate them into their modeling platform.
+
+### January 31st Team Meeting
+
+> - bitpacking - Katherine
+>   - manipulating packed bits - hassle vs. payoff
+>   - can we get all an agent's data into a tractable number of bits (32? 64?)
+>   - expectations for performance gains
+>   - link to [Katherine's experiment](https://github.com/krosenfeld-IDM/laser/tree/bitpacker/bitpacker) showing a nice way to interact with packed data
+> - Jillian's comments on modeling cholera
+>   - age and immune state
+>   - lots of subpopulations
+>   - cholera outbreaks look different - sporadic and localized
+>   - surveillance and reactive interventions are necessary features for a model
+>   - ¿Do we plan to integrate calibration into LASER or use an existing tool?
+> - feedback from the Malaria team
+>   - not many scenarios that don't need heavy agent/heavy pathogen
+>   - EMOD vector is their light model (includes genetics)
+>   - maybe some of Prashanth's scenarios with vector migration and pathogen genetics could be LASER scenarios
+> - feedback from Steve on polio:
+>   - need seasonally adjusted R<sub>0</sub>
+>   - need migration
+>   - need some viral evolution with changing R<sub>0</sub>/evolution tracking (more than Kevin's age adjusted transmissibility?)
+>   - PolioSim has no spatial component. Which is easier - making PolioSim spatial or implementing polio in LASER?
+> - feedback from Hil on polio:
+>   - preferential mixing
+>   - multiple strain transmission
+>   - more complex immuno-infection model (not just SIR but an immune state that maps onto your infectiousness)
+
+
+
+### Additional Activities
+
+- CL: Created issues in the LASER GitHub repository for investigating existing, alternative ABM tools. Addressing those issues is dependent on finishing the technology decision criteria document.
+- CL & JB: worked on adding births and deaths to prototype models to support endemicity and start seeing periodic propagation beyond CCS nodes
+- JB: diving into efficient EULA handling
+- CL: took a quick, initial look at using OpenMP in JB's C extensions. First results were unimpressive.
+- all: nothing formalized yet but looking at SQL -> Pandas/Polars -> NumPy -> NumPy + Numba | NumPy + C implementations with the expectation that SQL and Pandas/Polars models are more approachable and easier to validate. Other implementations would build on the validated code to improve performance and still pass tests.
+- KR: [Wiki post on LLMs for learning and using software packages](https://wiki.idmod.org/pages/viewpage.action?pageId=226852906)
+- all: testing philosophy and the pros and cons of bit-identical test outputs vs. statistical tests
+- CL: working on a vectorized implementation with vital dynamics _and_ keeping agents in the same state, e.g., susceptible or infectious, in contiguous entries of the vectorized data structures. [code](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/well-mixed-abc/proto/consolidate.py) [Vector Consolidation.pptx](https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/well-mixed-abc/proto)
+- CL: learned a little about the required S/N fraction for endemic transmission
+- all: [GEOMED 2024](https://www.uhasselt.be/en/events-en/2023-2024/geomed2024) "GEOMED is an international, interdisciplinary conference on spatial statistics, geographical epidemiology and public health. The GEOMED conference is held every 2 years since 1997, and brings together researchers from different disciplines: statisticians, geographers, epidemiologists, computer scientists and public health professionals."
+- JB: exploring how to address non-disease mortality in EULAs if EULAs are consolidated into a few or just one agent with large MCW.
+- JB: exploring KM's idea about putting EULAs in a separate table (SQL)
+- all: ¿What should the LASER team bring to the IDM symposium in October? ¿What should the team try to get from participants about their approaches and challenges?
+- KM to CL: comments about wavelets and spatial modeling are more about analysis tools than features expected in a spatial model. Waves/periodicity/etc. should be emergent properties of a sufficiently accurate model (features/population/connectivity/etc.).
+- all: discussing approach to initial/input population
+  - pre-processing tools
+    - challenges here with joint distributions etc.
+  - burn-in
+  - other?
+- JB: propose a test scenario of NxM independent communities with size varying along one dimension and birthrate varying along another. Our models should show relationship between those two values and CCS (endemicity).
+- KR: Sent around the E&W data. We need to coordinate on her EMOD model and expectations. Is the EMOD model the standard for out technology decision scenario?
+- KR & CL: some low-level experiments with bitpacking and processing different sized data 8-bit/16-bit/32-bit/64-bit (simple NumPy `sum()` of array of 8-bit values is _slower_ than `sum()` of array of same count of 64-bit values).
+
 ## 2024-01-22
 
 - JB: [SQL with Polars](https://github.com/jonathanhhb/laser/blob/sql_experiments/sql_modeling/src/sir_sql_polars.py) model implementation
