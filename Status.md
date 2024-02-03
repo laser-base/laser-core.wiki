@@ -67,7 +67,6 @@
 - JB: diving into efficient EULA handling
 - CL: took a quick, initial look at using OpenMP in JB's C extensions. First results were unimpressive.
 - all: nothing formalized yet but looking at SQL -> Pandas/Polars -> NumPy -> NumPy + Numba | NumPy + C implementations with the expectation that SQL and Pandas/Polars models are more approachable and easier to validate. Other implementations would build on the validated code to improve performance and still pass tests.
-- KR: Also looking at Julia
 - KR: [Wiki post on LLMs for learning and using software packages](https://wiki.idmod.org/pages/viewpage.action?pageId=226852906)
 - all: testing philosophy and the pros and cons of bit-identical test outputs vs. statistical tests
 - CL: working on a vectorized implementation with vital dynamics _and_ keeping agents in the same state, e.g., susceptible or infectious, in contiguous entries of the vectorized data structures. [code](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/well-mixed-abc/proto/consolidate.py) [Vector Consolidation.pptx](https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/well-mixed-abc/proto)
