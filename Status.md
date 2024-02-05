@@ -10,6 +10,7 @@
     - availability of or ease of setting up development and modeling environments, e.g. notebook environments or GitHub codespaces
     - AI assistance for model implementation (new features)
     - [AI assistance for model development](https://wiki.idmod.org/display/~jproctor@idmod.org/Teaching+GPT+to+build+and+run+a+disease+model) (composing features into a model and parameterizing simulations)
+- Jonathan: I'm wrapping up an exploration of various ways of doing the EULA modeling, including downsampling with weights, and moving them into a separate fully sampled population, including putting that population into an on-disk database. Also exploring doing this a way that is abstracted enough to be reusable across (Python) modeling design choices. Added make-based pipeline for splitting the population to 2 -- modeled pop and eula pop -- as a pre-modeling step. These eula design details impact births and deaths and can't really be evaluated without fertility and mortality being in place.
 
 ### January 24th Team Meeting
 
