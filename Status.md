@@ -66,7 +66,7 @@
 - CL & JB: worked on adding births and deaths to prototype models to support endemicity and start seeing periodic propagation beyond CCS nodes
 - JB: diving into efficient EULA handling
 - CL: took a quick, initial look at using OpenMP in JB's C extensions. First results were unimpressive.
-- all: nothing formalized yet but looking at SQL -> Pandas/Polars -> NumPy -> NumPy + Numba | NumPy + C implementations with the expectation that SQL and Pandas/Polars models are more approachable and easier to validate. Other implementations would build on the validated code to improve performance and still pass tests.
+- CL/JB/KM: nothing formalized yet but looking at SQL -> Pandas/Polars -> NumPy -> NumPy + Numba | NumPy + C implementations with the expectation that SQL and Pandas/Polars models are more approachable and easier to validate. Other implementations would build on the validated code to improve performance and still pass tests.
 - KR: [Wiki post on LLMs for learning and using software packages](https://wiki.idmod.org/pages/viewpage.action?pageId=226852906)
 - all: testing philosophy and the pros and cons of bit-identical test outputs vs. statistical tests
 - CL: working on a vectorized implementation with vital dynamics _and_ keeping agents in the same state, e.g., susceptible or infectious, in contiguous entries of the vectorized data structures. [code](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/well-mixed-abc/proto/consolidate.py) [Vector Consolidation.pptx](https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/well-mixed-abc/proto)
@@ -84,6 +84,8 @@
 - JB: propose a test scenario of NxM independent communities with size varying along one dimension and birthrate varying along another. Our models should show relationship between those two values and CCS (endemicity).
 - KR: Sent around the E&W data. We need to coordinate on her EMOD model and expectations. Is the EMOD model the standard for out technology decision scenario?
 - KR & CL: some low-level experiments with bitpacking and processing different sized data 8-bit/16-bit/32-bit/64-bit (simple NumPy `sum()` of array of 8-bit values is _slower_ than `sum()` of array of same count of 64-bit values).
+- KR: Microbenchmarking examples on tasks like [array manipulation](https://wiki.idmod.org/display/~krosenfeld@idmod.org/Array+operations) and [priority queues](https://wiki.idmod.org/display/~krosenfeld@idmod.org/Priority+queues).
+- KR: Setup an example [github codespace for julia](https://github.com/krosenfeld-IDM/julia_codespace)
 
 ## 2024-01-22
 
