@@ -18,6 +18,10 @@
 
 "Julia is a high-level, general-purpose dynamic programming language, most commonly used for numerical analysis and computational science."
 
+### MCW
+
+- Monte Carlo weight: "a factor that adjusts the probability of an event or outcome in a simulation." Generally, a property of an agent who represents multiple agents with the same properties.
+
 ### [Numba](https://numba.readthedocs.io/en/stable/index.html)
 
 "Numba is a just-in-time compiler for Python that works best on code that uses NumPy arrays and functions, and loops."
