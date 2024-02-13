@@ -34,6 +34,18 @@
 
 "PyCUDA gives you easy, Pythonic access to Nvidia’s CUDA parallel computation API."
 
+### RI
+
+**R**outine **I**mmunization of children on a standard schedule by age.
+
+### SES
+
+**S**ocio-**E**conomic **S**tatus - roll-up of factors which could affect participation in RI or SIAs.
+
+### SIA
+
+**S**upplemental **I**mmunization **A**ctivity - additional vaccination campaigns intended to address children who missed their RI vaccinations.
+
 ### SIR
 
 [**S**usceptible - **I**nfectious - **R**ecovered (**R**emoved) model](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology#The_SIR_model)
