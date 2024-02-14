@@ -1,3 +1,57 @@
+## 2024-02-16
+
+- [Decision Dependencies Graph](https://github.com/InstituteforDiseaseModeling/laser/wiki/LASER-Decision-Dependencies)
+- [Required Features Table](https://github.com/InstituteforDiseaseModeling/laser/wiki/Required-Model-Features)
+- [LASER Language/Technology Decision Criteria Document](https://bmgf-my.sharepoint.com/:w:/g/personal/kevin_mccarthy_gatesfoundation_org/EdtEcUDGQJxOm1T19uoWrNUBJ5v7O1gv0aOO5PsBDpEt3g?e=bZZ6MP)
+
+### Investigations
+
+- CL: agent consolidation by groups [PowerPoint](https://bmgf-my.sharepoint.com/:p:/g/personal/christopher_lorton_gatesfoundation_org/ESaXju0u5-1Omoafs7BQa_ABginRk3dUe5IQwA5oicnY-Q?e=YiEWg6) [code](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/well-mixed-abc/proto/consolidate.py)
+- JB: moving EULA populations to a separate table/data structure
+- KR: looked into 8-bit vs. 64-bit operations after the previous bit packing conversation. Write-up [here](https://wiki.idmod.org/pages/viewpage.action?spaceKey=~krosenfeld@idmod.org&title=Array+operations).
+- CL: started on a more accessible version of England & Wales measles data along with pre-calculated distance between population centers (the expensive part of gravity model calculations)
+- JB: started looking into the [GAMA Platform](https://gama-platform.org/)
+- KM: spoke with Alex about agricultural modeling and required model features:
+
+> The smaller scale model is agent based:
+> - currently I’m simulating a field worth of agents (about 6k), but with a more efficient model it might be nice to simulate a village worth of plants
+> - Agent properties - viral titre, level of symptom expression. They both increase at set rates and are represented/updated in a similar way to what you mention.
+> - spatial homogeneity in terms of agent spacing and variety (which would impact things like susceptibility) 
+> - The important longer term temporal dynamics are changes in infection level and the spatial distribution of infection between years after replanting
+> - Additionally: there’s an explicit vector layer, explicit simulation of surveys, simulation of several management interventions which involve removing agents based on symptom expression/replacing random agents with uninfected agents/selecting agents based on symptom expression to use for replanting the field
+> - There is a dispersal kernel for vector movement, and when vectors move from infected to uninfected plants, the probability of a new infection is dependent on the viral titre of the infected plant.
+> 
+> The larger scale model is not agent based:
+> - The scale is all of SSA divided into roughly 1km cells
+> - The only agent properties tracked are the proportion of a cell that is susceptible/infected/removed at each time step
+> - Spatial heterogeneity comes from a raster for host density and a separate raster for vector density
+> - The interventions included are trade restrictions, clean seed introduction, and mass culling
+> - Infection spread is controlled by a dispersal kernel that is dependent on host and vector density
+
+### February 7th Team Meeting
+
+> - Kevin McCarthy emphasized the need for a decision criteria document to guide technology selection and its timeline.
+> - The team discussed the balance between exploring new technologies and the necessity to make timely decisions.
+> - There was a concern about the potential risk of limiting technology options prematurely.
+> - Consideration of whether to attend an upcoming conference as learners or presenters, with an upcoming deadline for presentation submissions.
+> - Stressed the significance of properly scoping problems before coding and the potential requirement to present prototypes to management.
+> - Plans were made to continue discussions on the conference participation and presentation opportunities through the team's communication channel.
+
+### February 8th Team Meeting
+
+> The transcript outlines a detailed discussion on modeling strategies for a population, focusing on handling non-epidemic individuals (EULAs) in simulations. Key points include:
+> 
+> - Experimentation with down sampling EULAs to manage computational load, including various methods for representing these individuals in the model.
+> - Consideration of maintaining accurate demographic information, such as age and mortality rates, despite aggregation techniques.
+> - Discussion on the pros and cons of separating EULA individuals into different data structures or tables for more efficient computation and analysis.
+> - Acknowledgment of the complexity added by having multiple ways to handle population data, with a focus on finding a balance between model accuracy and performance.
+> 
+> This conversation highlights the team's efforts to optimize their modeling approach while preserving the integrity and usability of their data.
+
+### February 15th Team Meeting
+
+(Coming soon to a wiki page near you.)
+
 ## 2024-02-02
 
 - all: iterating on LASER language/technology decision criteria document
@@ -10,7 +64,7 @@
     - availability of or ease of setting up development and modeling environments, e.g. notebook environments or GitHub codespaces
     - AI assistance for model implementation (new features)
     - [AI assistance for model development](https://wiki.idmod.org/display/~jproctor@idmod.org/Teaching+GPT+to+build+and+run+a+disease+model) (composing features into a model and parameterizing simulations)
-- Jonathan: I'm wrapping up an exploration of various ways of doing the EULA modeling, including downsampling with weights, and moving them into a separate fully sampled population, including putting that population into an on-disk database. Also exploring doing this a way that is abstracted enough to be reusable across (Python) modeling design choices. Added make-based pipeline for splitting the population to 2 -- modeled pop and eula pop -- as a pre-modeling step. These eula design details impact births and deaths and can't really be evaluated without fertility and mortality being in place.
+- Jonathan: I'm wrapping up an exploration of various ways of doing the EULA modeling, including downsampling with weights, and moving them into a separate fully sampled population, including putting that population into an on-disk database. Also exploring doing this a way that is abstracted enough to be reusable across (Python) modeling design choices. Added make-based pipeline for splitting the population to 2 -- modeled pop and EULA pop -- as a pre-modeling step. These EULA design details impact births and deaths and can't really be evaluated without fertility and mortality being in place.
 
 ### January 24th Team Meeting
 
@@ -34,7 +88,7 @@
 
 ### January 31st Team Meeting
 
-> - bitpacking - Katherine
+> - bit packing - Katherine
 >   - manipulating packed bits - hassle vs. payoff
 >   - can we get all an agent's data into a tractable number of bits (32? 64?)
 >   - expectations for performance gains
@@ -59,8 +113,6 @@
 >   - multiple strain transmission
 >   - more complex immuno-infection model (not just SIR but an immune state that maps onto your infectiousness)
 
-
-
 ### Additional Activities
 
 - CL: Created issues in the LASER GitHub repository for investigating existing, alternative ABM tools. Addressing those issues is dependent on finishing the technology decision criteria document.
@@ -84,9 +136,9 @@
   - other?
 - JB: propose a test scenario of NxM independent communities with size varying along one dimension and birthrate varying along another. Our models should show relationship between those two values and CCS (endemicity).
 - KR: Sent around the E&W data. We need to coordinate on her EMOD model and expectations. Is the EMOD model the standard for out technology decision scenario?
-- KR & CL: some low-level experiments with bitpacking and processing different sized data 8-bit/16-bit/32-bit/64-bit (simple NumPy `sum()` of array of 8-bit values is _slower_ than `sum()` of array of same count of 64-bit values).
+- KR & CL: some low-level experiments with bit packing and processing different sized data 8-bit/16-bit/32-bit/64-bit (simple NumPy `sum()` of array of 8-bit values is _slower_ than `sum()` of array of same count of 64-bit values).
 - KR: Microbenchmarking examples on tasks like [array manipulation](https://wiki.idmod.org/display/~krosenfeld@idmod.org/Array+operations) and [priority queues](https://wiki.idmod.org/display/~krosenfeld@idmod.org/Priority+queues).
-- KR: Setup an example [github codespace for julia](https://github.com/krosenfeld-IDM/julia_codespace)
+- KR: Setup an example [GitHub codespace for Julia](https://github.com/krosenfeld-IDM/julia_codespace)
 
 ## 2024-01-22
 
@@ -146,7 +198,7 @@ The meeting reflects a thoughtful and collaborative approach to technology decis
 * Several meetings between various team members, Kevin, Katherine, Jonathan, and Christopher since the IDM retreat and foundation week.
 - GitHub repository seeded with template for a Python library (no code at this time on the main branch): [InstituteforDiseaseModeling/laser: Light Agent Spatial modeling for ERadication (github.com)](https://github.com/instituteforDiseaseModeling/laser)
 - Christopher testing out some [Numpy](https://numpy.org/)+[Numba](https://numba.pydata.org/) technology to see what is possible on reasonably current laptops. SIR, SEIR, and Spatial SEIR models in the `well-mixed-abc` branch: [laser/tests at clorton/well-mixed-abc · InstituteforDiseaseModeling/laser (github.com)](https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/well-mixed-abc/tests)
-- Jonathan has been doing some detailed explorations and experiments on "dataframe-based" light-agent-spatial models, comparing and contrasting functionally equivalent implementations in [SQL(ite)](https://www.sqlite.org/index.html), [Polars](https://pola.rs/), and numpy. Getting performance metrics at various different scales between populations of 10<sup>6</sup> and 10<sup>8</sup>. Everything spatial, where spatial always means "agent has a node attribute". Also been ramping up on numba including numba.cuda. : [laser/sql_modeling at sql_experiments · jonathanhhb/laser (github.com)](https://github.com/jonathanhhb/laser/tree/sql_experiments/sql_modeling)
+- Jonathan has been doing some detailed explorations and experiments on "dataframe-based" light-agent-spatial models, comparing and contrasting functionally equivalent implementations in [SQL(ite)](https://www.sqlite.org/index.html), [Polars](https://pola.rs/), and NumPy. Getting performance metrics at various different scales between populations of 10<sup>6</sup> and 10<sup>8</sup>. Everything spatial, where spatial always means "agent has a node attribute". Also been ramping up on Numba including numba.cuda. : [laser/sql_modeling at sql_experiments · jonathanhhb/laser (github.com)](https://github.com/jonathanhhb/laser/tree/sql_experiments/sql_modeling)
 - As a first test for scientific validation, Katherine took a look at reproducing the [Kermack-McKendrick](https://en.wikipedia.org/wiki/Kermack%E2%80%93McKendrick_theory) result for the size of an outbreak in a fully susceptible population.  In the SIR model, the final attack fraction doesn’t look quite right, see below. This is still under investigation. SEIR model appears correct.<br>
 <p align="center" width="100%"><img src="https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/d6c2754d-dccd-435d-b239-cfa33cdc52a2.png" alt="sir-attack-fraction" width="600px"/></p>
   - We know that EMOD reproduces this result (near R<sub>0</sub> of 1, conditional on an epidemic actually taking off):<br>
