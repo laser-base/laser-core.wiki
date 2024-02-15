@@ -3,6 +3,12 @@
 |**Known**|- **measles**<br>- 200M+ agents<br>- 1K+ locations<br>- age based mixing<br>- SES properties<br>- maternal antibodies<br>- RI<br>- SIAs<br>- reactive interventions<br>- seasonality|- audience<br>- scenarios<br>- required features<br>- implementation language<br>- model building language<br>- user language(s)<br>- performance requirements<br>- hardware requirements<br>- cohort algorithms<br>- community implementations<br>- mathematical approaches<br>- transmission algorithms<br>- implementation algorithms<br>- file formats<br>- visualization choices<br>- suitable 3rd party ABM tools|
 |**Unknown**|N/A|?|
 
+**_Goal_**: Reduce the number of `Known Unknowns` (top right) by moving them into the `Known Knowns` quadrant (top left).
+
+TBD: How do we assess the size of the `Unknown Unknowns` quadrant (bottom right)?
+
+Q: Is the size of the `Unknown Knowns` quadrant (bottom left) important?
+
 ```mermaid
 ---
 title: "Decision Dependencies"
@@ -11,46 +17,53 @@ title: "Decision Dependencies"
 flowchart
 
     A(((desired audiences)))
-    CA((cohort algorithms))
-    CI((community</br>implementations))
-    F((req features))
-    FF((file formats))
-    HW((hardware reqs))
-    IA((implementation</br>algorithms))
-    IL((implementation</br>language choice))
-    MA((mathematical approaches))
-    MDL((model development</br>language choice))
-    P(((performance reqs)))
-    S(((desired scenarios)))
-    TA((transmission algorithms))
-    UFL((user-facing language</br>choices))
-    VIS((visualization</br>choices))
+    CA[[cohort algorithms]]
+    CI[[community</br>implementations]]
+    F[(req features)]
+    FF{{file formats}}
+    HW[hardware reqs]
+    IA[[implementation</br>algorithms]]
+    IL[\implementation</br>language choice/]
+    MA[[mathematical approaches]]
+    MDL[\model development</br>language choice/]
+    P{performance reqs}
+    S[(desired scenarios)]
+    TA[[transmission algorithms]]
+    UFL[\user-facing language</br>choices/]
+    VIS[\visualization</br>choices/]
 
-    A -->|target audience constrains</br>h/w choices| HW
-    A -->|target audience expectations may</br>inform implementation language choice| IL
-    A -->|target modelers informs</br>model development language choice| MDL
-    A -->|informs scenarios| S
-    A -->|target model users informs</br>user-facing language choice| UFL
-    A -->|may inform visualization choices| VIS
+    A <--> HW
+    A --> IL
+    A --> MDL
+    A <--> S
+    A --> UFL
+    A --> VIS
 
-    F -->|req features constrain</br>perf expectations| P
+    F <--> P
+    F --> TA
 
-    HW -->|informs implementation</br>language choice| IL
-    HW -->|h/w choices constrain</br>accessible audience| A
+    HW --> IL
 
-    IL -->|informs supported file formats| FF
+    IL --> FF
 
-    MA -->|inform implementation approaches| IA
+    MA --> IA
 
-    P -->|perf goals inform need</br>for cohort algorithms| CA
-    P -->|perf goals may inform</br>community implementations| CI
-    P -->|perf goals may constrain</br> available features| F
-    P -->|informs h/w reqs| HW
-    P -->|perf goals inform need</br>for implementation algorithms| IA
-    P -->|perf goals inform need</br>for mathematical approaches| MA
-    P -->|perf goals inform need</br>for transmission algorithms| TA
+    P --> CA
+    P --> CI
+    P --> HW
+    P --> IA
+    P --> MA
+    P --> TA
 
-    S -->|scenario expectations</br>inform target audience| A
-    S -->|inform req features| F
-    S -->|inform perf expectations| P
+    S --> F
+    S --> P
+
+    %% style examples
+    %% style FF fill:#f9f;
+    %% classDef bigFont font-size:16pt;
+    %% class HW bigFont;
+    %% create a styled class
+    classDef boldFont font-size:13pt,font-weight:bold;
+    %% apply boldFont class to A, S, and P nodes
+    class A,S,P boldFont;
 ```
