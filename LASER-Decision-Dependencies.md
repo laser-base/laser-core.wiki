@@ -1,3 +1,8 @@
+||Knowns|Unknowns|
+|:-|:-|:-|
+|**Known**|- **measles**<br>- 200M+ agents<br>- 1K+ locations<br>- age based mixing<br>- SES properties<br>- maternal antibodies<br>- RI<br>- SIAs<br>- reactive interventions<br>- seasonality|- audience<br>- scenarios<br>- required features<br>- implementation language<br>- model building language<br>- user language(s)<br>- performance requirements<br>- hardware requirements<br>- cohort algorithms<br>- community implementations<br>- mathematical approaches<br>- transmission algorithms<br>- implementation algorithms<br>- file formats<br>- visualization choices<br>- suitable 3rd party ABM tools|
+|**Unknown**|N/A|?|
+
 ```mermaid
 ---
 title: "Decision Dependencies"
