@@ -15,9 +15,11 @@ The seemingly smarter approach we prototyped a month ago used priority queue cal
 
 The "USEIRD" experiment points to another possible solution using index management. Here we know that our U's are adjacent in memory and feeding into our S's. Another thing is that we have to make sure that our modeled population (vs our EULA population) is age-ordered. In my prototypes, this was not the case previously, but was easily achieved with a modification to the upstream population creation pipeline. 
 
-Now we can have an index to our "oldest 9month old" agent, if you will. We have to find that person the first time. Then each time we call "do_RIA", we start at that index, vaccinate them (modulo node and coverage constraints), and keep decrementing our index until the age of the next agent is "less than 9 months".
+Now we can have an index to our "oldest 9month old" agent, if you will. We have to find that person the first time. We do this by initializing the index to the "max index of modeled pop", and seeking down by age. Then each time we call "do_RIA", we start at that index, vaccinate them (modulo node and coverage constraints), and keep decrementing our index until the age of the next agent is "less than 9 months". Next time the RIA function is called, assuming everyone is being aged regularly, we do the same thing over again. Rinse and repeat ad infinitum.
 
 (Note that "9 months old" is really a range from a software pov. Agents have ages in floating point precision, so we have to have some lower and upper threshold for what we're really considering to be a 9-month old.)
+
+(Also note that we can do "how-old-are-you?" via now-dob instead of updating ages all the time, but that's a separate question.)
 
 ### Results
 
