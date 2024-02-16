@@ -31,4 +31,4 @@ There are some downsides, however. It's really rather specific and pedantic. It'
 
 ## Conclusion
 
-I think we should consider this an open topic.
+I think we should consider this an open topic. We often need to have a distribution of RI timings -- it's not obvious how one would combine the index management approach with the "jitter" we want in practice so that RIA happens across a range of times. Perhaps by doing RIA every 30 days, instead of every day, and vaxxing infants who crossed the 9mo threshold during that time, we accomplish that?
