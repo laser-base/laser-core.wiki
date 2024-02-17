@@ -48,4 +48,7 @@ I'm going to continue this experiment but switch to C/C++ for the implementation
 
 In C++, the map solution seems to be 40% faster than the vector math solution.
 
-github links to code coming soon...
+Python tests: https://github.com/jonathanhhb/laser/blob/better_math/sql_modeling/src/tests/infected_priq.py
+C++ tests: https://github.com/jonathanhhb/laser/blob/better_math/sql_modeling/src/tests/infected_map.cpp
+
+The names are misleading.
