@@ -43,3 +43,9 @@ So far in Python, the heapq priority queue is far worse than the dict, so no fur
 The proposed map/dict approach has shown to be consistently but only marginally (~5-10%) faster than the existing vector math approach. This seems surprising.
 
 I'm going to continue this experiment but switch to C/C++ for the implementation and report back. I find it surprising that the low-touch queues of virtual vectors would not be noticeably faster.
+
+## C++ Results
+
+In C++, the map solution seems to be 40% faster than the vector math solution.
+
+github links to code coming soon...
