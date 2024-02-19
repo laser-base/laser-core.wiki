@@ -7,11 +7,17 @@
 ### Investigations
 
 - CL: agent consolidation by groups [PowerPoint](https://bmgf-my.sharepoint.com/:p:/g/personal/christopher_lorton_gatesfoundation_org/ESaXju0u5-1Omoafs7BQa_ABginRk3dUe5IQwA5oicnY-Q?e=YiEWg6) [code](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/well-mixed-abc/proto/consolidate.py)
+  - (performance expectations/implementation algorithms)
 - JB: moving EULA populations to a separate table/data structure
+  - (performance expectations/implementation algorithms)
 - KR: looked into 8-bit vs. 64-bit operations after the previous bit packing conversation. Write-up [here](https://wiki.idmod.org/pages/viewpage.action?spaceKey=~krosenfeld@idmod.org&title=Array+operations).
+  - (performance expectations)
 - CL: started on a more accessible version of England & Wales measles data along with pre-calculated distance between population centers (the expensive part of gravity model calculations)
+  - (other ABM tools research/technology decisions)
 - JB: started looking into the [GAMA Platform](https://gama-platform.org/)
+  - (other ABM tools)
 - KM: spoke with Alex about agricultural modeling and required model features:
+  - (desired scenarios)
 
 > The smaller scale model is agent based:
 > - currently I’m simulating a field worth of agents (about 6k), but with a more efficient model it might be nice to simulate a village worth of plants
