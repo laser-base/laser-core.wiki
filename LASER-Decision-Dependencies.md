@@ -104,3 +104,7 @@ flowchart
 ## Hardware Requirements
 
 - See "Performance Requirements" immediately above.
+
+## 3rd Party ABM Tools
+
+- See [Open Source Disease Models](https://github.com/InstituteforDiseaseModeling/laser/wiki/Open%E2%80%90source-disease-models-1)
