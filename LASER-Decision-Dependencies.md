@@ -68,11 +68,11 @@ flowchart
     class A,S,P boldFont;
 ```
 
-## Audience
+## Audiences
 
-- model users: users who configure/parameterize models built by model builders but do not, generally, modify code
-- model builders: users/researchers who use LASER features to build specific disease models, e.g. measles, cholera, polio, etc.
-- feature implementers: researchers/developers who extend LASER with new functionality
+1. model users: users who configure/parameterize models built by model builders but do not, generally, modify code
+2. model builders: users/researchers who use LASER features to build specific disease models, e.g. measles, cholera, polio, etc.
+3. feature implementers: researchers/developers who extend LASER with new functionality
 
 ## Scenarios
 
@@ -81,6 +81,8 @@ flowchart
 ## Implementation Language
 
 - Current investigations are using Python + NumPy + _extension_ where _extension_ may be Numba, C/C++, Rust, Julia, Taichi, or other
+- Julia is under consideration.
+- No other languages (Rust, MATLAB, R, et al.) are currently being considered.
 
 ## Model Development Language
 
