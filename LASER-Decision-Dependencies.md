@@ -1,6 +1,6 @@
 ||Knowns|Unknowns|
 |:-|:-|:-|
-|**Known**|- **measles**<br>- 200M+ agents<br>- 1K+ locations<br>- age based mixing<br>- SES properties<br>- maternal antibodies<br>- RI<br>- SIAs<br>- reactive interventions<br>- seasonality|- audience<br>- scenarios<br>- required features<br>- implementation language<br>- model building language<br>- user language(s)<br>- performance requirements<br>- hardware requirements<br>- cohort algorithms<br>- community implementations<br>- mathematical approaches<br>- transmission algorithms<br>- implementation algorithms<br>- file formats<br>- visualization choices<br>- suitable 3rd party ABM tools|
+|**Known**|- **measles**<br>- 200M+ agents<br>- 1K+ locations<br>- age based mixing<br>- SES properties<br>- maternal antibodies<br>- RI<br>- SIAs<br>- reactive interventions<br>- seasonality<br><br>- audience<br>- scenarios<br>|- required features<br>- implementation language<br>- model building language<br>- user language(s)<br>- performance requirements<br>- hardware requirements<br>- cohort algorithms<br>- community implementations<br>- mathematical approaches<br>- transmission algorithms<br>- implementation algorithms<br>- file formats<br>- visualization choices<br>- suitable 3rd party ABM tools|
 |**Unknown**|N/A|?|
 
 **_Goal_**: Reduce the number of `Known Unknowns` (top right) by moving them into the `Known Knowns` quadrant (top left).
@@ -67,3 +67,38 @@ flowchart
     %% apply boldFont class to A, S, and P nodes
     class A,S,P boldFont;
 ```
+
+## Audience
+
+- model users: users who configure/parameterize models built by model builders but do not, generally, modify code
+- model builders: users/researchers who use LASER features to build specific disease models, e.g. measles, cholera, polio, etc.
+- feature implementers: researchers/developers who extend LASER with new functionality
+
+## Scenarios
+
+- See [Required Model Features](https://github.com/InstituteforDiseaseModeling/laser/wiki/Required-Model-Features)
+
+## Implementation Language
+
+- Current investigations are using Python + NumPy + _extension_ where _extension_ may be Numba, C/C++, Rust, Julia, Taichi, or other
+
+## Model Development Language
+
+- Default is Python pending technology decision investigations.
+
+## User-Facing Language(s)
+
+- Default is Python pending further consideration.
+- Implementation and Development choices should consider their impact on using other languages, e.g. R or Juli, to drive LASER based models.
+
+## Performance Requirements
+
+- TBD with the following considerations:
+  - Running a single, full-resolution model on commonly available laptop hardware in a reasonable amount of time (10-30 minutes?) should be conceivable in order to do local development and validation sniff-testing.
+  - Smaller scenarios (1/10th scale?) should run very quickly (<1 minute?) to facilitate iterative development.
+  - Implementation choices should support using Nvidia, Apple Silicon (and AMD?) GPU hardware for acceleration and possibly enable running smaller ensembles (100-1000 simulations) on laptop hardware in a reasonable amount of time (<60 minutes?).
+  - Implementation choices should support bringing "big iron" (e.g. 128+ cores, 512GB+ RAM) to the table for larger scenarios and ensembles of simulations (e.g., calibration).
+
+## Hardware Requirements
+
+- See "Performance Requirements" immediately above.
