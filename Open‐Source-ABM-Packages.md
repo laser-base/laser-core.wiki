@@ -38,3 +38,4 @@ This page is intended to document a **broad & shallow** look at a lot of existin
 - [FLAME GPU documentation](https://docs.flamegpu.com/index.html)
 - Started investigation by cloning the example repository to [here](https://github.com/clorton/flamegpu2-example)
 - Currently waiting on availability of Nvidia hardware...
+- [Discussion board on GitHub](https://github.com/FLAMEGPU/FLAMEGPU2/discussions)
