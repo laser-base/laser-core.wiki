@@ -20,5 +20,21 @@ EULA stands for Epidemiologically Useless Light Agents. This can be 90% of the t
 **Componentization**. Finally we will note that we moved the two surviving EULA implementations into standalone submodules. These are very small dedicated "scripts" that have the same name and same function signature, but live in separate directories. This lets the user do "from sql_model import eula" or "from numpy_model import eula" with no other changes to code or settings. Not sure if that's preferable to changing config parameters.
 
 
-
+# UPDATE: Mortality
+We have been handling "Initial EULA Population" by identifying the > eula_age population agents during preprocessing and representing them as a dataframe/table of initial populations by node and age bin in units of year. So a 60 node simulation, with EULA at age 5, assuming 100 as the max age, we have 95 age bins and 60 nodes = 5700 "cells".
+ 
+Note that in a pop=100m measles sim, we could have 95m EULA agents. The only thing we really need to do with this pop is age & kill them so the populations are right over time for transmission math (dilution). 
+ 
+With our 5700 bucketized pop, we have been killing them by using a plausible age-based mortality curve -- with probability of dying for each age pre-calculated and returned LUT-style. And we return the number of expected deaths per node (we can sum over all the age bins and timesteps). Since this is a little expensive we only do it once a month. 
+ 
+This is tolerable from a perf pov but it's the rate-limiting step right now (outside of transmission itself) and should be sped up.
+ 
+It occurred to me that recalculating these node-and-time populations all the time -- for each sim -- is silly. Except for some stochasticity -- which is arguably inconsequential -- the EULA population for a given node over time given a certain initial pop and mortality curve is unchanged. It should probably be calculated once -- maybe even ahead of time -- and subsequently those values reused and returned each time.
+ 
+There are 3 ways to do this that come to mind:
+1) Calculate a 3D table of data: 5700*12*20=1,368,000 data points.
+2) Do the math in real time.
+3) Train a NN on the dataset and the trained as an emulator.
+ 
+We here propose to investigate quickly all 3 of these solutions and compare and contrast them.
 
