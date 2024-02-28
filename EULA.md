@@ -32,7 +32,8 @@ This is tolerable from a perf pov but it's the rate-limiting step right now (out
 It occurred to me that recalculating these node-and-time populations all the time -- for each sim -- is silly. Except for some stochasticity -- which is arguably inconsequential -- the EULA population for a given node over time given a certain initial pop and mortality curve is unchanged. It should probably be calculated once -- maybe even ahead of time -- and subsequently those values reused and returned each time.
  
 There are 3 ways to do this that come to mind:
-1) Calculate a 3D table of data: 5700*12*20=1,368,000 data points.
+1) Calculate a 3D table of data: 5700*12*20=1,368,000 data points. UPDATE: Actually the data we need store doesn't need to be age-bucketized. And we don't have to store every timestep.
+1b) Fit a curve to the data and interp.
 2) Do the math in real time.
 3) Train a NN on the dataset and the trained as an emulator.
  
