@@ -39,3 +39,4 @@ There are 3 ways to do this that come to mind:
  
 We here propose to investigate quickly all 3 of these solutions and compare and contrast them.
 
+Update: What I've done is 1b. I ran standalone could with the population/mortality math (60 nodes, 20 years) and wrote the populations to a csv file. I post-processed that so the data was aggregated across the age bins, since we don't need the age bins themselves for the disease modeling. I fit 60 curves and saved the fit data. Then in the disease model itself, I load the fit data, and I get the population of each node at each timestep essentially by calling "predict" on the fit model for that node. Seems to work great, but needs more testing to be sure.
