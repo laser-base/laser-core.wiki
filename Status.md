@@ -1,3 +1,111 @@
+## 2024-03-08
+
+### Activity and Discussion
+
+- England + Wales Measles with "grouped communities": https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/gc-eng-wal-model/proto
+  - [EngWal readme](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/gc-eng-wal-model/proto/engwal.md)
+- CL: MESA review
+- JB: [RI implementation via index management](https://github.com/InstituteforDiseaseModeling/laser/wiki/RIA-via-Index-Management)
+- KM: [Required Model Features table update](https://github.com/InstituteforDiseaseModeling/laser/wiki/Required-Model-Features)
+- KR: [Sandbox ABM Microbenchmarks](https://github.com/krosenfeld-IDM/sandbox-abm-microbenchmarks)
+- [Agents.jl ABM comparison](https://github.com/JuliaDynamics/ABMFrameworksComparison?tab=readme-ov-file#agent-based-modelling-frameworks-comparison)
+- [Using NetLogo for country-scale disease modeling](https://www.youtube.com/watch?v=wAhSOfNQ_B4)
+- CL: Initial FLAMEGPU investigation
+- all: short discussion on file formats, suggestion to use GDAL supported formats, questions about GDAL installation and utility, maybe develop to [RasterTools](https://github.com/InstituteforDiseaseModeling/RasterTools), currently private to IDM
+- JB: [EULA mortality](https://github.com/InstituteforDiseaseModeling/laser/wiki/EULA#update-mortality)
+- all: distribution/installation/maintenance issues with Python+ (whatever the '+' is)
+
+### Teams Channel Posts
+
+- [Halide](https://halide-lang.org/)
+- [Tips and Tricks from Game Programming for Performance Code](https://gameprogrammingpatterns.com/contents.html)
+- Probability Generating Function resources
+  - [Probability generating functions for computational epidemiology](https://www.gstonge.ca/pgfunk/chapters/index.html)
+  - [research talk](https://www.youtube.com/watch?v=-ghuNpkCTnc)
+- "[The Hunt for the Missing Data Type](https://www.hillelwayne.com/post/graph-types/)" (a commentary on the tradeoffs between representation and performance and the multitude of user scenarios/requirements)
+- KM: "[Fundamental entities of a LASER model](https://bmgf-my.sharepoint.com/:w:/g/personal/kevin_mccarthy_gatesfoundation_org/EbERW2cJFBFDm0Ab2XEFn50ByHcddsXjp8q1Gx5HD3voeQ?e=wzkrLv)"
+- KR: [Composable examples](https://github.com/krosenfeld-IDM/composable-sandbox/tree/main) based on [this blog](https://www.oxinabox.net/2020/02/09/whycompositionaljulia.html)
+
+### March 6th Team Meeting
+
+> - Kevin and Jonathan discussed a new architecture for a service that runs on GPU hardware. They also talked about the importance of researchers feeling like their files are accessible and not just stored remotely. Kevin introduced a research project in EMOD that involves modeling measles with seasonality and aging.
+> - Kevin introduced Catherine's research project in EMOD, which models measles with seasonality, aging, and age-dependent vaccine take.
+> - Kevin and Christopher discussed testing and validating an England and Wales measles model. Christopher reported a bug in his code and suspected that the `k` parameter was too small, leading to local elimination in some places. Kevin suggested constructing a gravity matrix and normalizing it.
+> - Christopher and Kevin discussed the best way to burn in the simulation. Christopher suggested starting with total initial population over R<sub>0</sub> as susceptible and the remainder are recovered at the outset, so he's not burning in from an entirely naïve population.
+> - Kevin discussed the different types of graphs and data types that would be suitable for the project. He mentioned that an edge list would be more appropriate for larger datasets. He also talked about the importance of having a graph with a giant component or a small diameter.
+> - Kevin and Jonathan discussed the difficulty of traveling to remote locations such as North Korea and South Sudan. They debated the number of hops required to reach these destinations and the challenges of obtaining necessary travel documents.
+> - Kevin and Jonathan discussed the characteristics of a transmission network and the importance of concurrency in HIV. They also talked about the book "Networks, an Introduction" and the potential benefits of representing groups in a graph way.
+> - Kevin and Christopher discussed the possibility of conducting a research study on when COVID was first detected. They talked about the challenges of testing in rural areas and the potential for selection bias.
+> - Kevin and Jonathan discussed Joel's work on epidemics on networks and how it could inform their work. Kevin suggested that Joel's work is more of a person-to-person network approach, and that there might be some stuff there that is worth looking at and taking.
+> - Christopher and Jonathan discussed the use of Docker in environments. They also discussed the possibility of having a simplistic browser client as the interface.
+> - Christopher and Kevin discussed the differences in overhead between running Docker on Linux, Windows with WSL, and Macs. Christopher mentioned that Docker is heavier weight on Macs because it requires running a full VM to go run Linux and then run Docker inside that VM.
+
+> ### Follow-up tasks:
+> Spatial model for Nigeria:
+> - Design towards a functional equivalent of the EMOD model and compare the performance and ease of use (Katherine)
+> Gravity model:
+> - Sweep over the `k` parameter and fix the bug in the code (Christopher)
+> Network science:
+> - Dive into network science literature and find useful metrics and algorithms for graph representation (Kevin)
+> Docker experience:
+> - Try the Docker image and run the model locally or on the cloud (Jonathan)
+
+### February 28th Team Meeting
+
+> - Katherine and Room attendee(s) discussed the performance of the simulation and the importance of having control over the resolution of the simulation. They also talked about the different time steps and the need to have a simulation step that defines the smallest step in the simulation. Room attendee(s) and Jonathan discussed the need to optimize and subsample in time and space for speed, but also the importance of doing full resolution everything to ensure that nothing is lost. Katherine discussed the importance of having control over the resolution of the simulation and the potential speedup that comes from shaping agents and memory. She emphasized the need for a full resolution view to avoid adding forcing on other time scales that could potentially mess up the simulation.
+> - Katherine discussed the importance of making technology choices and language choices that are being made, GPU versus CPU, C and Python, and R. Room attendee(s) discussed the importance of making sure that the work done is communicated and moves in the right direction. They also talked about the reasons why one would choose R over Python and vice versa. Jonathan mentioned PyCharm and GitHub copilot.
+> - Room attendee(s) discussed the importance of measuring performance and allowing researchers to make decisions about their comfort level.
+> - Room attendee(s) talked about the low level implementers and the people who are using what's in LASER to develop disease models. They discussed the expectations from the low-level implementers and what they need to know to add new features.
+> - Room attendee(s) discussed the low-level implementers and the people who use LASER to develop disease models. They identified three groups of users, low-level implementers, disease model developers, and black box users.
+> - Room attendee(s) discussed the possibility of using an AI copilot and a corpus of some existing LASER models to build a transmission function that takes advantage of LASER performance optimizations.
+> - Katherine and Room attendee(s) discussed the use of R over Python for inference and stats. They also talked about the calibration and uncertainty quantification processes in modeling software. No specific decisions were made.
+> - Room attendee(s) and Katherine discussed the challenges of understanding and mapping the architecture of a model. They also talked about the importance of ensuring that the internal state is efficiently accessible.
+> - Room attendee(s) discussed the difference between reactive interventions and reactive campaigns. They also talked about the usefulness of particle filtering in calibration and how it can help simulate real-world scenarios.
+> - Room attendee(s) discussed the challenges of particle filtering and the need for a SIM to show transmission from point A to point B regardless of the probability of it.
+> - Room attendee(s) and Katherine discussed the upcoming data submission deadline and what is required in an abstract. They talked about the possibility of submitting a research topic that leverages a model and simulations for Northern Nigeria.
+> ### Follow-up tasks:
+> Technology document:
+> - Update the document to reflect the discussion on the purpose, the technology choices, and the user scenarios (Katherine)
+>
+> GEOMED 2024:
+> - Submit abstracts for oral or poster presentations on measles elimination scenarios and LASER framework (Katherine and Chris)
+>
+> User scenarios:
+> - Noodle on the different levels of users (low-level implementers, disease model developers, black box users) and their needs and expectations (All)
+
+### February 21st Team Meeting
+
+> Discussed Docker and LASER including Docker environments for the technology assessment activities.
+> Discussed visualization options inspired by 3rd party tools (loosely coupled architecture between simulation engine and visualization).
+> - JB: MESA (about a month ago), all Python
+>   - Python installation hassles
+>   - CL: Docker could be our friend here
+>   - asked ChatGPT to provide an SIR agent based spatial model "Hello, World"
+>   - got something simple quickly, hit a wall with ChatGPT guided work - grid classes ... hit pause
+>   - JB: CL? CL: performance didn't look good enough for our 200M+ scale scenarios
+>   - opens a port or something which can send status information - Jupyter like?
+>   - KM: ¿You run the model in IE or Firefox?
+> - KR: Worth it to do some research into probability generating functions?
+>   - KM: Talked to Nikket about this, he seemed reticent. Nikket's work hasn't been spatial. Never needed to represent susceptibles, just infected to infected generation. Seemed like it might make certain things analytic. Avoid looping over all agents. I infected ... sample next generation infected ... connecting PGF not just locally but also across the network.
+> - JB: NetLogo
+>   - Coursera course on NetLogo, YouTube presence, etc. - established
+>   - Java (Scala?)
+>   - JB: ¿How much is Java a non-starter for us? Netbeans, Eclipse, ..., organizational comfort with Java ecosystem?
+>   - KM: If it actually does all the things, I would rather learn a language rather than build a new tool from scratch. If the thing exists, awesome, we can move on to using it for research. Otherwise, still worth a dive into to understand what has been done.
+>   - found a country scale disease model with NetLogo: 50K agents w/MCW 100, 2 hours wallclock time, ...
+>   - KM: doesn't seem useful from a performance perspective, EMOD could run 50k agents for 1k years?
+> - CL: Waxes eloquent (?) on GPUs...
+>   - KM: 4 steps or layers on this path
+>   - KM: more bigger, faster _is_ new - new approaches - true of 10x speedups, 2x doesn't let me qualitatively change my approach. 10x means a month long run is now over the weekend, that's transformative
+>   - Numba to C or Rust
+>   - Two 10x steps perhaps: 1) NumPy &rarr; NumPy + Numba|C|Rust and 2) &rarr; GPU
+> - KR: Agents.jl
+>   - array or dictionary of agents (more similar to EMOD structure - doesn't really map onto what we have been talking about)
+>   - "pretty cool": does libraries, like graph library, to build up spatial model
+>   - add on agents, different states, different states at different times, or an agent could be a node
+>   - not sure that you can have different types of agents, maybe one agent type with flags for behavior
+>   - haven't seen any GPU integration - was going to take a look at that - could handle it automatically? potentially really easy but lost access to GPU on the VM in the self-service portal
+
 ## 2024-02-16
 
 - [Decision Dependencies Graph](https://github.com/InstituteforDiseaseModeling/laser/wiki/LASER-Decision-Dependencies)
