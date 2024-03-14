@@ -2,7 +2,7 @@
 
 ### Activity and Discussion
 
-- England + Wales Measles with "grouped communities": https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/gc-eng-wal-model/proto
+- CL: England + Wales Measles with "grouped communities": https://github.com/InstituteforDiseaseModeling/laser/tree/clorton/gc-eng-wal-model/proto
   - [EngWal readme](https://github.com/InstituteforDiseaseModeling/laser/blob/clorton/gc-eng-wal-model/proto/engwal.md)
 - CL: MESA review
 - JB: [RI implementation via index management](https://github.com/InstituteforDiseaseModeling/laser/wiki/RIA-via-Index-Management)
