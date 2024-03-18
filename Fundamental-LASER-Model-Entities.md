@@ -1,6 +1,6 @@
 # Fundamental entities of a LASER model, their properties, dynamics, and interactions
 
-@kmccarthy-idm
+@KevinMcCarthyAtIDM
 
 ## Spatial Nodes
 
