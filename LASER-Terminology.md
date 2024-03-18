@@ -2,9 +2,17 @@
 
 **L**ight **A**gent **S**patial modeling for **ER**adication
 
+### ABM
+
+Agent Based Model
+
 ### CCS
 
 [**C**ritical **C**ommunity **S**ize](https://en.wikipedia.org/wiki/Critical_community_size)
+
+### CM
+
+Compartmental Model
 
 ### [CUDA](https://developer.nvidia.com/cuda-zone)
 
