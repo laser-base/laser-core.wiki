@@ -17,7 +17,7 @@ In LASER, we have the option of treating nodes as "just another" property of an 
 At time of writing, Chris' prototype uses the "EMOD approach" and treats each node as a Community, and each node or Community is processed in a top-level for loop. Jonathan's prototype uses the alternate approach and explores working with nodes as a property.
 
 Some operations are node-agnostic. Such as:
-- Initiative, progress (and recover from) infections.
+- Initiate, progress (and recover from) infections.
 - Progress immunities (in case of immune decay).
 - Progress ages.
 - Progress interventions.
