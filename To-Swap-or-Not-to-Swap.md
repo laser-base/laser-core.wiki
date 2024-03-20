@@ -12,4 +12,4 @@ In which we explore whether the cost of swapping agents in a USEIRD structure wh
 ![Screenshot from 2024-03-19 19-53-03](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/e3cd0d7d-41fb-432c-bf26-59f7c81b5016)
 
 ### First recovered
-![Screenshot from 2024-03-19 19-53-03](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/94194396-f76d-4012-a7d7-94779b8e7adc)
+![Screenshot from 2024-03-19 19-53-09](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/eee12c21-2d47-44c2-a748-fc498d56f912)
