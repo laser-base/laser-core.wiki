@@ -17,8 +17,9 @@ In LASER, we have the option of treating nodes as "just another" property of an 
 At time of writing, Chris' prototype uses the "EMOD approach" and treats each node as a Community, and each node or Community is processed in a top-level for loop. Jonathan's prototype uses the alternate approach and explores working with nodes as a property.
 
 Some operations are node-agnostic. Such as:
-- Progress (and recover from) infections.
-- Progress immunities.
+- Initiative, progress (and recover from) infections.
+- Progress immunities (in case of immune decay).
+- Progress ages.
 - Progress interventions.
 
 Some operations are inherently node-specific:
@@ -26,7 +27,7 @@ Some operations are inherently node-specific:
 
 Some operations can be node-agnostic or node-specific depending on whether we have node-level heterogeneities:
 - Fertility
-- Mortality
+- Mortality (Nigeria might have different mortality rates by location, but England & Wales in the 50 might not).
 
 Even things like migration which relate to nodes can be done population-wide by creating a population-level vector first.
 
