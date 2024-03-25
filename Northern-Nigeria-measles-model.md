@@ -9,6 +9,6 @@
 - routine immunization (node level) *#ri*
 - SIAs (node level) *#sias*
 - age-based initialization of susceptibles *#susceptibles*
-- correlation between individual level acquisition and trasmission *#corr_acq_trans*
-- non-unimform shedding *#shedding*
+- correlation between individual level acquisition and transmission *#corr_acq_trans*
+- non-uniform shedding *#shedding*
 - (*~*) different spatial scales
