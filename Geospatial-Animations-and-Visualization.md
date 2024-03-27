@@ -58,3 +58,5 @@ KML is great if you want to make people use Google Earth.
 
 ### Sharing
 The html file produced by Folium can be tens of MB. To host this I created a Dockerfile, built a docker image with Jenkins, hosted in Artifactory, and deployed in my kubernetes cluster created in VMWare (Aria). Then produces an internally accessible IP address that folks can hit from their browser.
+
+Here's a current example with the reference data visualization: http://10.24.49.67:8080/. (Note that this particularly endpoint could easily go out of date.)
