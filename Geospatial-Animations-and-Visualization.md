@@ -12,9 +12,12 @@ There have been a variety of technologies available for the years to help with t
 We allowed ChatGPT to recommend technologies. It pointed us to Folium, which implements a Leaflet.js solution in the form a (large) HTML file which can be rendered in a browser. This is the solution we spent the most time with and ultimately got working. But there were definitely some issues and frustrations and learnings.
 
 ### Folium
+<img src="https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/3d926396-a917-41fe-a491-abf0b9ba45e4" width="25%"/>
+
 Code sample:
 ```
 import folium
+
 from folium.plugins import HeatMapWithTime
 from engwaldata import data as engwal
 
