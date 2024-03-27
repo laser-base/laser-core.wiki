@@ -11,10 +11,13 @@ There have been a variety of technologies available for the years to help with t
 ## Details
 We allowed ChatGPT to recommend technologies. It pointed us to Folium, which implements a Leaflet.js solution in the form a (large) HTML file which can be rendered in a browser. This is the solution we spent the most time with and ultimately got working. But there were definitely some issues and frustrations and learnings.
 
+Note that all these visualizations were from after-the-fact data. None of these were being produced in real-time from a running simulation.
+
 ### Folium
+**Sample screengrab**
 <img src="https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/3d926396-a917-41fe-a491-abf0b9ba45e4" width="25%"/>
 
-Code sample:
+**Code sample:**
 ```
 import folium
 
@@ -43,6 +46,9 @@ heat_map.add_to(m)
 # Save the map as an HTML file
 m.save('disease_map_animation.html')`
 ```
+
+**Issues**
+It's hard to summarize here, but we found that folium does best when the case values are relatively uniform between 0 and 1. Starting off with all 0s -- as one might do in real life -- seems to mess it up. We ended up going to some lengths to normalize our data and also add a random tiny jitter to get around the issues we were encountering. This all sounds quite unsatisfactory and could be explored further. But if one's willing to work around those issues as they arise, Folium seems to be a very satisfactory solution relative to the alternatives.
 
 ### Bokeh
 Spent about 30 minutes on this. Really hard to get real map underneath.
