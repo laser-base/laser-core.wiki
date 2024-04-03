@@ -10,6 +10,9 @@ Here is a list of potential benchmarks based off of scientific literature focuse
 - There's a very interesting phenomenon of Cambridge being in sync with London while Norwich (and East Anglia) is 180 degrees out of phase, even though they are relatively near each other. I'd be impressed if we could reduce that to its mathematical essence and reproduce it.
 They note that while most locations lag London, there are a few locations in the industrial northwest which lead it. That's potentially a result of greater fertility. Again, there's potentially something there worth making sure we can capture.
 
+## Tools
+- [.ipynb notebook](https://deepnote.com/workspace/idm-903a8509-b110-4d4d-93be-a752fefd0d6b/project/EandW-data-summary-1b4f4161-7540-4a73-944f-f2180078f64b/notebook/wavelet-491143033f724d97814555b849a0bd18) demonstrating local wavelet power spectrum
+
 ## References
 - Grenfell et al. (2001)
 - Kurt Frey's CCS GR presentation
