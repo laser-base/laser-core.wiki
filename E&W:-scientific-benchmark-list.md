@@ -25,3 +25,5 @@ They note that while most locations lag London, there are a few locations in the
 - Kurt Frey's CCS GR presentation
 - [Finkenstadt & Grenfell (2000)](https://www.jstor.org/stable/2680849); periodicity in E&W dataset
 - [Ferrari et al. (2008)](https://www.nature.com/articles/nature06509); birth rate vs. seasonal forcing 
+- [Marguta et Parisi (2015)][https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4345498/); impact of mobility
+- [Marguta et Parisi (2016)][https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4938089/]; synchrony and periodicity in E&W
