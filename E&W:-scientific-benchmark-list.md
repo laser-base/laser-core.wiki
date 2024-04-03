@@ -1,6 +1,13 @@
 ## List
 Here is a list of potential benchmarks based off of scientific literature focused on the England & Wales dataset. They are in rough order of preferred implementation and include both spatial and non-spatial phenomena.
 
+- Reproducing critical community size for measles (and expected behavior w/r/t birth rate, RI, R0; cf. Kurt's GR)
+- Biennial outbreak periodicity
+- Lagged/travelling waves in infections from hub to satellites
+- Synchrony between hubs
+
+## Notes
+
 - Reproducing critical community size for measles (and expected behavior w/r/t birth rate, RI, R0)
 - "Second-order" pieces of CCS in a network - frequency of "0-measles-weeks", outbreaks, and importations that don't take off; period between outbreaks, all vs. population size
 - Spatiotemporal phenomena - phase coherence, source-sink dynamics, etc. Note that there isn't like a canonical, accepted way to calibrate models to these phenomena.
