@@ -21,5 +21,7 @@ They note that while most locations lag London, there are a few locations in the
 - [.ipynb notebook](https://deepnote.com/workspace/idm-903a8509-b110-4d4d-93be-a752fefd0d6b/project/EandW-data-summary-1b4f4161-7540-4a73-944f-f2180078f64b/notebook/wavelet-491143033f724d97814555b849a0bd18) demonstrating local wavelet power spectrum
 
 ## References
-- Grenfell et al. (2001)
+- Grenfell et al. (2001); classic travelling waves in E&W dataset
 - Kurt Frey's CCS GR presentation
+- [Finkenstadt & Grenfell (2000)](https://www.jstor.org/stable/2680849); periodicity in E&W dataset
+- [Ferrari et al. (2008)](https://www.nature.com/articles/nature06509); birth rate vs. seasonal forcing 
