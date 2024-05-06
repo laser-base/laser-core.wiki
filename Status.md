@@ -23,14 +23,17 @@
 
 - JB: experimented with Docker-izing model code and running multi-core simulations on IDM Tanzu Kubernetes cluster (model runs as web-service on the cluster, accepting parameters [infectivity, migration fraction, and seasonal multiplier], and returning S, I, R channels)
 
-- coming to the conclusion that USEIRD grouping is not performance - needs writeup
-- working on demographics classes to address different types of input data, e.g. historical E+W data, Nigeria census data, synthetic populations, etc.
-- working on consolidating "front-end" for Numpy+Numba, GPU w/Taichi, and USEIRD model implementations
-- looked at periodicity in E+W simulation after implementing births and immigration based on historical data
+- CL: coming to the conclusion that USEIRD grouping (with memory moves) is not performant - needs wrap up and write up
+- CL: working on demographics classes to address different types of input data, e.g.
+  - known historical data (E+W)
+  - point in time census data + CBR + mortality (e.g. Nigeria)
+  - synthetic populations
+- CL: working on consolidating "front-end" for Numpy+Numba, GPU w/Taichi, and USEIRD model implementations to select E+W, Nigeria, or synthetic scenarios
+- CL: looked at periodicity in E+W simulation after implementing births and immigration based on historical data
 
-![clorton biennial-ish outbreaks in london](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/526819a9-325e-40f6-bc55-cb6064d12305)
-![Historical Measles Incidence in London](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/d5bd4528-1f83-4bdc-bbe8-28a8f541511f)
-![clorton london s-i orbital](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/7f5d4959-b617-4e52-8637-af52398081fc)
+![clorton biennial-ish outbreaks in london](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/526819a9-325e-40f6-bc55-cb6064d12305 "Simulation Output by Timestep")
+![Historical Measles Incidence in London](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/d5bd4528-1f83-4bdc-bbe8-28a8f541511f "Historical Data by Week")
+![clorton london s-i orbital](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/7f5d4959-b617-4e52-8637-af52398081fc "Plot of susceptible population vs. infectious population over time")
 
 
 ## 2024-03-08
