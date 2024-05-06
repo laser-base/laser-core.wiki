@@ -35,6 +35,7 @@
 ![Historical Measles Incidence in London](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/d5bd4528-1f83-4bdc-bbe8-28a8f541511f "Historical Data by Week")
 ![clorton london s-i orbital](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/7f5d4959-b617-4e52-8637-af52398081fc "Plot of susceptible population vs. infectious population over time")
 
+- KM: [writeup on vital dynamics/demographics here](https://teams.microsoft.com/l/message/19:kPCMxDcrAVaEtdJ1WdTnbf2CeOxwbXRrAVm4d1Hz9-Y1@thread.tacv2/1713387822269?tenantId=296b3838-4bd5-496c-bd4b-f456ea743b74&groupId=3cef0609-d18f-4e78-b6fe-e5ae3dda97f7&parentMessageId=1713387822269&teamName=Light-Agent%20Spatial%20model%20for%20ERadication&channelName=General&createdTime=1713387822269) 
 
 ## 2024-03-08
 
