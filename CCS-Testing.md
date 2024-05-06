@@ -5,7 +5,7 @@ One of the primary emergent behaviors we want to see in our model is Critical Co
 In short, for a measles-like disease, we expect nodes with populations above, say, 250k to experience endemicity, while populations below that we expect to eliminate. This is all based on non-intervention immunity (for now).
 
 ### Test Design
-It's easiest to test this in a single node simulation run over and over with different input parameters, but running a multinode model with no migration and different initial conditions is a clever to accomplish the same thing potentially.
+It's easiest to test this in a single node simulation run over and over with different input parameters, but running a multinode model with no migration and different initial conditions is arguably a clever way to accomplish the same thing.
 
 We propose initially testing this using a Simplified Synthetic Spatial Scenario. Such a model will consist of ~100 nodes with varying population sizes. (100 allows for reasonable 1-D visualization in the console while also testing a good range of parameter values at once.) They will be isolated from each other by zero-ing migration. They will have vital dynamics (births and deaths). Each will be initially seeded. Potentially they can be reseeded upon elimination. It can take time for a good steady-state to emerge such that elimination/endemecity results are considered valid.
 
