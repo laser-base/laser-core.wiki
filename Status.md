@@ -1,3 +1,38 @@
+## 2024-05-06
+
+### Theme: Validation and Calibration
+
+- JB: no obvious performance issues to investigate &rarr; put further performance tuning on the back burner
+- JB: started looking at model outputs for England + Wales w.r.t. [CCS expectations](https://github.com/InstituteforDiseaseModeling/laser/wiki/CCS-Testing) and outbreak periodicity resembling historical data
+
+![CCS sweep over transmission rate and CBR](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/916c8b76-95ad-49e7-a001-6a31a820be24)
+
+- JB: used Optuna for high level calibration to
+1. Mean New Infections Per Year (total incidence across all communities): 666,200
+2. Mean New Infections Per Year (London only): 52,000
+3. Mean fraction of time with zero incidence in the five largest communities (London, Liverpool, Manchester, &hellip;): 0.01
+4. Median fraction of time with zero incidence: 0.6444
+5. Sigmoid slope for log mean population vs. fraction of zero case time: -1.78
+
+![reference log mean population vs fraction of zero case weeks](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/ccdc15df-ffba-4a44-96f7-ffa20fad6c9c)
+![simulated log mean population vs fraction of zero case timesteps](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/8e787c26-afea-4bd7-98e1-52fcef27f193)
+
+- JB: wrestling with matching outbreak periodicity from simulation with historical data and theoretical results
+
+![JHHB periodicity results](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/bc17ec40-a2f7-4c1c-bd83-107ad4be963a)
+
+- JB: experimented with Docker-izing model code and running multi-core simulations on IDM Tanzu Kubernetes cluster (model runs as web-service on the cluster, accepting parameters [infectivity, migration fraction, and seasonal multiplier], and returning S, I, R channels)
+
+- coming to the conclusion that USEIRD grouping is not performance - needs writeup
+- working on demographics classes to address different types of input data, e.g. historical E+W data, Nigeria census data, synthetic populations, etc.
+- working on consolidating "front-end" for Numpy+Numba, GPU w/Taichi, and USEIRD model implementations
+- looked at periodicity in E+W simulation after implementing births and immigration based on historical data
+
+![clorton biennial-ish outbreaks in london](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/526819a9-325e-40f6-bc55-cb6064d12305)
+![Historical Measles Incidence in London](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/d5bd4528-1f83-4bdc-bbe8-28a8f541511f)
+![clorton london s-i orbital](https://github.com/InstituteforDiseaseModeling/laser/assets/10873335/7f5d4959-b617-4e52-8637-af52398081fc)
+
+
 ## 2024-03-08
 
 ### Activity and Discussion
