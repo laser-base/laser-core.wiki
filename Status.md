@@ -1,5 +1,10 @@
 ## 2024-05-06
 
+### [GEOMED 2024](https://www.uhasselt.be/en/events-en/2023-2024/geomed2024)
+
+- KR approved for oral presentation on her abstract
+- CL approved for poster presentation on LASER
+
 ### Theme: Validation and Calibration
 
 - JB: no obvious performance issues to investigate &rarr; put further performance tuning on the back burner
