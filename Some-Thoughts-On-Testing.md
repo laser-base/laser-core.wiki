@@ -17,8 +17,12 @@ Everyone has some notion in their head what that means, but like any engineering
 
 All of these should probably be tested. And even when you have all of these tests created, there are elements of good and useful tests vs "just tests".
 
-- In theory one should prove that for each test, the test can fail if the code is wrong (testing the tests!).
-- Any test that fails ought to clearly tell the user or test executor which test failed and why.
-- The test should probably have good doc strings to explain their intention and their design so they can be maintained long term.
+- Any test that fails ought to clearly tell the user or test executor which test failed and why. A "test failed" message isn't really very actionable. A lot of python unittest tests use asserts which can produce error messages "True is not False" if one isn't more deliberate. 
+- The test should probably have good doc strings to explain the intention and the design so they can be maintained long term.
+- In theory, one should prove that, for each test, the test can fail if the code is wrong (testing the tests!).
 
-For any set of tests someone coming to them ought to know not just that "tests" exist but what the extent functionality and code coverage and failure modes are covered by the test at any one time. One can have a set of tests that looks very extensive but might include a lot of duplication or only focus on one area and users might look and see oh look there are tests and really is most of the absence of tests. Some would argue that no test s are better than 10% of test. Also test need to not be overspecific or overly constrained the code. They should test that the code does what it needs to do not just fitted does what it is doing at the time the test was written.
+For any set of tests, someone coming to them ought to know not just that "tests" exist but what the extent of functionality and code coverage and failure modes are covered by the tests at any moment in time. One can have a set of tests that looks very extensive but might include a lot of duplication or only focus on one area and users might look and say "Oh look; there are tests". But really there might be more of an absence of tests than a presence. Some might argue that no tests are actually better than 10% of test, because latter creates a false sense of confidence.
+
+Also, test need to not be overspecific or overly constrained the code. They should test that the code does what it needs to do not just prove that it does what it was doing at the time the test was written. There is value to "change-detection tests" but there is a real cost to those too, especially as they add up. We had lots of experience of this with the EMOD "Regression Test" suite.
+
+This doesn't even get into the question of statistical feature testing, matching tests to requirements and desirements, or differences between unit tests and integration tests.
