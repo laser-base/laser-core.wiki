@@ -29,24 +29,32 @@ Again, validation tests could fit the timeseries $I(t)$ against the formula.  As
  
  
 ## SIR/SEIR model outbreak size and duration
-Assuming that the dynamics of a single outbreak are short compared to demographic timescales, this can be analyzed in the SEIR model without demography
+Below are the SEIR model equations with constant-population demography and no disease deaths
  
-$\frac{dS}{dt} = -\beta\frac{SI}{N}$
+$\frac{dS}{dt} = -\beta\frac{SI}{N} + \mu N - \mu S$
 
-$\frac{dE}{dt} = \beta\frac{SI}{N} - \sigma E$
+$\frac{dE}{dt} = \beta\frac{SI}{N} - \sigma E - \mu E$
 
-$\frac{dI}{dt} = \sigma E - \gamma I$
+$\frac{dI}{dt} = \sigma E - \gamma I - \mu I $
 
-$\frac{dR}{dt} = \gamma I$
+$\frac{dR}{dt} = \gamma I - \mu R$
 
 In this model, 
-This is not strictly true when demography is included, but remains a very good approximation for diseases that are acute compared to the average lifespan (i.e., $\gamma >> \mu$ & $\sigma >> \mu$).  
-The final size of a disease outbreak in this population is given implicitly, by the formula:
+
+$R_0 = \frac{\sigma}{\mu + \sigma} \frac{\beta}{\gamma+\mu}$
+
+And for diseases in which the exposed and infectious periods are short compared to the average lifespan (i.e,. $\gamma, \sigma >> \mu$), a very good approximation is 
+
+$R_0 = \frac{\beta}{\gamma}$
  
-Average age at infection
-Not obvious from the above framing of the model, but another very important validation test as we use age-at-infection data all the time in calibration.  
+The final size $Z$ of a disease outbreak in this population is given implicitly, by the formula:
+$Z = \Sigma I = S_{\inf} - S_0 = S_0 (1-e^{-R_0 (Z+I_0) })$
+ 
+## SIR/SEIR model average age at infection
+The impact of age is not obvious from the above framing of the model, but is another very important validation test as we use age-at-infection data all the time in calibration.  (_add refs to age-dependent versions of the model, or catalytic models_)
 In an S(E)IR model with demography and without age-dependent mixing, the average age at infection should be:
- 
+
+
 Furthermore, in equilibrium (after burnin), the age distribution of infections should follow an exponential distribution with this mean
 And the equilibium age distribution of recovered fraction should be the corresponding cumulative distribution function
 which is useful both for validation and for initializing near the equilibrium.  
