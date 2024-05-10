@@ -2,8 +2,9 @@
 ## SI model
 Without demography, the SI model is as follows:
  
-$$\frac{dS}{dt} = -\beta\frac{SI}{N}$$
-$$\frac{dI}{dt} = \beta\frac{SI}{N} = \beta I(1-\frac{I}{N})$$
+$\frac{dS}{dt} = -\beta\frac{SI}{N}$
+
+$\frac{dI}{dt} = \beta\frac{SI}{N} = \beta I(1-\frac{I}{N})$
 
 The last is a logistic equation, with solution:
 as expected, equal to I_0 at t=0, and N as t-> infinity.  This is a straightforward formula against which model outputs can be tested
