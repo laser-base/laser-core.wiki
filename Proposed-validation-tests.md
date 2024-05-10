@@ -28,11 +28,17 @@ The solution for $I(t)$ is analogous to (1) above with appropriate replacements:
 Again, validation tests could fit the timeseries $I(t)$ against the formula.  As $t\rightarrow \infty$, $I$ should tend to $N * ( 1 - \frac{\mu}{\beta})$.  
  
  
-SIR/SEIR model
- 
-Outbreak size and duration
+## SIR/SEIR model outbreak size and duration
 Assuming that the dynamics of a single outbreak are short compared to demographic timescales, this can be analyzed in the SEIR model without demography
  
+$\frac{dS}{dt} = -\beta\frac{SI}{N}$
+
+$\frac{dE}{dt} = \beta\frac{SI}{N} - \sigma E$
+
+$\frac{dI}{dt} = \sigma E - \gamma I$
+
+$\frac{dR}{dt} = \gamma I$
+
 In this model, 
 This is not strictly true when demography is included, but remains a very good approximation for diseases that are acute compared to the average lifespan (i.e., gamma & sigma >> mu).  
 The final size of a disease outbreak in this population is given implicitly, by the formula:
