@@ -21,11 +21,11 @@ $\frac{dI}{dt} = \beta\frac{SI}{N} -\mu I = \beta I ( 1-\frac{\mu}{\beta} - \fra
 
 This can again be cast into the form of a logistic equation:
 
-$\frac{dI}{dt} = (\beta-\mu) I  1 - \frac{I}{N(1-\frac{\mu}{\beta})} $
+$\frac{dI}{dt} = (\beta-\mu) I  (1 - \frac{I}{N(1-\frac{\mu}{\beta})}) $
  
-The solution for $I(t)$ is analogous to  (1) above with appropriate replacements: beta -> (beta-mu) and N -> ( N (1-mu/beta) ).  
+The solution for $I(t)$ is analogous to (1) above with appropriate replacements: $\beta \rarrow (\beta-\mu)$ and $N \rarrow N (1-mu/beta) $.  
  
-Again, validation tests could fit the timeseries I(t) against the formula.  As t-> infinity, I should tend to N * ( 1 - mu/beta).  
+Again, validation tests could fit the timeseries I(t) against the formula.  As $ t \rarrow \infty $, $I$ should tend to $N * ( 1 - \frac{\mu}{\beta})$.  
  
  
 SIR/SEIR model
