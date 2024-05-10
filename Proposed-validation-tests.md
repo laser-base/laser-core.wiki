@@ -51,12 +51,16 @@ The final size $Z$ of a disease outbreak in this population is given implicitly,
 $Z = \Sigma I = S_{\inf} - S_0 = S_0 (1-e^{-R_0 (Z+I_0) })$
  
 ## SIR/SEIR model average age at infection
-The impact of age is not obvious from the above framing of the model, but is another very important validation test as we use age-at-infection data all the time in calibration.  (_add refs to age-dependent versions of the model, or catalytic models_)
-In an S(E)IR model with demography and without age-dependent mixing, the average age at infection should be:
+The impact of age is not obvious from the above framing of the model, but is another very important validation test as we use age-at-infection data all the time in calibration.  (_add refs to age-dependent versions of the model, or catalytic models_).  We can argue, however, that in an endemic equilibrium, all agents should be exposed to a constant risk of infection per unit time, giving rise to an exponential distribution of time to first (and in this model, only) infection.  It can be shown that the average age at infection should be:
+$<A> = \frac{1}{(R_0-1) \mu} = \frac{1}{\mu (\frac{\beta}{\gamma}-1)}$
+
+Which uniquely defines the distribution of age at infection
+
+$I(a) \
+
+And the equilibrium age distribution of immunity should be the corresponding cumulative distribution function
 
 
-Furthermore, in equilibrium (after burnin), the age distribution of infections should follow an exponential distribution with this mean
-And the equilibium age distribution of recovered fraction should be the corresponding cumulative distribution function
 which is useful both for validation and for initializing near the equilibrium.  
  
 When we get to implementing a model with age-structured mixing / force of infection vs. age functions, which we will want, there are similar analytically tractable solutions in terms of piecewise exponentials.  
