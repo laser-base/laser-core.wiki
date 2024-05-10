@@ -25,7 +25,7 @@ $\frac{dI}{dt} = (\beta-\mu) I  (1 - \frac{I}{N(1-\frac{\mu}{\beta})}) $
  
 The solution for $I(t)$ is analogous to (1) above with appropriate replacements: $\beta \rightarrow (\beta-\mu)$ and $N \rightarrow N (1-mu/beta) $.  
  
-Again, validation tests could fit the timeseries I(t) against the formula.  As $ t \rightarrow \infty $, $I$ should tend to $N * ( 1 - \frac{\mu}{\beta})$.  
+Again, validation tests could fit the timeseries $I(t)$ against the formula.  As $t\rightarrow \infty$, $I$ should tend to $N * ( 1 - \frac{\mu}{\beta})$.  
  
  
 SIR/SEIR model
