@@ -1,0 +1,53 @@
+# Single-node tests
+## SI model
+Without demography, the SI model is as follows:
+ 
+$E=mc^2$
+
+The last is a logistic equation, with solution:
+as expected, equal to I_0 at t=0, and N as t-> infinity.  This is a straightforward formula against which model outputs can be tested
+ 
+With constant-population demography (birth rate = death rate), we get
+This can again be cast into the form of a logistic equation
+ 
+The solution for I(t) is analogous to  (1) above with appropriate replacements: beta -> (beta-mu) and N -> ( N (1-mu/beta) ).  
+ 
+Again, validation tests could fit the timeseries I(t) against the formula.  As t-> infinity, I should tend to N * ( 1 - mu/beta).  
+ 
+ 
+SIR/SEIR model
+ 
+Outbreak size and duration
+Assuming that the dynamics of a single outbreak are short compared to demographic timescales, this can be analyzed in the SEIR model without demography
+ 
+In this model, 
+This is not strictly true when demography is included, but remains a very good approximation for diseases that are acute compared to the average lifespan (i.e., gamma & sigma >> mu).  
+The final size of a disease outbreak in this population is given implicitly, by the formula:
+ 
+Average age at infection
+Not obvious from the above framing of the model, but another very important validation test as we use age-at-infection data all the time in calibration.  
+In an S(E)IR model with demography and without age-dependent mixing, the average age at infection should be:
+ 
+Furthermore, in equilibrium (after burnin), the age distribution of infections should follow an exponential distribution with this mean
+And the equilibium age distribution of recovered fraction should be the corresponding cumulative distribution function
+which is useful both for validation and for initializing near the equilibrium.  
+ 
+When we get to implementing a model with age-structured mixing / force of infection vs. age functions, which we will want, there are similar analytically tractable solutions in terms of piecewise exponentials.  
+ 
+Resonant frequency
+Without any forcing terms in the equations (birth seasonality, beta seasonality, etc.), the system should exhibit a natural resonant period.  There are a number of ways to analytically get at this; I find the easiest approximation to be.  
+ 
+Generally, the rates of progression of infection are much shorter than the birth/death rate, so the latter term can be simplified to 1/gamma + 1/sigma, or the sum of the exposed + infectious periods.  
+ 
+SIS model
+ 
+ 
+Multi-node metapopulation simulations
+Here it is a bit trickier to find distinct, mathematical relationships that should be reproducible across simulations, but I'm looking.  The paper here [Kevin McCarthy: Interesting looking review of disease models with movement components](https://teams.microsoft.com/l/message/19:318fb0c2631c4358924cbcb9bf53a3c7@thread.tacv2/1715357984749?tenantId=296b3838-4bd5-496c-bd4b-f456ea743b74&groupId=3cef0609-d18f-4e78-b6fe-e5ae3dda97f7&parentMessageId=1715357984749&teamName=Light-Agent%20Spatial%20model%20for%20ERadication&channelName=Literature&createdTime=1715357984749) might be a good source of potential references.  
+ 
+The paper I link here: [Kevin McCarthy: Another review of movement models in disease modeling](https://teams.microsoft.com/l/message/19:318fb0c2631c4358924cbcb9bf53a3c7@thread.tacv2/1715358134660?tenantId=296b3838-4bd5-496c-bd4b-f456ea743b74&groupId=3cef0609-d18f-4e78-b6fe-e5ae3dda97f7&parentMessageId=1715358134660&teamName=Light-Agent%20Spatial%20model%20for%20ERadication&channelName=Literature&createdTime=1715358134660) considers an SIR model of disease with diffusive elements in space to represent movement
+ 
+and has a formula for the resultant wavespeed c (I believe this is 1-D, so need to dive into this and check dimensionality, how does this scale to a plane)
+ 
+ 
+As a test, this might be something worth looking into, though it's worth looking with caution at how taking this PDE into a finite timestep regime, with constant timesteps for both the reaction and diffusion terms, impacts the observable wavespeed.
