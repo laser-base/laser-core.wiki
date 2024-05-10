@@ -1,5 +1,5 @@
 # Single-node tests
-## SI model
+## SI model without demography
 Without demography, the SI model is as follows:
  
 $\frac{dS}{dt} = -\beta\frac{SI}{N}$
@@ -10,9 +10,14 @@ The last is a standard form logistic equation, with solution
 
 $I(t) = \frac{N}{1+(\frac{N-I_0}{I_0})e^{-\beta t}}$
 
-as expected, with $I=I_0$ at $t=0$, and $I->N$ as $t-> \inf$.  This is a straightforward formula against which model outputs can be tested
+as expected, with $I=I_0$ at $t=0$, and $I->N$ as $t-> \infty$.  This is a straightforward formula against which model outputs can be tested
  
-With constant-population demography (birth rate = death rate), we get
+## SI model with constant-population demography (birth rate = death rate)
+Adding demography, with births = deaths to keep population constant, we have
+
+$\frac{dS}{dt} = -\beta\frac{SI}{N} +\mu N - \mu S$
+$\frac{dI}{dt} = \beta\frac{SI}{N} -\mu I = \beta I \left( 1-\frac{\mu}{\beta} - \frac{I}{N} \right)$
+
 This can again be cast into the form of a logistic equation
  
 The solution for I(t) is analogous to  (1) above with appropriate replacements: beta -> (beta-mu) and N -> ( N (1-mu/beta) ).  
