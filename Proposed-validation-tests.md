@@ -17,7 +17,7 @@ Adding demography, with births = deaths to keep population constant, we have
 
 $\frac{dS}{dt} = -\beta\frac{SI}{N} +\mu N - \mu S$
 
-$\frac{dI}{dt} = \beta\frac{SI}{N} -\mu I = \beta I \left( 1-\frac{\mu}{\beta} - \frac{I}{N} \right)$
+$\frac{dI}{dt} = \beta\frac{SI}{N} -\mu I = \beta I ( 1-\frac{\mu}{\beta} - \frac{I}{N} )$
 
 This can again be cast into the form of a logistic equation:
 
