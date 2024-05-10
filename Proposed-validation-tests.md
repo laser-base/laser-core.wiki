@@ -10,7 +10,7 @@ The last is a standard form logistic equation, with solution
 
 $(1) \qquad I(t) = \frac{N}{1+(\frac{N-I_0}{I_0})e^{-\beta t}}$
 
-as expected, with $I=I_0$ at $t=0$, and $I->N$ as $t-> \infty$.  This is a straightforward formula against which model outputs can be tested
+as expected, with $I=I_0$ at $t=0$, and $I \rightarrow N$ as $t \rightarrow \infty$.  This is a straightforward formula against which model outputs can be tested
  
 ## SI model with constant-population demography (birth rate = death rate)
 Adding demography, with births = deaths to keep population constant, we have
@@ -23,7 +23,7 @@ This can again be cast into the form of a logistic equation:
 
 $\frac{dI}{dt} = (\beta-\mu) I  (1 - \frac{I}{N(1-\frac{\mu}{\beta})}) $
  
-The solution for $I(t)$ is analogous to (1) above with appropriate replacements: $\beta \rightarrow (\beta-\mu)$ and $N \rightarrow N (1-mu/beta) $.  
+The solution for $I(t)$ is analogous to (1) above with appropriate replacements: $\beta \rightarrow (\beta-\mu)$ and $N \rightarrow N (1-\frac{\mu}{\beta}) $.  
  
 Again, validation tests could fit the timeseries $I(t)$ against the formula.  As $t\rightarrow \infty$, $I$ should tend to $N * ( 1 - \frac{\mu}{\beta})$.  
  
@@ -40,7 +40,7 @@ $\frac{dI}{dt} = \sigma E - \gamma I$
 $\frac{dR}{dt} = \gamma I$
 
 In this model, 
-This is not strictly true when demography is included, but remains a very good approximation for diseases that are acute compared to the average lifespan (i.e., gamma & sigma >> mu).  
+This is not strictly true when demography is included, but remains a very good approximation for diseases that are acute compared to the average lifespan (i.e., $\gamma >> \mu$ & $\sigma >> \mu$).  
 The final size of a disease outbreak in this population is given implicitly, by the formula:
  
 Average age at infection
@@ -56,9 +56,9 @@ When we get to implementing a model with age-structured mixing / force of infect
 Resonant frequency
 Without any forcing terms in the equations (birth seasonality, beta seasonality, etc.), the system should exhibit a natural resonant period.  There are a number of ways to analytically get at this; I find the easiest approximation to be.  
  
-Generally, the rates of progression of infection are much shorter than the birth/death rate, so the latter term can be simplified to 1/gamma + 1/sigma, or the sum of the exposed + infectious periods.  
+Generally, the rates of progression of infection are much shorter than the birth/death rate, so the latter term can be simplified to $(\frac{1}{\gamma} + \frac{1}{\sigma})$, or the sum of the exposed + infectious periods.  
  
-SIS model
+### SIS model
  
  
 Multi-node metapopulation simulations
