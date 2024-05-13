@@ -69,11 +69,11 @@ which is useful both for validation and for initializing near the equilibrium.
  
 When a model features age-structured mixing / force of infection vs. age functions, there are similar analytically tractable solutions in terms of piecewise exponentials, readily derivable from results in statistical survival analysis or what is called the catalytic model in disease modeling land.  A very common modeling representation features a force of infection that is constant in time, and age-dependent but constant within $A$ age-groups
 
-$\lambda(a) = \sum_{0}^{\overline{A}}{\beta(a, a') I(a')}$   
+$\lambda(a) = \sum\limits_{0}^{\overline{A}}{\beta(a, a') I(a')}$   
 
 The resulting age distribution of infection will be
 
-$I(a) \sim exp(-\sum_{0}^{a-1}{\lambda(a)})(1-e^{-\lambda(a)})$
+$I(a) \sim exp(-\sum\limits_{0}^{a-1}{\lambda(a)})(1-e^{-\lambda(a)})$
 
 
  
