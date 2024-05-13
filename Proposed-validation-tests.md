@@ -56,14 +56,19 @@ $<A> = \frac{1}{(R_0-1) \mu} = \frac{1}{\mu (\frac{\beta}{\gamma}-1)}$
 
 Which uniquely defines the distribution of age at infection
 
-$I(a) \
+$I(a) \sim \frac{1}{<A>}e^{-\frac{a}{<A>}}
 
 And the equilibrium age distribution of immunity should be the corresponding cumulative distribution function
 
+$R(a) \sim 1 - e^{-\frac{a}{<A>}}
 
 which is useful both for validation and for initializing near the equilibrium.  
  
-When we get to implementing a model with age-structured mixing / force of infection vs. age functions, which we will want, there are similar analytically tractable solutions in terms of piecewise exponentials.  
+When a model features age-structured mixing / force of infection vs. age functions, there are similar analytically tractable solutions in terms of piecewise exponentials, readily derivable from results in statistical survival analysis or what is called the catalytic model in disease modeling land.  A very common modeling representation features a force of infection that is constant in time, and age-dependent but constant within $A$ age-groups: $\lambda(a)$ ( $=\sum_0^\A \beta(a, a') I(a') with a full age-mixing matrix).  The resulting age distribution of infection will be
+
+\I(a) \sim e^{-\sum_0^{a-1} \lambda(a)}(1-e^{-\lambda(a)})
+
+
  
 Resonant frequency
 Without any forcing terms in the equations (birth seasonality, beta seasonality, etc.), the system should exhibit a natural resonant period.  There are a number of ways to analytically get at this; I find the easiest approximation to be.  
