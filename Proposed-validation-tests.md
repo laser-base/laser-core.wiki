@@ -80,19 +80,23 @@ $I(a) \sim e^{-\sum\limits_{a=0}^{a-1}{\lambda(a)}}(1-e^{-\lambda(a)})$
 ## Resonant frequency of S(E)IR model
 Without any forcing terms in the equations (birth seasonality, beta seasonality, etc.), the system should exhibit a natural resonant period.  There are a number of ways to analytically get at this; I find the simplest approximation to be:
  
-$T = 2 pi \sqrt{\overline{A} G} 
+$T = 2 pi \sqrt{\overline{A} G}$ 
 
 where $G$ is the generation time of infections, $G = \frac{1}{\mu + \gamma} + \frac{1}{\mu + \sigma} \approx \frac{1}{\gamma} + \frac{1}{\sigma}$.  
  
-### SIS model
+## SIS model
  
  
-Multi-node metapopulation simulations
+## Multi-node metapopulation simulations
 Here it is a bit trickier to find distinct, mathematical relationships that should be reproducible across simulations, but I'm looking.  The paper here [Kevin McCarthy: Interesting looking review of disease models with movement components](https://teams.microsoft.com/l/message/19:318fb0c2631c4358924cbcb9bf53a3c7@thread.tacv2/1715357984749?tenantId=296b3838-4bd5-496c-bd4b-f456ea743b74&groupId=3cef0609-d18f-4e78-b6fe-e5ae3dda97f7&parentMessageId=1715357984749&teamName=Light-Agent%20Spatial%20model%20for%20ERadication&channelName=Literature&createdTime=1715357984749) might be a good source of potential references.  
  
 The paper I link here: [Kevin McCarthy: Another review of movement models in disease modeling](https://teams.microsoft.com/l/message/19:318fb0c2631c4358924cbcb9bf53a3c7@thread.tacv2/1715358134660?tenantId=296b3838-4bd5-496c-bd4b-f456ea743b74&groupId=3cef0609-d18f-4e78-b6fe-e5ae3dda97f7&parentMessageId=1715358134660&teamName=Light-Agent%20Spatial%20model%20for%20ERadication&channelName=Literature&createdTime=1715358134660) considers an SIR model of disease with diffusive elements in space to represent movement
  
-and has a formula for the resultant wavespeed c (I believe this is 1-D, so need to dive into this and check dimensionality, how does this scale to a plane)
+$\frac{\partial S}{\partial t} = D_S \frac{\partial^2 S}{\partial x^2} - \beta S I$
+$\frac{\partial I}{\partial t} = D_I \frac{\partial^2 I}{\partial x^2} + \beta S I - \gamma I$
+
+The R class is implicit here.  The manuscript lists a formula for the resultant wavespeed c which may be useful as a validation parameter.
  
+$c \geq c_0 = 2\sqrt{\beta S_0 D_I (1 - \frac{\gamma}{\beta S_0})}$
  
-As a test, this might be something worth looking into, though it's worth looking with caution at how taking this PDE into a finite timestep regime, with constant timesteps for both the reaction and diffusion terms, impacts the observable wavespeed.
+As a test, this might be something worth looking into, though it's worth looking with caution - first, I believe this formula is for 1-D diffusion in a line, which we can do but a more interesting case would be 2-D diffusion on the plane.  Second, we'd need a loose look at how taking this PDE into a finite timestep regime, with constant timesteps for both the reaction and diffusion terms, impacts the observable wavespeed. 
