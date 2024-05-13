@@ -52,7 +52,8 @@ $Z = \Sigma I = S_{\inf} - S_0 = S_0 (1-e^{-R_0 (Z+I_0) })$
  
 ## SIR/SEIR model average age at infection
 The impact of age is not obvious from the above framing of the model, but is another very important validation test as we use age-at-infection data all the time in calibration.  (_add refs to age-dependent versions of the model, or catalytic models_).  We can argue, however, that in an endemic equilibrium, all agents should be exposed to a constant risk of infection per unit time, giving rise to an exponential distribution of time to first (and in this model, only) infection.  It can be shown that the average age at infection should be:
-$<A> = \frac{1}{(R_0-1) \mu} = \frac{1}{\mu (\frac{\beta}{\gamma}-1)}$
+
+$<A> = \frac{1}{(R_0-1) \mu} = \frac{1}{\mu (\frac{\beta}{\gamma}-1)}}$
 
 Which uniquely defines the distribution of age at infection
 
@@ -66,7 +67,7 @@ which is useful both for validation and for initializing near the equilibrium.
  
 When a model features age-structured mixing / force of infection vs. age functions, there are similar analytically tractable solutions in terms of piecewise exponentials, readily derivable from results in statistical survival analysis or what is called the catalytic model in disease modeling land.  A very common modeling representation features a force of infection that is constant in time, and age-dependent but constant within $A$ age-groups: $\lambda(a)$ ( $=\sum_0^\A \beta(a, a') I(a') with a full age-mixing matrix).  The resulting age distribution of infection will be
 
-\I(a) \sim e^{-\sum_0^{a-1} \lambda(a)}(1-e^{-\lambda(a)})
+$I(a) \sim e^{-\sum_0^{a-1} \lambda(a)}(1-e^{-\lambda(a)})$
 
 
  
