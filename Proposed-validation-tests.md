@@ -80,7 +80,7 @@ $I(a) \sim e^{-\sum\limits_{a=0}^{a-1}{\lambda(a)}}(1-e^{-\lambda(a)})$
 ## Resonant frequency of S(E)IR model
 Without any forcing terms in the equations (birth seasonality, beta seasonality, etc.), the system should exhibit a natural resonant period.  There are a number of ways to analytically get at this; I find the simplest approximation to be:
  
-$T = 2 pi \sqrt{\overline{A} G}$ 
+$T = 2 \pi \sqrt{\overline{A} G}$ 
 
 where $G$ is the generation time of infections, $G = \frac{1}{\mu + \gamma} + \frac{1}{\mu + \sigma} \approx \frac{1}{\gamma} + \frac{1}{\sigma}$.  
  
