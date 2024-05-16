@@ -6,6 +6,10 @@ As of May 15, 2024, here is a working list of open design questions where we hav
 
 * **migration**. Jonathan has been experimenting with moving infected people away (and back again). Christopher has been using the Kurt Frey approach of "migrating infections".
 
-* TBD
+* **Process nodes separately.** Jonathan has been keeping the whole population together with node or patch id as simply 1 integer property like any other. Christopher has been processing each node separately. There are interesting pros and cons of each approach.
 
-* TBD
+* **Input Files.** Jonathan has been decoupling scenario creation from simulation by having the first step create the modeled population (and births and deaths data) as csv or npy files. Christopher has been ...
+
+* **EULA**. Jonathan has been working with the initial Epidemiologically Useless Light Agents as a complete separate cohort that is only modeled in a way that keeps track of population over time.
+
+* **Mortality.** Jonathan has been modeling mortality by pre-fitting curves for the EULA populations by node and using pre-calculated lifespans for the modeled population.
