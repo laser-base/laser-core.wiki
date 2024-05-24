@@ -13,6 +13,7 @@ Some notes:
 - Developing a ctypes extension requires a compiler. (Numba has a built in compiler.) 
 - Speeding up a C implementation with OpenMP is truly simple.
 - OpenMP naturally uses all the cores it finds, without recompiling, which is very useful for making sure one is leveraging all available hardware, but also means that performance gains tested & recorded will depend on what machine it is being run on.
+- Note that the benefits of parallelization can be mostly eliminated if there is a critical section (e.g., updating a common counter) somewhere in the for loop being parallelized. Though this can usually be fixed by using thread-local storage and then adding an accumulator section at the end. GPT can help with this.
 - SIMD acceleration requires a certain low-level programming comfort. Working code can all be provided by GPT/Copilot, but it can take some trial and error.
 - We expect to provide SIMD implementations for AVX2, AVX512 and SSE. One can compile all of these together but one can only test on the hardware one has. Testing all 3 implementations requires getting a bit fancy, though presumably GHA can support this.
 - We are actively working on a reference, stress test which demonstrates performance numbers on each of these implementations.
@@ -68,7 +69,7 @@ def compiled_c(data: np.ndarray) -> None:
         data
     )
 ```
-****C Part (coming soon):****
+****C Part:****
 ```
 const float one_day = 1.0f/365.0f;
 void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
@@ -79,4 +80,21 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
         }
     }
 }
+```
+
+###C with OpenMP
+```
+#include <omp.h>
+
+const float one_day = 1.0f/365.0f;
+void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
+    #pragma omp parallel for
+    for (size_t i = start_idx; i <= stop_idx; i++) {
+        if( ages[i] >= 0 )
+        {
+            ages[i] += one_day;
+        }
+    }
+}
+
 ```
