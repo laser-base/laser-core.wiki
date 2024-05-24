@@ -16,3 +16,55 @@ Some notes:
 - SIMD acceleration requires a certain low-level programming comfort. Working code can all be provided by GPT/Copilot, but it can take some trial and error.
 - We expect to provide SIMD implementations for AVX2, AVX512 and SSE. One can compile all of these together but one can only test on the hardware one has. Testing all 3 implementations requires getting a bit fancy, though presumably GHA can support this.
 - We are actively working on a reference, stress test which demonstrates performance numbers on each of these implementations.
+
+## Examples
+Let's look at some sample code for a function that ages everyone in our model. We have some expansion slots for the "not yet born" with negative age so we co a condition check in addition to an addition, which makes our code at least not totally trivial.
+
+### Naive Python
+```
+def naive_one(data: np.ndarray) -> None:
+    one_day = np.float32(1.0 / 365)
+    for i in range(data.shape[0]):
+        if data[i] >= 0:
+            data[i] += one_day
+    return
+```
+
+### Numpy
+```
+def vectorized(data: np.ndarray) -> None:
+    one_day = np.float32(1.0 / 365)
+    data[data >= 0] += one_day
+    return
+```
+
+### Numba
+```
+@nb.njit((nb.float32[:],), parallel=True, nogil=True)
+def numbaized(data: np.ndarray) -> None:
+    one_day = np.float32(1.0 / 365)
+    for i in nb.****prange****(data.shape[0]):
+        if data[i] >= 0:
+            data[i] += one_day
+    return
+```
+
+### Compiled C (ctypes extension)
+****Python part:****
+```
+update_ages_lib = ctypes.CDLL('./update_ages.so')
+update_ages_lib.update_ages_vanilla.argtypes = [
+    ctypes.c_size_t,  # start_idx
+    ctypes.c_size_t,  # stop_idx
+    np.ctypeslib.ndpointer(dtype=np.float32, flags='C_CONTIGUOUS')
+]
+def compiled_c(data: np.ndarray) -> None:
+    update_ages_lib.update_ages_vanilla(
+        0,
+        len( data ),
+        data
+    )
+```
+****C Part (coming soon):****
+```
+```
