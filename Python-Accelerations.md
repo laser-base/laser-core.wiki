@@ -10,7 +10,7 @@ Some notes:
 - In theory, if you have GPU hardware, you can go from numba to numba+cuda with just the cuda extension to numba, a decorator and "a little setup code". We have yet to truly demonstrate this for ourselves though.
 - numba doesn't really start to show its worth unless you use prange.
 - Going from numpy to numba or ctypes requires starting to thinking about datatypes.
-- Develop a ctypes extension requires a compiler. (Numba has a built in compiler.) 
+- Developing a ctypes extension requires a compiler. (Numba has a built in compiler.) 
 - Speeding up a C implementation with OpenMP is truly simple.
 - OpenMP naturally uses all the cores it finds, without recompiling, which is very useful for making sure one is leveraging all available hardware, but also means that performance gains tested & recorded will depend on what machine it is being run on.
 - SIMD acceleration requires a certain low-level programming comfort. Working code can all be provided by GPT/Copilot, but it can take some trial and error.
