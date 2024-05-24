@@ -7,6 +7,9 @@ Here are some of the design choices and some experiments results associated with
 ## Turning Off
 Disabling reporting altogether isn't an option for most cases but it's worth doing once to see how much time is spent on it. In my testing, it's about 100s out of a 400s simulation.
 
+## Minimal Reporting
+If we have a burnin period which we know we don't need to include in any analysis, the easiest thing to do it set a "reporting_start" value to limit when we even start reporting. The only downside here is that it adds a dreaded "config param".
+
 ## CSV vs Binary
 It makes sense that converting binary data to human-readable strings all the time would take long, but in my experiments, switching completely to accumulating binary data in memory and writing to disk as an npy file actually was a bit slower.
 
