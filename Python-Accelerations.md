@@ -52,12 +52,15 @@ def numbaized(data: np.ndarray) -> None:
 ### Compiled C (ctypes extension)
 ****Python part:****
 ```
+# 'import' the module
 update_ages_lib = ctypes.CDLL('./update_ages.so')
+# define the interface to the function (datatypes)
 update_ages_lib.update_ages_vanilla.argtypes = [
     ctypes.c_size_t,  # start_idx
     ctypes.c_size_t,  # stop_idx
     np.ctypeslib.ndpointer(dtype=np.float32, flags='C_CONTIGUOUS')
 ]
+# Invoke
 def compiled_c(data: np.ndarray) -> None:
     update_ages_lib.update_ages_vanilla(
         0,
@@ -67,4 +70,13 @@ def compiled_c(data: np.ndarray) -> None:
 ```
 ****C Part (coming soon):****
 ```
+const float one_day = 1.0f/365.0f;
+void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
+    for (size_t i = start_idx; i <= stop_idx; i++) {
+        if( ages[i] >= 0 )
+        {
+            ages[i] += one_day;
+        }
+    }
+}
 ```
