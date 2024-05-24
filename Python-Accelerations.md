@@ -82,7 +82,7 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
 }
 ```
 
-###C with OpenMP
+### C with OpenMP
 ```
 #include <omp.h>
 
@@ -98,3 +98,31 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
 }
 
 ```
+### SIMD (avx2)
+```
+// avxv2
+void update_ages(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
+    #pragma omp parallel for
+    for (size_t i = start_idx; i <= stop_idx; i += 8) {
+        // Load age values into SIMD registers
+        __m256 ages_vec = _mm256_loadu_ps(&ages[i]);
+
+        // Create a vector with the one_day value replicated 8 times
+        __m256 one_day_vec = _mm256_set1_ps(one_day);
+
+        // Mask for elements greater than or equal to zero
+        __m256 mask = _mm256_cmp_ps(ages_vec, _mm256_setzero_ps(), _CMP_GE_OQ);
+
+        // Increment age values by one_day for elements greater than or equal to zero
+        ages_vec = _mm256_blendv_ps(ages_vec, _mm256_add_ps(ages_vec, one_day_vec), mask);
+
+        // Store the result back to memory
+        _mm256_storeu_ps(&ages[i], ages_vec);
+    }
+}
+
+```
+
+### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
+
+https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
