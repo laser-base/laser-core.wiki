@@ -14,4 +14,10 @@ As of May 15, 2024, here is a working list of open design questions where we hav
 
 * **Mortality:** Jonathan has been modeling mortality by pre-fitting curves for the EULA populations by node and using pre-calculated lifespans for the modeled population.
 
+* **Priority Queues:** Jonathan did an investigation as to whether priority queues made sense for things like vaccination. He concluded that the perf didn't pencil out. Chris still interested in doing his own investigation.
+
 * **Support for R users:** A layer of R code + [Reticulate](https://cran.r-project.org/web/packages/reticulate/index.html) may be a solution here.
+
+* **Julia:** Does it make sense to provide a Julia version of our model? What would that entail? What are the pros and cons?
+
+* **Rust:** Does it make sense to provide a Rust version of our model? Parts of the model (extensions?) What would that entail? What are the pros and cons?
