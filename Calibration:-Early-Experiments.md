@@ -25,7 +25,7 @@ In this calibration, we just modeled London, by far the largest city in the mode
 - max wavelet power per period: 1 and 2 years
 
 ### Results
-We actually ran this twice: once calibrating to annual periodicity and once with biennial. Even though this was run back in early/mid May with a slower version of the prototype, the single-node sims ran in 60 seconds, so we were able to run 550 overnight. Both targets seemed to be achievable, with different input values.
+We actually ran this twice: once calibrating to annual periodicity and once with biennial. Even though this was run back in early/mid May with a slower version of the prototype, the single-node sims ran in 60 seconds, so we were able to run 550 overnight. Both targets seemed to be achievable, with different input values. It seemed to point to Base Infectivity values of ~3.19 and a Seasonal Multiplier ~0.93. 
 
 
 ## Experiment 2: Full Spatial (954 nodes)
