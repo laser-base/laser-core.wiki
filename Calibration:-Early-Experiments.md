@@ -16,6 +16,10 @@ The conversion of raw output to calibration metric is done in a post-processing 
 ### Summary
 In this calibration, we just modeled London, by far the largest city in the model -- with ~2.5e6 souls. This let us removed migration entirely from the problem domain and focus on fewer inputs and outputs, and run faster simulations. Our simulations ran for 20 years. The first few years were deemed burnin.
 
+This scenario is fairly interesting because for combinations of values that are too low, we don't get endemicity (post burn-in). And when we do get endemicity, some input value sets lead to annual periodicity, some biennial. It's hard to know a priori what this surface is going to look like.
+
+Note that the goal in these experiments was to find "some input values that worked", not a set of values or any probability distributions.
+
 ### Parameters
 - Base Infectivity
 - Seasonal Multiplier
