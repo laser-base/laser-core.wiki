@@ -21,14 +21,17 @@ In this calibration, we just modeled London, by far the largest city in the mode
 - Seasonal Multiplier
 
 ### Targets
-
+- mean new infections per year (London): 52,000
+- max wavelet power per period: 1 and 2 years
 
 ### Results
+We actually ran this twice: once calibrating to annual periodicity and once with biennial. Even though this was run back in early/mid May with a slower version of the prototype, the single-node sims ran in 60 seconds, so we were able to run 550 overnight. Both targets seemed to be achievable, with different input values.
 
 
 ## Experiment 2: Full Spatial (954 nodes)
 
 ### Summary
+Here we move from single node to all 954 nodes. We keep the values we got from the London-ish calibration, though still allowing a narrow range for them, and add a single new migration parameter and several new spatial-related targets.
 
 ### Parameters
 - Base Infectivity
@@ -36,11 +39,17 @@ In this calibration, we just modeled London, by far the largest city in the mode
 - Migration Fraction (daily fraction of infectious people who migrate)
 
 ### Targets
-- mean new infections per year (all)
-- mean new infections per year
-- mean CCS fraction for big cities
-- CCS median fraction
-- slope of sigmoid fit to plot of "fraction of weeks without cases vs pop size"
+- mean new infections per year (all): 666,200
+- mean new infections per year (London): 52,000
+- mean CCS fraction for big cities: 0.01
+- CCS median fraction: 0.644
+- slope of sigmoid fit to plot of "fraction of weeks without cases vs pop size": -1.78
+
+The last 3 values are all related to the scatter plot of "fraction of weeks without cases vs log pop size" (TBD). 
 
 ### Results
+Trial 100 finished with value: 0.11900160945919191 and parameters: {'base_infectivity': 2.397512282717682, 'migration_fraction': 0.029265491294019837, 'seasonal_multiplier': 0.5683085044755576}. Best is trial 100 with value: 0.11900160945919191.
+
+(Sometimes you get your answer in the last place you look!)
+
 Each simulation completes in about 3 minutes. We ran 100 trials. It seemed to produce acceptable results. Unfortunately I haven't figured out how to get plots from Optuna even though it's supposed to be easily available, so no eye candy yet.
