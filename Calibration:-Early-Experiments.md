@@ -11,6 +11,8 @@ The webservice is built using Flask. It runs inside a docker container. The dock
 
 The conversion of raw output to calibration metric is done in a post-processing step at the end of the sim -- in the container -- and just the set of metrics (keys and values) are returned back to Optuna. A very simple objective function is used to measure the error or delta.
 
+Client code: https://github.com/jonathanhhb/laser/blob/as-a-service/sql_modeling/client/calibrate.py
+
 ## Experiment 1: Single Node (London-ish)
 
 ### Summary
