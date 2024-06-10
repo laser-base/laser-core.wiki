@@ -1,6 +1,9 @@
 # Purpose
 There have been questions about how tightly LASER will be tied to the Python language. This document attempts to show one way that modelers could work in R to run LASER. Note that the model in question here is just one of the LASER prototypes.
 
+# Limitations
+Please note that nothing in here attempts to solve the problem of extending the core LASER with R. This work just shows how one could create input files, run an existing model, and post-process outputs in R.
+
 # Code
 We will mostly be referencing code in this commit: https://github.com/jonathanhhb/laser/commit/54d9d75946267069100f713f5f75015ff59b0616
 
