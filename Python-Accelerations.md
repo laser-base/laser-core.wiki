@@ -19,7 +19,7 @@ Some notes:
 - We are actively working on a reference, stress test which demonstrates performance numbers on each of these implementations.
 
 ## Examples
-Let's look at some sample code for a function that ages everyone in our model. We have some expansion slots for the "not yet born" with negative age so we co a condition check in addition to an addition, which makes our code at least not totally trivial.
+Let's look at some sample code for a function that ages everyone in our model. We have some expansion slots for the "not yet born" with negative age so we co a condition check in addition to an addition, which makes our code at least not totally trivial. We'll also show some sample wallclock times for each one, though a lot can vary depending on what hardware one runs on. For now we're use a 16-core DeepNote VM with 128GB of RAM and run with an array of 1e7 integers uniformly distributed between -8*365 and +24*365.
 
 ### Naive Python
 ```
@@ -31,6 +31,8 @@ def naive_one(data: np.ndarray) -> None:
     return
 ```
 
+Duration: **0:00:15.91715s**
+
 ### Numpy
 ```
 def vectorized(data: np.ndarray) -> None:
@@ -38,6 +40,7 @@ def vectorized(data: np.ndarray) -> None:
     data[data >= 0] += one_day
     return
 ```
+Duration: **0:00:00.09175s**
 
 ### Numba
 ```
@@ -49,6 +52,7 @@ def numbaized(data: np.ndarray) -> None:
             data[i] += one_day
     return
 ```
+Duration: **0:00:00.00314s**
 
 ### Compiled C (ctypes extension)
 ****Python part:****
@@ -88,7 +92,7 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
 
 const float one_day = 1.0f/365.0f;
 void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
-    #pragma omp parallel for
+    #pragma omp parallel for simd
     for (size_t i = start_idx; i <= stop_idx; i++) {
         if( ages[i] >= 0 )
         {
@@ -96,6 +100,8 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
         }
     }
 }
+
+Duration: **0:00:00.00268s**
 
 ```
 ### SIMD (avx2)
