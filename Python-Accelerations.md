@@ -31,7 +31,7 @@ def naive_one(data: np.ndarray) -> None:
     return
 ```
 
-Duration: **0:00:15.91715s**
+Duration: **15.91715s**
 
 ### Numpy
 ```
@@ -53,7 +53,7 @@ def numbaized(data: np.ndarray) -> None:
     return
 ```
 
-Duration: **0:00:00.00314s**
+Duration: **0.00314s**
 30x faster than numpy!
 
 ### Compiled C (ctypes extension)
@@ -87,7 +87,7 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
     }
 }
 ```
-Duration: **0:00:00.028020**
+Duration: **0.028020s**
 
 Slower than Numba without parallelization, but faster than numpy
 
@@ -106,9 +106,12 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
     }
 }
 ```
-Duration: **0:00:00.00268s**
+Duration: **0.00268s**
 
 15% faster than numba.
+
+With -march=native and -ffast-math...
+Duration: **0.000648s**!
 
 ### SIMD (avx2)
 ```
@@ -137,6 +140,13 @@ void update_ages(unsigned long int start_idx, unsigned long int stop_idx, float 
 
 Duration: **0:00:00.000543s**
 5-7x faster than Numba
+
+```
+avx512
+Coming soon
+```
+
+Duration: **0.000346s**
 
 ### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
 
