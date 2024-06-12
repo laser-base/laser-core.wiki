@@ -87,6 +87,9 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
     }
 }
 ```
+Duration: **0:00:00.028020**
+
+Slower than Numba without parallelization, but faster than numpy
 
 ### C with OpenMP
 ```
