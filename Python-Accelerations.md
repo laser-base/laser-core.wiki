@@ -135,6 +135,9 @@ void update_ages(unsigned long int start_idx, unsigned long int stop_idx, float 
 
 ```
 
+Duration: **0:00:00.000543s**
+5-7x faster than Numba
+
 ### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
