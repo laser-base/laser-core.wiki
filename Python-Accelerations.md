@@ -52,7 +52,9 @@ def numbaized(data: np.ndarray) -> None:
             data[i] += one_day
     return
 ```
+
 Duration: **0:00:00.00314s**
+30x faster than numpy!
 
 ### Compiled C (ctypes extension)
 ****Python part:****
@@ -100,10 +102,11 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
         }
     }
 }
-
+```
 Duration: **0:00:00.00268s**
 
-```
+15% faster than numba.
+
 ### SIMD (avx2)
 ```
 // avxv2
