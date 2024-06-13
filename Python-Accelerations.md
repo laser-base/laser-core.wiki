@@ -165,8 +165,18 @@ naive = 17.416576
 numpy = 0.078130
 numba = 0.004040
 c = 0.001324
-simd = 0.000883
+simd (512) = 0.000883
 ```
+
+**12-core Ubuntu laptop**
+```
+naive = 13.695447
+numpy = 0.072277
+numba = 0.003344
+c = 0.002402
+avx2 = 0.002355
+```
+
 ### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
