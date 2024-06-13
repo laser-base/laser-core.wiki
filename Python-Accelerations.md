@@ -196,3 +196,7 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 * avx2 intrinsics seem to be about 25% faster than compiled c with omp and the best gcc flags.
 * avx512 intrinsics seem to be about 50% faster than compiled c with omp and the best gcc flags.
 * We are yet to see the simd extensions to the OpenMP API provide any benefit.
+
+### Caveats
+
+* All of the data so far is for just one function which is simple though not entirely trivial. We should really collect these metrics for about 4 different types of vector math functions.
