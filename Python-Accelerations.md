@@ -174,7 +174,7 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 
 ### Some Conclusions
 
-* numpy looks very fast compares not naive for loops. But not much else.
+* numpy looks very fast compared to naive for-loops. But not much else.
 * numba is typically 20x faster than numpy on 16 cores.
 * numpy presumably uses simd according to [documentation](https://numpy.org/neps/nep-0038-SIMD-optimizations.html) but is not multi-core.
 * naive, numba and c all involve some variation of "universally understandable" for loops, for what that's worth.
