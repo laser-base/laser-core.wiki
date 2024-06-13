@@ -213,7 +213,7 @@ The 10x outperformance of numba by numpy is a reversal of what we were seeing be
 * Naive, Numba and C all involve some variation of "universally understandable" for loops, for what that's worth.
 * Numba should probably be preferred over NumPy in all cases.
 * Compiled C (with OpenMP) is often between 2x and 5x faster than Numba and should be preferred if someone has a C compiler available.
-* Compiled C (with OpenMP) performance can be majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). On some platforms 5x, but on others just 15%. But there are some serious concerns that the corner-cutting in fast-math are unacceptable in terms of accuracy.
+* Compiled C (with OpenMP) performance can be majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). On some platforms 5x, but on others just 15%. But there are some serious concerns that the [corner-cutting](https://stackoverflow.com/questions/7420665/what-does-gccs-ffast-math-actually-do) in fast-math are unacceptable in terms of accuracy.
 * AVX2 intrinsics seem to be about 25% faster than compiled C with OpenMP and the best gcc flags.
 * AVX512 intrinsics seem to be about 50% faster than compiled C with OpenMP and the best gcc flags.
 * We are yet to see the SIMD extensions to the OpenMP API provide any benefit.
@@ -225,5 +225,5 @@ The 10x outperformance of numba by numpy is a reversal of what we were seeing be
 ### Next Steps
 
 * Do perf comparison on more "types" of functions, e.g., reductions, critical section updates, etc.
-* Understand more about -ffast-math and if there are "sub-flags" in there that are responsible for the gain without unacceptable inaccuracies.
+* Understand more about -ffast-math and if there are [sub-flags](https://teams.microsoft.com/l/message/19:meeting_NjdiNDAyMDYtODI3Yi00ZjUxLTk1ZmMtYmYxMDAwOWE3ZTdk@thread.v2/1718289069404?context=%7B%22contextType%22%3A%22chat%22%7D) in there that are responsible for the gain without unacceptable inaccuracies.
 * See if there's some way we can get simd code on the cheap.
