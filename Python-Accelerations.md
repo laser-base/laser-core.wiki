@@ -205,7 +205,7 @@ The 10x outperformance of numba by numpy is a reversal of what we were seeing be
 
 ***
 
-### Some Conclusions
+### Some PRELIMINARY Conclusions
 
 * NumPy looks very fast compared to naive for-loops. But not much else.
 * Numba is typically 20x faster than NumPy on 16 cores.
