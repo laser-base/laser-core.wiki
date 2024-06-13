@@ -151,20 +151,22 @@ Duration: **0.000346s**
 ### Other Machines
 
 **k8s 16 core VM**
+```
 naive = 15.740068
 numpy = 0.090909
 numba = 0.003329
 c = 0.001735
 simd (512) = 0.000998
+```
 
-Codespaces (16-core)
- 
+**Codespaces (16-core)**
+``` 
 naive = 17.416576
 numpy = 0.078130
 numba = 0.004040
 c = 0.001324
 simd = 0.000883
-
+```
 ### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
