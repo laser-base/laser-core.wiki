@@ -182,7 +182,7 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 * naive, numba and c all involve some variation of "universally understandable" for loops, for what that's worth.
 * numba should probably be preferred over numpy in all cases.
 * compiled c (with omp) is often between 2x and 5x faster than numba and should be preferred if someone has a C compiler available.
-* compiled c (with omp) performance is majorly impacted by gcc flags including -ffast-math. We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
+* compiled c (with omp) performance is majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
 * avx2 intrinsics seem to be about 25% faster than compiled c with omp and the best gcc flags.
 * avx512 intrinsics seem to be about 50% faster than compiled c with omp and the best gcc flags.
 * We are yet to see the simd extensions to the OpenMP API provide any benefit.
