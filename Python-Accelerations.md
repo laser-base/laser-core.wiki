@@ -181,6 +181,27 @@ avx2 =       0.002355
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 
+### Testing a different function
+
+I started a comparison of naive/numpy/numba/c on a new function, a little more interesting than the "conditionally add float to floats". This function is from "progress_immunities" and implements:
+
+```
+for each person in the population:
+    if person is immune and their immunity timer is greater than 0:
+        decrement their immunity timer by 1
+        if their immunity timer has reached 0:
+            set their immunity status to False
+```
+
+On 12-core laptop:
+```
+naive = 0:00:28.693374
+numpy = 0:00:00.057744
+numba = 0:00:00.428175
+c = 0:00:00.003224
+```
+
+The 10x outperformance of numba by numpy is a reversal of what we were seeing before. Note that this function operates on 2 vectors, not just one, and does 1 conditional math operation and 1 conditional boolean flip. So there's a little more going on.
 
 ***
 
@@ -192,7 +213,7 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 * Naive, Numba and C all involve some variation of "universally understandable" for loops, for what that's worth.
 * Numba should probably be preferred over NumPy in all cases.
 * Compiled C (with OpenMP) is often between 2x and 5x faster than Numba and should be preferred if someone has a C compiler available.
-* Compiled C (with OpenMP) performance is majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
+* Compiled C (with OpenMP) performance can be majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). On some platforms 5x, but on others just 15%. But there are some serious concerns that the corner-cutting in fast-math are unacceptable in terms of accuracy.
 * AVX2 intrinsics seem to be about 25% faster than compiled C with OpenMP and the best gcc flags.
 * AVX512 intrinsics seem to be about 50% faster than compiled C with OpenMP and the best gcc flags.
 * We are yet to see the SIMD extensions to the OpenMP API provide any benefit.
@@ -200,3 +221,9 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 ### Caveats
 
 * All of the data so far is for just one function which is simple though not entirely trivial. We should really collect these metrics for about 4 different types of vector math functions.
+
+### Next Steps
+
+* Do perf comparison on more "types" of functions, e.g., reductions, critical section updates, etc.
+* Understand more about -ffast-math and if there are "sub-flags" in there that are responsible for the gain without unacceptable inaccuracies.
+* See if there's some way we can get simd code on the cheap.
