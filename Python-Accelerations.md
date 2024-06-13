@@ -2,14 +2,14 @@ Here's a whiteboard diagram we came up with which seemed to communicate our curr
 
 ![image](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/d05ef822-e6a5-4e6f-9034-ed9e8c9ca095)
 
-It's kind of "choose your own adventure". For any given vector computation, one can go as far to the right as one is capable. One can write a numpy implementation and call it good for now. One can go further and do a numba implementation. Or go further and do a ctypes compiled c extension. Or go a bit further and make this faster with OpenMP. Or go even further and make it faster with a SIMD implementation. 
+It's kind of "choose your own adventure". For any given vector computation, one can go as far to the right as one is capable. One can write a NumPy implementation and call it good for now. One can go further and do a Numba implementation. Or go further and do a ctypes compiled C extension. Or go a bit further and make this faster with OpenMP. Or go even further and make it faster with a SIMD implementation. 
 
 Some notes:
-- At the end of the day, from numpy to simd, these are all just ways of operating on contiguous arrays of numbers. All these solutions operate on the same datatypes really.
+- At the end of the day, from NumPy to SIMD, these are all just ways of operating on contiguous arrays of numbers. All these solutions operate on the same datatypes really.
 - numba works on for loops, not numpy operations.
-- In theory, if you have GPU hardware, you can go from numba to numba+cuda with just the cuda extension to numba, a decorator and "a little setup code". We have yet to truly demonstrate this for ourselves though.
-- numba doesn't really start to show its worth unless you use prange.
-- Going from numpy to numba or ctypes requires starting to thinking about datatypes.
+- In theory, if you have GPU hardware, you can go from Numba to Numba+Cuda with just the cuda extension to Numba, a decorator and "a little setup code". We have yet to truly demonstrate this for ourselves though.
+- Numba doesn't really start to show its worth unless you use `prange()`.
+- Going from NumPy to Numba or ctypes requires starting to thinking about datatypes.
 - Developing a ctypes extension requires a compiler. (Numba has a built in compiler.) 
 - Speeding up a C implementation with OpenMP is truly simple.
 - OpenMP naturally uses all the cores it finds, without recompiling, which is very useful for making sure one is leveraging all available hardware, but also means that performance gains tested & recorded will depend on what machine it is being run on.
@@ -31,16 +31,16 @@ def naive_one(data: np.ndarray) -> None:
     return
 ```
 
-Duration: **15.91715s**
+Duration: **15.91715s** (15,917ms)
 
-### Numpy
+### NumPy
 ```
 def vectorized(data: np.ndarray) -> None:
     one_day = np.float32(1.0 / 365)
     data[data >= 0] += one_day
     return
 ```
-Duration: **0:00:00.09175s**
+Duration: **0:00:00.09175s** (92ms)
 
 ### Numba
 ```
@@ -53,8 +53,8 @@ def numbaized(data: np.ndarray) -> None:
     return
 ```
 
-Duration: **0.00314s**
-30x faster than numpy!
+Duration: **0.00314s** (3ms)
+30x faster than NumPy!
 
 ### Compiled C (ctypes extension)
 ****Python part:****
@@ -87,9 +87,9 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
     }
 }
 ```
-Duration: **0.028020s**
+Duration: **0.028020s** (28ms)
 
-Slower than Numba without parallelization, but faster than numpy
+Slower than Numba without parallelization, but faster than NumPy
 
 ### C with OpenMP
 ```
@@ -106,14 +106,14 @@ void update_ages_vanilla(unsigned long int start_idx, unsigned long int stop_idx
     }
 }
 ```
-Duration: **0.00268s**
+Duration: **0.00268s** (2.7ms)
 
-15% faster than numba.
+15% faster than Numba.
 
-With -march=native and -ffast-math...
-Duration: **0.000648s**!
+With `-march=native` and `-ffast-math` ...
+Duration: **0.000648s**! (0.65ms)
 
-### SIMD (avx2)
+### SIMD (AVX2)
 ```
 // avxv2
 void update_ages(unsigned long int start_idx, unsigned long int stop_idx, float *ages) {
@@ -138,46 +138,46 @@ void update_ages(unsigned long int start_idx, unsigned long int stop_idx, float 
 
 ```
 
-Duration: **0:00:00.000543s**
+Duration: **0:00:00.000543s** (0.54ms)
 5-7x faster than Numba
 
 ```
-avx512
+AVX512
 Coming soon
 ```
 
-Duration: **0.000346s**
+Duration: **0.000346s** (0.35ms)
 
 ### Other Machines
 
 **k8s 16 core VM**
 ```
-naive = 15.740068
-numpy = 0.090909
-numba = 0.003329
-c = 0.001735
+naive =     15.740068
+numpy =      0.090909
+numba =      0.003329
+c =          0.001735
 simd (512) = 0.000998
 ```
 
 **Codespaces (16-core)**
 ``` 
-naive = 17.416576
-numpy = 0.078130
-numba = 0.004040
-c = 0.001324
+naive =     17.416576
+numpy =      0.078130
+numba =      0.004040
+c =          0.001324
 simd (512) = 0.000883
 ```
 
 **12-core Ubuntu laptop**
 ```
-naive = 13.695447
-numpy = 0.072277
-numba = 0.003344
-c = 0.002402
-avx2 = 0.002355
+naive =     13.695447
+numpy =      0.072277
+numba =      0.003344
+c =          0.002402
+avx2 =       0.002355
 ```
 
-### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
+### SIMD (SSE & AVX2 & AVX512 with run-time instruction set detection)
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 
@@ -186,16 +186,16 @@ https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
 
 ### Some Conclusions
 
-* numpy looks very fast compared to naive for-loops. But not much else.
-* numba is typically 20x faster than numpy on 16 cores.
-* numpy presumably uses simd according to [documentation](https://numpy.org/neps/nep-0038-SIMD-optimizations.html) but is not multi-core.
-* naive, numba and c all involve some variation of "universally understandable" for loops, for what that's worth.
-* numba should probably be preferred over numpy in all cases.
-* compiled c (with omp) is often between 2x and 5x faster than numba and should be preferred if someone has a C compiler available.
-* compiled c (with omp) performance is majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
-* avx2 intrinsics seem to be about 25% faster than compiled c with omp and the best gcc flags.
-* avx512 intrinsics seem to be about 50% faster than compiled c with omp and the best gcc flags.
-* We are yet to see the simd extensions to the OpenMP API provide any benefit.
+* NumPy looks very fast compared to naive for-loops. But not much else.
+* Numba is typically 20x faster than NumPy on 16 cores.
+* NumPy presumably uses SIMD according to [documentation](https://numpy.org/neps/nep-0038-SIMD-optimizations.html) but is not multi-core.
+* Naive, Numba and C all involve some variation of "universally understandable" for loops, for what that's worth.
+* Numba should probably be preferred over NumPy in all cases.
+* Compiled C (with OpenMP) is often between 2x and 5x faster than Numba and should be preferred if someone has a C compiler available.
+* Compiled C (with OpenMP) performance is majorly impacted by gcc flags including [-ffast-math](https://simonbyrne.github.io/notes/fastmath/). We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
+* AVX2 intrinsics seem to be about 25% faster than compiled C with OpenMP and the best gcc flags.
+* AVX512 intrinsics seem to be about 50% faster than compiled C with OpenMP and the best gcc flags.
+* We are yet to see the SIMD extensions to the OpenMP API provide any benefit.
 
 ### Caveats
 
