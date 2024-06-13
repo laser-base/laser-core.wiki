@@ -148,6 +148,39 @@ Coming soon
 
 Duration: **0.000346s**
 
+### Other Machines
+
+**k8s 16 core VM**
+naive = 15.740068
+numpy = 0.090909
+numba = 0.003329
+c = 0.001735
+simd (512) = 0.000998
+
+Codespaces (16-core)
+ 
+naive = 17.416576
+numpy = 0.078130
+numba = 0.004040
+c = 0.001324
+simd = 0.000883
+
 ### SIMD (sse & avx2 & avx512 with run-time instruction set detection)
 
 https://gist.github.com/clorton/16d8ca411c83058b31c6275a4e54f352
+
+
+***
+
+### Some Conclusions
+
+* numpy looks very fast compares not naive for loops. But not much else.
+* numba is typically 20x faster than numpy on 16 cores.
+* numpy presumably uses simd according to [documentation](https://numpy.org/neps/nep-0038-SIMD-optimizations.html) but is not multi-core.
+* naive, numba and c all involve some variation of "universally understandable" for loops, for what that's worth.
+* numba should probably be preferred over numpy in all cases.
+* compiled c (with omp) is often between 2x and 5x faster than numba and should be preferred if someone has a C compiler available.
+* compiled c (with omp) performance is majorly impacted by gcc flags including -ffast-math. We should check if the the corners that are cut by fast-math are acceptable in terms of accuracy.
+* avx2 intrinsics seem to be about 25% faster than compiled c with omp and the best gcc flags.
+* avx512 intrinsics seem to be about 50% faster than compiled c with omp and the best gcc flags.
+* We are yet to see the simd extensions to the OpenMP API provide any benefit.
