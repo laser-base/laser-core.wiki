@@ -77,3 +77,8 @@ Here's a current example with the reference data visualization: http://10.24.49.
 ***
 ## Update (June 19, 2024)
 There is now a single script ```https://github.com/InstituteforDiseaseModeling/laser/blob/jbloedow/end_of_may_wip/jb/utils/folium_animate_from_sqlite.py``` which will take a simulation_output.csv file and create a sim_animation.html file. The script includes an instruction for how to serve this if one doesn't want to just load it directly into a browser.
+
+We will soon be creating a pip installable package (laser? idmlaser? laser-core?) such that one could do:
+```
+python -m idmlaser.animate <output file>
+```
