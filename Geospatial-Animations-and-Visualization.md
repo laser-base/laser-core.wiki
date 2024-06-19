@@ -72,3 +72,8 @@ KML is great if you want to make people use Google Earth.
 The html file produced by Folium can be tens of MB. To host this I created a Dockerfile, built a docker image with Jenkins, hosted in Artifactory, and deployed in my kubernetes cluster created in VMWare (Aria). Then produces an internally accessible IP address that folks can hit from their browser.
 
 Here's a current example with the reference data visualization: http://10.24.49.67:8080/. (Note that this particular endpoint could easily go out of date.)
+
+
+***
+## Update (June 19, 2024)
+There is now a single script ```https://github.com/InstituteforDiseaseModeling/laser/blob/jbloedow/end_of_may_wip/jb/utils/folium_animate_from_sqlite.py``` which will take a simulation_output.csv file and create a sim_animation.html file. The script includes an instruction for how to serve this if one doesn't want to just load it directly into a browser.
