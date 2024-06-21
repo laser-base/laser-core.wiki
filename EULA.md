@@ -1,7 +1,7 @@
 # EULA
 
 ## Summary
-EULA stands for Epidemiologically Useless Light Agents. This can be 90% of the total population. The idea is to stop actively modeling agents who are permanently immune without completely losing track of them. Even using technology which makes modeling faster, we think we might be able to get a 10x speedup by moving these agents out of the actively modeled population. And depending on the EULA approach, we may also be able to save memory. We've explored several options:
+EULA stands for Epidemiologically Uninteresting Light Agents. This can be 90% of the total population. The idea is to stop actively modeling agents who are permanently immune without completely losing track of them. Even using technology which makes modeling faster, we think we might be able to get a 10x speedup by moving these agents out of the actively modeled population. And depending on the EULA approach, we may also be able to save memory. We've explored several options:
 
 1) **Default/Nothing**. Model them and work around them. This is the default.
 
