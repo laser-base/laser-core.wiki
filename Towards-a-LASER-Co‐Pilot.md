@@ -35,7 +35,7 @@ from langchain.llms import OpenAI
 
 loader = TextLoader("/home/jbloedow/DEV/LASER/laser/jb/combo_code_for_gpt.txt")
 
-embeddings = OpenAIEmbeddings(organization='org-xtFG29UTyChVNdULUpkRgYp4')
+embeddings = OpenAIEmbeddings(organization='<org id>') # maybe org isn't necessary
 index = VectorstoreIndexCreator(embedding=embeddings).from_loaders([loader])
 
 llm = OpenAI(temperature=0)
