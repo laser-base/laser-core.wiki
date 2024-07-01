@@ -23,7 +23,7 @@ langchain is a popular emerging Python library for doing RAGs and custom LLMs.
 
 # Methods
 
-Here we use some simple langchain code to ingest a single composite file of code and documentation and let the user ask 'typical' questions, so we can get a sense of the quality of the answers.
+Here we use some simple langchain code to ingest a single composite file of code and documentation of my early laser prototype and let the user ask 'typical' questions, so we can get a sense of the quality of the answers.
 
 ## Code:
 ```
