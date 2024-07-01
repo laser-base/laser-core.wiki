@@ -99,4 +99,7 @@ I need to say more here. I'm generally pretty impressed by the kinds of answers 
 
 # Next Steps
 
-TBD.
+1. Add a few more files to training corpus.
+2. Turn into a simple webservice.
+3. Test on CL version.
+4. Put in hands of actual users.
