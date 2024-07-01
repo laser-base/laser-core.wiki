@@ -29,14 +29,11 @@ Here we use some simple langchain code to ingest a single composite file of code
 ```
 from langchain_openai import OpenAIEmbeddings
 
-from langchain_community.document_loaders import WebBaseLoader
-from langchain_community.document_loaders import Docx2txtLoader
-from langchain_community.document_loaders import TextLoader
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import WebBaseLoader, Docx2txtLoader,TextLoader,PyPDFLoader
 from langchain.indexes import VectorstoreIndexCreator
 from langchain.llms import OpenAI
 
-loader = TextLoader("/home/jbloedow/PLAY/LASER/laser/jb/combo_code_for_gpt.txt")
+loader = TextLoader("/home/jbloedow/DEV/LASER/laser/jb/combo_code_for_gpt.txt")
 
 embeddings = OpenAIEmbeddings(organization='org-xtFG29UTyChVNdULUpkRgYp4')
 index = VectorstoreIndexCreator(embedding=embeddings).from_loaders([loader])
@@ -50,7 +47,9 @@ while True:
     print(index.query(question,llm=llm))
 ```
 
-***
+### Implementation Notes.
+1. Note that I manually decided which files to put into my combo file: I included all python scripts, all .md files (a main README.md and a quickstart.mb I created by nbconverting my Quickstart.ipynb notebook), and the output of running tree on the root directory of the package. Being judicious about what goes in here, and maybe what doesn't, is kind of important. 
+2. I tried using a DirectoryReader to just slurp up ever file found under a root node but while that's impressive in terms of all the file formats that langchain can process, it ultimately broke my install because I had to install nvidia libraries and all sorts of stuff, so I gave up that. That still seems cool, but too much of a rabbit hole at this point.
 
 # Results
 
@@ -93,3 +92,11 @@ The E&W example models measles, the CCS (1 node) example models a generic diseas
 
 **Enter a question (or 'Q' to quit): How is measles modeled in terms of susceptibilities, incubation, transmission, and recovery?**
 Measles is modeled by assigning each agent an "age" in years, an "infected" boolean flag, an "infection_timer" countdown, an "incubation_timer" countdown, an "immunity" boolean flag, an "immunity_timer" countdown, and an "expected_lifespan" value. The "age" is used in the "update_ages.cpp" code to age agents by 1 day each day. The "infected" flag is set to True when an agent is infected and is used in the "progress_infections" function to simulate the spread of the disease. The "infection_timer" and "incubation_timer" countdowns are used to track the progression of the disease in infected agents. The "immunity" flag is set to True when an agent has developed immunity to the disease and the "immunity_timer" countdown is used to track the duration of immunity. The "expected_lifespan" value is used to determine the age at which an agent will die.
+
+# Analysis
+
+I need to say more here. I'm generally pretty impressed by the kinds of answers I'm getting but ultimately I'm very demanding of what I want this to be able to do. I ultimately want to be able to have this tool generate all the code the user needs, including command line code to run as well as new model code.
+
+# Next Steps
+
+TBD.
