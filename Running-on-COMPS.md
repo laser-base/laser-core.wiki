@@ -1,11 +1,11 @@
-Here's what I did.
+Here's what I did. (Using past tense, since this is a report of one way to do it, not a generalized recipe yet)
 
 # Published idmlaser (my version) to our pypi.
 ```
 python3 -m twine upload --verbose --repository-url https://packages.idmod.org/api/pypi/idm-pypi-production/ dist/idmlaser-0.0.5-py3-none-any.whl
 ```
 
-# Create a Singularity Definition File
+# Created a Singularity Definition File
 
 This is not optimized yet.
 
@@ -50,22 +50,22 @@ From: rockylinux:9
     Container for running LASER prototype on COMPS
 ```
 
-Save this to ```laser.def```.
+Saved this to ```laser.def```.
 
 # Create SIF locally
 ```
 singularity build sifs/laser.sif laser.def
 ```
-You'll need to have singularity installed to do that.
+You'll need to have singularity installed to do that. Installing singularity can be a challenge. This can be done on COMPS too.
 
-# Upload to COMPS and Record Asset Collection Id
+# Uploaded to COMPS and Recorded Asset Collection Id
 ```
 python3.9 -m COMPS create_asset_collection sifs/
 ```
 
-I copy-pasted the AC ID from the console to a file called ```laser.id```.
+I copy-pasted the AC ID from the console to a file called ```laser.id```. You can use my AC ID now if you want.
 
-# Create local collection of input files
+# Created local collection of input files
 ```
 python3.9 -m idmlaser.utils.build_template_workspace
 ```
@@ -74,7 +74,6 @@ And follow instructions to select a directory and a scenario.
 # Copy relevant input files to local inputs/ dir
 After running both of my example scenarios I had:
 ```
-.
 ├── inputs
 │   ├── demographics_settings.py
 │   ├── fits.npy
@@ -94,14 +93,19 @@ After running both of my example scenarios I had:
 ├── sifs
 │   └── laser.sif
 ```
-# Create run script.
+
+"inputs" was the single-node synthetic demo. inputs_ew was for England and Wales.
+Note: I had to copy fits.npy by hand because my script has a bug which doesn't generate this for you yet. (TBD)
+
+# Created run script.
 
 See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/jb/run_laser_on_comps.py
 
-# Make sure run script points to inputs dir.
+# Make sure run script points to a valid inputs dir. E.g.,
 ```
     task.common_assets.add_directory('inputs_ew')
 ```
+
 # Run
 ```
 python3.9 run_laser_on_comps.py
