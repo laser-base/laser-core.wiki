@@ -72,8 +72,29 @@ python3.9 -m idmlaser.utils.build_template_workspace
 And follow instructions to select a directory and a scenario.
 
 # Copy relevant input files to local inputs/ dir
-
-# Created run script.
+After running both of my example scenarios I had:
+```
+.
+├── inputs
+│   ├── demographics_settings.py
+│   ├── fits.npy
+│   ├── modeled_pop.csv.gz
+│   └── settings.py
+├── inputs_ew
+│   ├── attraction_probabilities.csv
+│   ├── cbrs_ew.csv
+│   ├── cities.csv
+│   ├── demographics_settings.py
+│   ├── engwal_modeled.csv.gz
+│   ├── fits.npy
+│   └── settings.py
+├── laser.def
+├── laser.id
+├── run_laser_with_sif.py
+├── sifs
+│   └── laser.sif
+```
+# Create run script.
 
 See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/jb/run_laser_on_comps.py
 
@@ -83,3 +104,6 @@ See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/
 ```
 python3.9 run_laser_on_comps.py
 ```
+
+# Observe Results
+You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=24a2057e-c738-ef11-aa15-9440c9be2c51&mode=list&orderby=DateCreated+desc&count=100&offset=0&selectedId=26a2057e-c738-ef11-aa15-9440c9be2c51) and [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=006ad648-cd38-ef11-aa15-9440c9be2c51&offset=0&count=100&selectedId=026ad648-cd38-ef11-aa15-9440c9be2c51&mode=list&resizer=502C502C0).
