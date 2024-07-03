@@ -52,7 +52,7 @@ From: rockylinux:9
 
 Saved this to ```laser.def```.
 
-# Create SIF locally
+# Created SIF locally
 ```
 singularity build sifs/laser.sif laser.def
 ```
