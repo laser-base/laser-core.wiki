@@ -94,7 +94,7 @@ See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/
 ```
 python3.9 run_laser_on_comps.py
 ```
-Wait 10 seconds for the single node example or 4 minutes for the England & Wales one.
+Wait 10 seconds for the single node example or 3-4 minutes for the England & Wales one, assuming they are running for 20 years.
 
 # Observe Results
 You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=24a2057e-c738-ef11-aa15-9440c9be2c51&mode=list&orderby=DateCreated+desc&count=100&offset=0&selectedId=26a2057e-c738-ef11-aa15-9440c9be2c51) and [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=006ad648-cd38-ef11-aa15-9440c9be2c51&offset=0&count=100&selectedId=026ad648-cd38-ef11-aa15-9440c9be2c51&mode=list&resizer=502C502C0).
