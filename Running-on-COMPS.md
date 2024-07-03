@@ -99,11 +99,14 @@ After running both of my example scenarios I had:
 See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/jb/run_laser_on_comps.py
 
 # Make sure run script points to inputs dir.
-
+```
+    task.common_assets.add_directory('inputs_ew')
+```
 # Run
 ```
 python3.9 run_laser_on_comps.py
 ```
+Wait 10 seconds for the single node example or 4 minutes for the England & Wales one.
 
 # Observe Results
 You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=24a2057e-c738-ef11-aa15-9440c9be2c51&mode=list&orderby=DateCreated+desc&count=100&offset=0&selectedId=26a2057e-c738-ef11-aa15-9440c9be2c51) and [here](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=006ad648-cd38-ef11-aa15-9440c9be2c51&offset=0&count=100&selectedId=026ad648-cd38-ef11-aa15-9440c9be2c51&mode=list&resizer=502C502C0).
