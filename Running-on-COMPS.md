@@ -7,14 +7,11 @@ python3 -m twine upload --verbose --repository-url https://packages.idmod.org/ap
 
 # Created a Singularity Definition File
 
-This is not optimized yet.
-
 ```
 Bootstrap: docker
 From: rockylinux:9
 
 %post
-    dnf -y install python39
     dnf -y install python3-pip
     dnf -y install gcc-c++
     dnf -y install sudo
@@ -23,28 +20,15 @@ From: rockylinux:9
 
     python3 -m pip install pip --upgrade
     python3 -m pip install idmlaser -i https://packages.idmod.org/api/pypi/pypi-production/simple
-    ln -s /usr/bin/python3 /usr/bin/python
-
-    # This part didn't end up getting used so far
-    mkdir -p workspace
-
-    cp /var/tmp/sandbox/settings.py workspace/
-    cp /var/tmp/sandbox/demographics_settings.py workspace/
-    cp /var/tmp/sandbox/modeled_pop.csv.gz workspace/
-    cp /var/tmp/sandbox/fits.npy workspace/
-
-    # Ensure permissions are correct
-    chmod -R 755 workspace/
 
 %runscript
 
 %environment
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64/mpich/lib
     export INPUT_ROOT=Assets
     export HEADLESS=1
 
 %labels
-    Author jbloedow@idmod.org
+    Author jonathan.bloedow@gatesfoundation.org
 
 %help
     Container for running LASER prototype on COMPS
