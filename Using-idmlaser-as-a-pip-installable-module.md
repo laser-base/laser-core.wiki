@@ -47,3 +47,6 @@ pushd /var/tmp/sandbox
 
 Or whatever path you chose.
 
+```
+python3 -m idmlaser.measles
+```
