@@ -20,7 +20,8 @@ In the current prototype, our modeled population dataframe has an "expected_life
 The eagle-eyed will notice that the get_beta_samples function is essentially duplicated in a couple of places. That will be fixed soon.
 
 The age-at-death distribution from the current code and parameters looks like:
-(trying to copy-paste).
+
+![Screenshot from 2024-07-08 17-29-09](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/d75df508-e4c2-4776-8646-c0e746cfd6d0)
 
 Note that we have talked about having a one-time calculation of death and setting a bit/flag. I personally haven't attempted that or checked if it's more efficient. 
 
