@@ -24,6 +24,10 @@ The age-at-death distribution from the current code and parameters looks like:
 
 ![Screenshot from 2024-07-08 17-29-09](https://github.com/InstituteforDiseaseModeling/laser/assets/13157334/d75df508-e4c2-4776-8646-c0e746cfd6d0)
 
-Note that we have talked about having a one-time calculation of death and setting a bit/flag. I personally haven't attempted that or checked if it's more efficient. 
+## Notes
 
-Note that it's possible that the current code doesn't always check if a modeled population agent is still alive in various places.
+* We have talked about having a one-time calculation of death and setting a bit/flag. I personally haven't attempted that or checked if it's more efficient. 
+
+* The current code doesn't always check if a modeled population agent is still alive in various "step functions". Sometimes that's not an error because, for example, increasing ages for "dead" people each timestep might be more performant than checking each agent first to see if their age is < their expected_lifespan. It's still possible that having an "active" flag that is set once and checked in each step function is more efficient, but at this point I doubt it. But it's certainly possible that there is a step function that does incorrectly operate on effectively dead agents.
+
+* The current code doesn't do any "swapping" anymore, so dead people are not swapped out over the Active Agent Event Horizon. The latest data shows that it's more efficient to leave them in place and ignore them when necessary. 
