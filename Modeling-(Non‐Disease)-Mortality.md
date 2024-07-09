@@ -4,7 +4,8 @@ In the laser-jb prototype, natural (non-disease) mortality is modeled as follows
 
 1) EULA mortality is done using the precalculated fitted curves for the declining population of each node over time.
 
-2) The modeled population mortality is done by excluding from all the counts anyone with an age > expected_lifespan. expected lifesan is set during initialization. The formulae for these are intended to be placeholder math that's "the simplest way of doing something vaguely interesting" with the expectation that you'd replace with something more sophisticated and suitable to the modeled setting.
+2) The modeled population mortality is done by excluding from all the counts anyone with an ```age``` > ```expected_lifespan```. ```expected_lifespan``` is set during initialization. The formulae for these are intended to be placeholder math that's "the simplest way of doing something not entirely unplausible" with the expectation that you'd replace with something more sophisticated and suitable to the modeled setting.
+
 Note that this highly optimized-for-speed approach doesn't enable a nice real-time reporting of "how many people died this timestep".
 
 # EULA Mortality
