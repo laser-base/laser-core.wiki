@@ -42,6 +42,88 @@ But it isn't simply a matter of choosing to go "OO" or not, or to use classes or
             self.y += dy
 ```
 
+### 3b. Singletons or Modules.
+
+If you want the benefits of a class, such as encapsulation and member data and functions, but you will never need multiple instances, you can use a singleton pattern or simply utilize a module. Here's how you can do each:
+
+**Singleton Pattern**
+
+The singleton pattern ensures that a class has only one instance and provides a global point of access to it. This pattern is useful if you want to control the creation of an object and ensure that only one instance is used throughout your application.
+
+Here’s an example of a singleton pattern in Python:
+
+```
+class Singleton:
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if not cls._instance:
+            cls._instance = super(Singleton, cls).__new__(cls, *args, **kwargs)
+        return cls._instance
+
+    def __init__(self):
+        self.incubation_period = 7
+
+    def get_incubation_period(self):
+        return self.incubation_period
+
+    def set_incubation_period(self, new_value):
+        self.incubation_period = new_value
+```
+
+**Usage**
+```
+singleton = Singleton()
+print(singleton.get_incubation_period())  # Output: 7
+singleton.set_incubation_period(10)
+print(singleton.get_incubation_period())  # Output: 10
+
+another_singleton = Singleton()
+print(another_singleton.get_incubation_period())  # Output: 10
+```
+
+In this example, Singleton class will always return the same instance when instantiated.
+
+### Module-Level Encapsulation
+
+If you don't need the complexity of a singleton and want to keep things simpler, you can use module-level encapsulation. This is effective in Python because a module is only initialized once and can hold state between function calls.
+
+Here’s how you can achieve encapsulation using a module:
+
+**my_module.py**
+```
+_incubation_period = 7
+
+def get_incubation_period():
+    return _incubation_period
+
+def set_incubation_period(new_value):
+    global _incubation_period
+    _incubation_period = new_value
+```
+You can then use this module in your application:
+
+```
+import my_module
+
+print(my_module.get_incubation_period())  # Output: 7
+my_module.set_incubation_period(10)
+print(my_module.get_incubation_period())  # Output: 10
+```
+**Comparison**
+
+    Singleton Pattern:
+        Use if you need more structured code and potential future expansion where you might benefit from object-oriented principles.
+        Provides clear encapsulation and can be extended with inheritance or other OOP features.
+        Slightly more complex to implement compared to a module.
+
+    Module-Level Encapsulation:
+        Use if you want a simpler approach and don't need the additional structure or complexity of a class.
+        Straightforward and leverages Python's module system.
+        Ideal for small scripts or when you need to maintain state within a module.
+
+Both approaches provide encapsulation and a single point of access to the data and functions, but the choice depends on the complexity and future scalability needs of your project.
+
 ## 4. Encapsulation and Inheritance
 
     Description: Creating a new class from an existing class (base class), inheriting its attributes and methods.
