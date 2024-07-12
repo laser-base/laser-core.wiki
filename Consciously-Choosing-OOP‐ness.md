@@ -24,7 +24,7 @@ But it isn't simply a matter of choosing to go "OO" or not, or to use classes or
     };
 ```
 
-   Note that a python module (file) can function in many ways as a C struct.
+   Note that a python module (file) can function in many ways as a C struct. Also note that there all members are public. There are no private or protected members.
 
 ## 3. Encapsulation with Methods (Basic Classes)
 
