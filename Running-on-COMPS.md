@@ -119,5 +119,6 @@ You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#ex
 
 # Run At Scale (Sweeps)
 
-## COMING SOON
-Quick & dirty code checked in [here](https://github.com/InstituteforDiseaseModeling/laser/tree/jb_modulify/jb/client/). 
+Code [here](https://github.com/InstituteforDiseaseModeling/laser/tree/jb_modulify/jb/client/). 
+
+There is a run script ```run_laser_with_sif.py``` which uses a new Task: PyConfiguredSingularityTask, which is in the file laser_task.py. The run script demonstrates how to run a 3x3x3x3 multidimensional sweep.
