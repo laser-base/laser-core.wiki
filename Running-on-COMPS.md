@@ -46,6 +46,7 @@ You'll need to have singularity installed to do that. Installing singularity can
 ```
 python3.9 -m COMPS create_asset_collection sifs/
 ```
+I copy-pasted the AC ID from the console to a file called ```laser.id```. You can use my AC ID now if you want.
 
 # Alternative: Make SIF on COMPS
 
@@ -65,8 +66,6 @@ if __name__ == '__main__':
         # Write ID file
         sbi.asset_collection.to_id_file("laser.id")
 ```
-
-I copy-pasted the AC ID from the console to a file called ```laser.id```. You can use my AC ID now if you want.
 
 # Created local collection of input files
 ```
