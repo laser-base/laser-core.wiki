@@ -47,6 +47,25 @@ You'll need to have singularity installed to do that. Installing singularity can
 python3.9 -m COMPS create_asset_collection sifs/
 ```
 
+# Alternative: Make SIF on COMPS
+
+h/t Josh Suresh for this code
+```
+#!/usr/bin/env python
+
+from idmtools.core.platform_factory import Platform
+from idmtools_platform_comps.utils.singularity_build import SingularityBuildWorkItem
+
+if __name__ == '__main__':
+    platform = Platform("CALCULON")
+    sbi = SingularityBuildWorkItem(name="Create sif from Artifactory dockerfile", definition_file="my_local_laser.def", image_name="my_new_laser.sif")
+    sbi.tags = dict(my_key="my_value")
+    sbi.run(wait_until_done=True, platform=platform)
+    if sbi.succeeded:
+        # Write ID file
+        sbi.asset_collection.to_id_file("laser.id")
+```
+
 I copy-pasted the AC ID from the console to a file called ```laser.id```. You can use my AC ID now if you want.
 
 # Created local collection of input files
