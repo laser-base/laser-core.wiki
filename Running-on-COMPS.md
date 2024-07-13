@@ -120,3 +120,4 @@ You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#ex
 # Run At Scale (Sweeps)
 
 ## COMING SOON
+Quick & dirty code checked in [here](https://github.com/InstituteforDiseaseModeling/laser/tree/jb_modulify/jb/client/). 
