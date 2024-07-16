@@ -97,11 +97,11 @@ After running both of my example scenarios I had:
 ```
 
 "inputs" was the single-node synthetic demo. inputs_ew was for England and Wales.
-Note: I had to copy fits.npy by hand because my script has a bug which doesn't generate this for you yet. (TBD)
+Note: I had to copy fits.npy by hand because my script has a bug which doesn't generate this for you yet.
 
 # Created run script.
 
-See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/jb/run_laser_on_comps.py
+See here: https://github.com/InstituteforDiseaseModeling/laser/blob/jb_modulify/jb/run_laser_on_comps.py (currently broken)
 
 # Make sure run script points to a valid inputs dir. E.g.,
 ```
