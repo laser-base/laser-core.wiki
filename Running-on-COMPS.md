@@ -122,3 +122,10 @@ You can see a couple of successful COMPS runs [here](https://comps.idmod.org/#ex
 Code [here](https://github.com/InstituteforDiseaseModeling/laser/tree/jb_modulify/jb/client/). 
 
 There is a run script ```run_laser_with_sif.py``` which uses a new Task: ```PyConfiguredSingularityTask```, which is in the file ```laser_task.py```. The run script demonstrates how to run a 3x3x3x3 multidimensional sweep.
+
+# A Note About Assets, Paths, and Common Errors
+There are "Common Assets" and "Transient Assets".
+- Common Assets are the same across an Experiment and live in the Assets sub-directory.
+- Transient Assets vary across an Experiment, per Simulation, and live in the top level (main) sub-directory.
+So any files or scripts that are part of a sweep will likely be per-simulation transient assets in the top-level directory.
+This of course matters when loading or importing files. The top level directory should always be in the python path. But the Assets directory will need to be added to the sys.path list for an import to work on a file in there. 
