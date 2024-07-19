@@ -129,3 +129,6 @@ There are "Common Assets" and "Transient Assets".
 - Transient Assets vary across an Experiment, per Simulation, and live in the top level (main) sub-directory.
 So any files or scripts that are part of a sweep will likely be per-simulation transient assets in the top-level directory.
 This of course matters when loading or importing files. The top level directory should always be in the python path. But the Assets directory will need to be added to the sys.path list for an import to work on a file in there. 
+
+# A Note About Specifying COMPS Resources
+We use the ```add_schedule_config``` function to specify node_group and other resources. See full documentation [here](https://docs.idmod.org/projects/idmtools/en/latest/platforms/comps/scheduling.html).
