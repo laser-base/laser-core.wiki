@@ -13,7 +13,7 @@ As of June 15, 2024, here is a working list of open design questions where we ha
 
 * **Mortality:** Jonathan has been modeling mortality by pre-fitting curves for the EULA populations by node and using pre-calculated lifespans for the modeled population.
 
-* **Priority Queues:** Jonathan did an investigation as to whether priority queues made sense for things like vaccination. He concluded that the perf didn't pencil out. Chris still interested in doing his own investigation.
+* **Priority Queues:** Jonathan [did an investigation](https://github.com/InstituteforDiseaseModeling/laser/wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors) as to whether priority queues made sense for things like vaccination. He concluded that the perf didn't pencil out. Chris still interested in doing his own investigation.
 
 * **Julia:** Does it make sense to provide a Julia version of our model? What would that entail? What are the pros and cons?
 
