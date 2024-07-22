@@ -7,7 +7,7 @@ As of June 15, 2024, here is a working list of open design questions where we ha
 
 * **Process nodes separately:** Jonathan has been keeping the whole population together with node or patch id as simply 1 integer property like any other. Christopher has experimented with processing each node separately. There are interesting pros and cons of each approach.
 
-* **Input Files:** Jonathan has been decoupling scenario creation from simulation by having the first step create the modeled population (and births and deaths data) as CSV or .npy files. Christopher has been initializing the population de novo on each run. At some point it comes down to whether we choose to think of model initialization as a separate pre-processing step or as part of running the model itself.
+* **Input Files:** Jonathan has been decoupling scenario creation from simulation by having the first step create the modeled population (and births and deaths data) as CSV or .npy files. Christopher has been initializing the population de novo on each run. At some point it comes down to whether we choose to think of model initialization as a separate pre-processing step or as part of running the model itself. See [here](https://github.com/InstituteforDiseaseModeling/laser/wiki/Data-Input-Files).
 
 * **EULAs:** Jonathan has been working with the initial Epidemiologically Useless Light Agents as a complete separate cohort that is only modeled in a way that keeps track of population over time. Christopher has not yet optimized ignoring inactive (recovered or deceased) agents.
 
