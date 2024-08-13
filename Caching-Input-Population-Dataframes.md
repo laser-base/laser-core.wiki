@@ -10,7 +10,7 @@ Caching the input file provides an additional benefit. Caching seems to get a 75
 
 It's worth mentioning that one limitation of this experiment/test was that we were adding cached files as we went, and the process of discovering whether the current set of inputs has a cached input file already involves searching through all the hdf5 files on disk in the cache dir until one is found. We only have to inspect the attributes section, but the mean worst case scenario (is that a thing?), with 100 cached files, is that we have to search through 50 files each time. It would be worth testing wallclock times of all EULA ages with the full set of cached files present. Note that these files are rather large and some platforms have run out of disk space during the test.
 
-The "net net" conclusion, at this point least, is that with EULA (age=5) and caching, a 400s simulation can be brought down to ~45s.
+The "net net" conclusion, at this point least, is that with EULA (age=5) and caching, a 400s simulation can be brought down to ~45s (35-50s observed).
 
 CAVEAT: I'm honestly still not 100% confident that my test environment is completely valid.
 
