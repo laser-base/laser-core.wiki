@@ -13,17 +13,23 @@ We were asked to do a little "apples-to-apples", bare metal comparison of LASER 
 
 ## Design Details
 
-### Scenario. Both EMOD and LASER had working versions of Measles in England and Wales in the 1950s and these are highly spatial, so it made sense to use this for the exercise.
+### Scenario.
+Both EMOD and LASER had working versions of Measles in England and Wales in the 1950s and these are highly spatial, so it made sense to use this for the exercise.
 
-### Population. The population was chosen to be as big as possible while still running in about an hour.
+### Population.
+The population was chosen to be as big as possible while still running in about an hour.
 
-### Nodes. These ought to be the same. Investigating why EMOD has more than LASER. Note also that in the existing EMOD example, we were pruning out nodes with populations before a certain threshold. This was because with our 5% sampling rate, a population of 2000 people, say, would come to 100 agents, which really doesn't perform well when our susceptible population is mostly under 5, or about 5-10 agents. This same math comes into effect if we sample at 100% but scale down the population in absolute terms.
+### Nodes.
+These ought to be the same. Investigating why EMOD has more than LASER. Note also that in the existing EMOD example, we were pruning out nodes with populations before a certain threshold. This was because with our 5% sampling rate, a population of 2000 people, say, would come to 100 agents, which really doesn't perform well when our susceptible population is mostly under 5, or about 5-10 agents. This same math comes into effect if we sample at 100% but scale down the population in absolute terms.
 
-### Duration. Could easily be 20 years, but 10 years proves the same point.
+### Duration.
+Could easily be 20 years, but 10 years proves the same point.
 
-### Sampling. In order to get the best apples-to-apples comparison, we did away with all the resampling/downsampling optimizations that a modeler would exploit in EMOD or LASER. In EMOD, we adaptively downsample immune individuals. In LASER, we use EULAs. So while this creates a 'fairer' comparison in some sense, it also means the numbers don't really represent how one would really use either system.
+### Sampling.
+In order to get the best apples-to-apples comparison, we did away with all the resampling/downsampling optimizations that a modeler would exploit in EMOD or LASER. In EMOD, we adaptively downsample immune individuals. In LASER, we use EULAs. So while this creates a 'fairer' comparison in some sense, it also means the numbers don't really represent how one would really use either system.
 
-### Platform. It was easy enough to run both on COMPS to get the best numbers on common, high powered hardware.
+### Platform.
+It was easy enough to run both on COMPS to get the best numbers on common, high powered hardware.
 
 
 # Features
@@ -39,7 +45,10 @@ We were asked to do a little "apples-to-apples", bare metal comparison of LASER 
 - EMOD scenario has 1450 nodes while LASER has 940. Investigating.
 
 # Results
-EMOD: 
+COMPS:
+- [EMOD (800k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=1e615f2f-f263-ef11-aa16-b88303911bc1&selectedId=1f615f2f-f263-ef11-aa16-b88303911bc1)
+- [LASER (800k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=d289519c-a264-ef11-aa16-b88303911bc1&selectedId=d489519c-a264-ef11-aa16-b88303911bc1)
+
 EMOD runs in about 66 minutes while LASER runs in about 35 seconds.
 
 # Open Items
