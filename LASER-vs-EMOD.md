@@ -11,6 +11,21 @@ We were asked to do a little "apples-to-apples", bare metal comparison of LASER 
 * **Platform**: COMPS​
 * **Parellelization**: Multicore​
 
+## Design Details
+
+### Scenario. Both EMOD and LASER had working versions of Measles in England and Wales in the 1950s and these are highly spatial, so it made sense to use this for the exercise.
+
+### Population. The population was chosen to be as big as possible while still running in about an hour.
+
+### Nodes. These ought to be the same. Investigating why EMOD has more than LASER. Note also that in the existing EMOD example, we were pruning out nodes with populations before a certain threshold. This was because with our 5% sampling rate, a population of 2000 people, say, would come to 100 agents, which really doesn't perform well when our susceptible population is mostly under 5, or about 5-10 agents. This same math comes into effect if we sample at 100% but scale down the population in absolute terms.
+
+### Duration. Could easily be 20 years, but 10 years proves the same point.
+
+### Sampling. In order to get the best apples-to-apples comparison, we did away with all the resampling/downsampling optimizations that a modeler would exploit in EMOD or LASER. In EMOD, we adaptively downsample immune individuals. In LASER, we use EULAs. So while this creates a 'fairer' comparison in some sense, it also means the numbers don't really represent how one would really use either system.
+
+### Platform. It was easy enough to run both on COMPS to get the best numbers on common, high powered hardware.
+
+
 # Features
 - SEIR
 - Migration
@@ -21,6 +36,7 @@ We were asked to do a little "apples-to-apples", bare metal comparison of LASER 
 # Discrepancies
 - EMOD has disease deaths
 - Endemicity is robust to population scaling in EMOD but seems to require recalibration in LASER prototype.
+- EMOD scenario has 1450 nodes while LASER has 940. Investigating.
 
 # Results
 EMOD: 
