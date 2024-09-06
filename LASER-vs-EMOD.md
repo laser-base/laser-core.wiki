@@ -62,7 +62,8 @@ COMPS:
 ![image](https://github.com/user-attachments/assets/e9dd37cf-22e1-404d-b1a3-1ca28dd6ca69)
 (Sorry, 20 years)
 
-EMOD runs in about 66 minutes while LASER runs in about 35 seconds.
+800k: EMOD runs in about 66 minutes (with too many births) while LASER runs in about 35 seconds.
+370k: EMOD runs in 25 minutes, while LASER runs in about 20 seconds.
 
 # Open Items
 - Scaling population up and down in EMOD doesn't seem to be playing nicely with how fertility was being done in the example with the result that the CBR seems to be doubling (too many babies) in the "800k population" version. 
