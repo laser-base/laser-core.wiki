@@ -59,7 +59,7 @@ COMPS:
 - [LASER (800k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=d289519c-a264-ef11-aa16-b88303911bc1&selectedId=d489519c-a264-ef11-aa16-b88303911bc1)
 
 - [LASER (370k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=566dc3ae-bd6b-ef11-aa17-9440c9be2c51&count=81)
-![image](https://github.com/user-attachments/assets/e9dd37cf-22e1-404d-b1a3-1ca28dd6ca69)
+![image](https://github.com/user-attachments/assets/e9dd37cf-22e1-404d-b1a3-1ca28dd6ca69): 40 seconds
 (Sorry, 20 years)
 
 EMOD runs in about 66 minutes while LASER runs in about 35 seconds.
