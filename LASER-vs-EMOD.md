@@ -51,7 +51,7 @@ COMPS:
 ![image](https://github.com/user-attachments/assets/7e0f7216-2373-4920-ad1c-40fd60bf6092)
 ![image](https://github.com/user-attachments/assets/5c6013c4-e538-432c-a6ec-eedb7fe37bbc)
 
-- [EMOD (370k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a14b41be-016c-ef11-aa17-9440c9be2c51&mode=list&selectedId=a44b41be-016c-ef11-aa17-9440c9be2c51&resizer=502C962C0)
+- [EMOD (370k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a14b41be-016c-ef11-aa17-9440c9be2c51&mode=list&selectedId=a44b41be-016c-ef11-aa17-9440c9be2c51&resizer=502C962C0): 26 minutes
 ![image](https://github.com/user-attachments/assets/464ff259-e6e5-4d0a-a3fa-fdbc99a4497e)
 ![image](https://github.com/user-attachments/assets/1a00a613-eaa3-4972-9701-b31674c9c8b7)
 ![image](https://github.com/user-attachments/assets/e10eb251-94ed-4407-b879-d283f148e14a)
