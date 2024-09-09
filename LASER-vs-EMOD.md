@@ -64,10 +64,8 @@ It was easy enough to run both on COMPS to get the best numbers on common, high 
 
 ### LASER
 
-[Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=566dc3ae-bd6b-ef11-aa17-9440c9be2c51&count=81)
-![image](https://github.com/user-attachments/assets/e9dd37cf-22e1-404d-b1a3-1ca28dd6ca69)
-(Sorry, vizualized over 20 years)
-
+[Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=5145658e-d26e-ef11-aa17-9440c9be2c51&selectedId=5245658e-d26e-ef11-aa17-9440c9be2c51)
+![image](https://github.com/user-attachments/assets/bb6e95db-77a6-42a4-9ae0-2718d37a0056)
 **_370k: EMOD runs in 25 minutes, while LASER runs in about 25 seconds._**
 
 # Open Items
