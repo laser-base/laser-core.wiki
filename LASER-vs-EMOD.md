@@ -51,10 +51,16 @@ It was easy enough to run both on COMPS to get the best numbers on common, high 
 
 ### EMOD
 
-![Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a14b41be-016c-ef11-aa17-9440c9be2c51&mode=list&selectedId=a44b41be-016c-ef11-aa17-9440c9be2c51&resizer=502C962C0): 26 minutes
-![image](https://github.com/user-attachments/assets/464ff259-e6e5-4d0a-a3fa-fdbc99a4497e)
-![image](https://github.com/user-attachments/assets/1a00a613-eaa3-4972-9701-b31674c9c8b7)
-![image](https://github.com/user-attachments/assets/e10eb251-94ed-4407-b879-d283f148e14a)
+[Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a4d206db-916c-ef11-aa17-9440c9be2c51&selectedId=a5d206db-916c-ef11-aa17-9440c9be2c51&resizer=502C502C0)
+
+![image](https://github.com/user-attachments/assets/7593e0f6-2275-4623-9296-524e22ae4155)
+*Population*
+
+![image](https://github.com/user-attachments/assets/c2ca5202-5040-4708-b2a7-37ea1d6bc984)
+*Births*
+
+![image](https://github.com/user-attachments/assets/ea67df73-2d42-4f59-ba97-4df13f4977a3)
+*Prevalence*
 
 ### LASER
 
