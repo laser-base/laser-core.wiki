@@ -46,16 +46,21 @@ It was easy enough to run both on COMPS to get the best numbers on common, high 
 - EMOD scenario has 1450 nodes while LASER has 940, reflecting slightly different original data.
 
 # Results
-COMPS:
 
-- [EMOD (370k)](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a14b41be-016c-ef11-aa17-9440c9be2c51&mode=list&selectedId=a44b41be-016c-ef11-aa17-9440c9be2c51&resizer=502C962C0): 26 minutes
+## 370k Initial Pop running on COMPS
+
+### EMOD
+
+![Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=a14b41be-016c-ef11-aa17-9440c9be2c51&mode=list&selectedId=a44b41be-016c-ef11-aa17-9440c9be2c51&resizer=502C962C0): 26 minutes
 ![image](https://github.com/user-attachments/assets/464ff259-e6e5-4d0a-a3fa-fdbc99a4497e)
 ![image](https://github.com/user-attachments/assets/1a00a613-eaa3-4972-9701-b31674c9c8b7)
 ![image](https://github.com/user-attachments/assets/e10eb251-94ed-4407-b879-d283f148e14a)
 
-- [LASER (370k): 40 seconds](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=566dc3ae-bd6b-ef11-aa17-9440c9be2c51&count=81)
+### LASER
+
+[Experiment](https://comps.idmod.org/#explore/Simulations?filters=ExperimentId=566dc3ae-bd6b-ef11-aa17-9440c9be2c51&count=81)
 ![image](https://github.com/user-attachments/assets/e9dd37cf-22e1-404d-b1a3-1ca28dd6ca69)
-(Sorry, 20 years)
+(Sorry, vizualized over 20 years)
 
 **_370k: EMOD runs in 25 minutes, while LASER runs in about 25 seconds._**
 
