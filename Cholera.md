@@ -6,6 +6,10 @@ This page is created to document the earliest work being done on the LASER-Chole
 
 https://gilesjohnr.github.io/MOSAIC-docs/model-description.html#eq:system
 
+# Starting Point
+
+Northern Nigeria Measles Model (NNMM) LASER.
+
 # Branch
 
 https://github.com/InstituteforDiseaseModeling/laser/tree/cholera
