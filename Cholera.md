@@ -1,3 +1,7 @@
+# Purpose
+
+This page is created to document the earliest work being done on the LASER-Cholera model. At this time, the development work is on its 4th day, so we're just getting started here.
+
 # Spec
 
 https://gilesjohnr.github.io/MOSAIC-docs/model-description.html#eq:system
