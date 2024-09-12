@@ -50,4 +50,4 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 
 ## Perf snapshot
 
-Coming soon...
+![image](https://github.com/user-attachments/assets/77b135e0-7111-4d98-8dd5-67b7d51125d6)
