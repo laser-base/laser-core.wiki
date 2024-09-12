@@ -46,4 +46,4 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 
 ## Perf snapshot
 
-![image](https://github.com/user-attachments/assets/ba4c196c-9a0f-43a0-a008-790e71ea0a30)
+Coming soon...
