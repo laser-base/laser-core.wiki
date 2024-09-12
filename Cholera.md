@@ -17,6 +17,7 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 - [No EULAs](https://github.com/InstituteforDiseaseModeling/laser/tree/cholera)
 - [Environmental Transmission Route](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/transmission.py#L136)
 - [New parameters](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/cholera.py#L47)
+- [Immune Decay](![Screenshot from 2024-09-12 08-33-27](https://github.com/user-attachments/assets/8139e060-d6c9-4d3a-97a9-f64ada183b89))
 
 # Initial Results
 
@@ -35,3 +36,10 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 ## Combined transmission
 
 ![Screenshot from 2024-09-11 22-03-32](https://github.com/user-attachments/assets/d1079001-f0fb-4a47-8cb9-95e58104e0e8)
+
+## Way Ahead
+
+- A lot of the new cholera input parameters are highly oversimplified. The goal so far as been structural/qualitative, not quantitative.
+- Parameter sensitivity to the new parameters has been started.
+- No spatial validation has been attempted.
+- As of this writing, the model runs a lot more slowly -- no EULAs, more reporting.
