@@ -43,3 +43,7 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 - Parameter sensitivity to the new parameters has been started.
 - No spatial validation has been attempted.
 - As of this writing, the model runs a lot more slowly -- no EULAs, more reporting.
+
+## Perf snapshot
+
+![image](https://github.com/user-attachments/assets/ba4c196c-9a0f-43a0-a008-790e71ea0a30)
