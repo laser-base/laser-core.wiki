@@ -17,7 +17,7 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 - [No EULAs](https://github.com/InstituteforDiseaseModeling/laser/tree/cholera)
 - [Environmental Transmission Route](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/transmission.py#L136)
 - [New parameters](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/cholera.py#L47)
-- [Immune Decay](![Screenshot from 2024-09-12 08-33-27](https://github.com/user-attachments/assets/8139e060-d6c9-4d3a-97a9-f64ada183b89)
+- [Immune Decay](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/intrahost.py#L64)
 
 # Initial Results
 
