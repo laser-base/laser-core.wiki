@@ -26,7 +26,7 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 
 ## Enviro transmission only (very slow decay)
 
-![Screenshot from 2024-09-12 09-08-46](https://github.com/user-attachments/assets/3babe0be-0237-4641-8d46-9dce29f78efc)
+![Screenshot from 2024-09-12 08-33-27](https://github.com/user-attachments/assets/985d4812-021a-4ca1-ac65-9fcfbce774c4)
 
 ## Enviro transmission only (faster decay)
 
