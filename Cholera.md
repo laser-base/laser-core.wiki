@@ -47,6 +47,10 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 ## 4.4: Immunity
 - Already well supported, but now waning everywhere with susceptibility_timer.
 - Biggest impact is that we need more agents for the entire sim since we don't have the performance benefit of an R cohort.
+- Natural Infection: https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/intrahost.py#L66
+- Vaccination: https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/ri.py#L124 
+- Maternal: ? (Right now doing 6 months per Measles, but easy to remove; nothing in spec)
+- Initialization (4.9): https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/immunity.py#L30
 
 ## 4.5: Migration
 - No changes from Measles.
