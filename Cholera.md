@@ -23,6 +23,41 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 - [New parameters](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/cholera.py#L47)
 - [Immune Decay](https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/intrahost.py#L64)
 
+# Mapping Spec Features to LASER Capabilities
+
+## 4.1: Intrahost/States
+- S -> S (already extant fro Measles)
+- Added E  (already extant fro Measles) even though not in spec. From distribution or constant.
+- I -> I (already extant fro Measles)
+- R -> Waning Immunity, simple uniform draw from 3 to 6 years for now.
+- "W" -> Environmental transmission route added to contact. See below for details.
+- V -> RI and SIA delivering (waning) immunity already extant from Measles.
+- Cases (all) -> To be done in post from incidence report
+- Disease Deaths -> Also to be done in post; no disease deaths at runtime.
+
+## 4.2: Seasonality (Contact)
+- Applied as multiplier on beta in transmission. Input as formula or precalculated LUT.
+
+## 4.3: Environmental Transmission
+- Read in suitability (psi) csv/dataframe; calculate delta (decay rate) and beta_env for each timestep and node.
+- Seasonality applied as multiplier on beta_env in transmission. Input as formula or precalculated LUT.
+- Zeta -> Environmental shedding is a simulation-level input parameter, constant across the sim.
+- WASH -> Read in as csv/dataframe for each timestep and node; applied during transmission. IS THIS RUNTIME INTERVENTION ALSO? That's easy too. 
+
+## 4.4: Immunity
+- Already well supported, but now waning everywhere with susceptibility_timer.
+- Biggest impact is that we need more agents for the entire sim since we don't have the performance benefit of an R cohort.
+
+## 4.5: Migration
+- No changes from Measles.
+
+## 4.6: Cases
+- Treated as post-processing activity; will dictate reporting which will impact perf.
+
+## 4.7: Demographics
+- No changes from Measles. Been using Northern Nigeria as placeholder for prototyping.
+
+
 # Initial Results
 
 ## Contact transmission only
