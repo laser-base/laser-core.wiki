@@ -26,9 +26,9 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 # Mapping Spec Features to LASER Capabilities
 
 ## 4.1: Intrahost/States
-- S -> S (already extant fro Measles)
-- Added E  (already extant fro Measles) even though not in spec. From distribution or constant.
-- I -> I (already extant fro Measles)
+- S -> S (already extant from Measles)
+- Added E (already extant from Measles) even though not in spec. From distribution or constant.
+- I -> I (already extant from Measles)
 - R -> Waning Immunity, simple uniform draw from 3 to 6 years for now.
 - "W" -> Environmental transmission route added to contact. See below for details.
 - V -> RI and SIA delivering (waning) immunity already extant from Measles.
@@ -39,14 +39,14 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 - Applied as multiplier on beta in transmission. Input as formula or precalculated LUT.
 
 ## 4.3: Environmental Transmission
-- Read in suitability (psi) csv/dataframe; calculate delta (decay rate) and beta_env for each timestep and node.
-- Seasonality applied as multiplier on beta_env in transmission. Input as formula or precalculated LUT.
-- Zeta -> Environmental shedding is a simulation-level input parameter, constant across the sim.
+- Read in suitability ($\psi$) csv/dataframe; calculate $\delta$ (decay rate) and $\beta^{env}_{jt}$ for each timestep and node.
+- Seasonality applied as multiplier on $\beta^{env}_{jt}$ in transmission. Input as formula or precalculated LUT.
+- $\zeta$ -> Environmental shedding is a simulation-level input parameter, constant across the sim.
 - WASH -> Read in as csv/dataframe for each timestep and node; applied during transmission. IS THIS RUNTIME INTERVENTION ALSO? That's easy too. 
 
 ## 4.4: Immunity
 - Already well supported, but now waning everywhere with susceptibility_timer.
-- Biggest impact is that we need more agents for the entire sim since we don't have the performance benefit of an R cohort.
+- Biggest impact is that we need more agents for the entire sim since we don't have the performance benefit of a recovered (R) cohort.
 - Natural Infection: https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/intrahost.py#L66
 - Vaccination: https://github.com/InstituteforDiseaseModeling/laser/blob/cholera/nnmm/mods/ri.py#L124 
 - Maternal: ? (Right now doing 6 months per Measles, but easy to remove; nothing in spec)
