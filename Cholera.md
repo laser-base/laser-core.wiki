@@ -90,3 +90,5 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 ## Perf snapshot
 
 ![image](https://github.com/user-attachments/assets/77b135e0-7111-4d98-8dd5-67b7d51125d6)
+
+At this time, we're simulating 100 million agents for 5 years (all agents, all timesteps) with continuous transmission in 4.5 minutes.
