@@ -41,7 +41,7 @@ We tested 3 different approaches to writing 57 million 4-column records to memor
 
 ### Memory-Mapped Files
 
-The first approach was to use memory-mapped files.
+The first approach was to use memory-mapped files. Using a memory-mapped file allows for faster continuous appending by avoiding costly memory reallocations, leveraging direct disk access to reduce I/O overhead, and efficiently scaling through the operating system's paging mechanism without pre-allocating all memory upfront
 
 ```
 (imports)
@@ -159,7 +159,7 @@ This ran in about 2.5 minutes also.
 
 ### Virtual Memory
 
-This approach is based on an insight from Christopher Lorton.
+This approach is based on an insight from Christopher Lorton. It's actually pretty convergent with the first approach.
 
 > Reserve large amounts of memory through the virtual memory system and then only realizing the memory that we actually need. For example - reserve space for 1B reports, virtually, but then only actualize pages in memory as needed. I think we can create a "virtual" NumPy array for this. That is, NumPy supports wrapping its metadata around a user allocated chunk of memory so we can do the "allocation" and NumPy will surface the memory as an ndarray. 
 
