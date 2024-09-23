@@ -210,4 +210,4 @@ This also took about 2.5 minutes to complete.
 
 None of the non-property approaches seem to be fast enough for LASER with the quantity of recording we'll need to do. The property approach seems preferable if we have a single infection per agent. Perhaps some hybrid approach which records the first infection in the property and reinfections in a report, which will probably be a few million records instead of tens of millions, will be the best solution?
 
-Thoughts?
+We're also going to explore a Python/C hybrid solution. Some prototypes in pure C are very fast (mere seconds) suggesting that if we can move as much functionality as possible into a ctypes module we may get what we need. 
