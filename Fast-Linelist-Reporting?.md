@@ -35,7 +35,7 @@ This approach works and is very fast, adding at most 10 seconds to 7 minute simu
 
 ## Clever Ways to Write Many Rows Fast
 
-We tested 3 different approaches to writing 57 million 4-column records to memory and at some point disk. We relied on ChatGPT for code. We ran these tests completely outside of LASER.
+We tested 3 different approaches to writing 57 million 4-column records to memory and at some point to disk. We ran these tests completely outside of LASER, in order to understand best case scenario from the data writing itself.
 
 (All implementations provided by GPT4)
 
