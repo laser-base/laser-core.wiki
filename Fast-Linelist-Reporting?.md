@@ -390,4 +390,4 @@ void close_writer() {
 
 ```
 ## Results
-This takes just over 1 minute to complete. Which is a lot better than our other solutions, but still surprisingly slower than the all-C solution. It would seem that just the act of calling the ctypes function 57 million times adds 1 minute.
+This takes just over 1 minute to complete. Which is a lot better than our other solutions, but still surprisingly slower than the all-C solution. It would seem that just the act of calling the ctypes function 57 million times adds 1 minute. If we can batch these up and do 1 call each timestep, we might be close to a solution here.
