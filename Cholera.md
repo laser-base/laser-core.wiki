@@ -119,7 +119,7 @@ I would probably change that to point to "suitability.csv" and then symlink to e
 
 Actually right now (measles model) this is handled with a single line of code:
 ```
-        beta_effective = model.params.beta + model.params.seasonality_factor * np.sin(2 * np.pi * (tick - model.params.seasonality_phase) / 365)
+beta_effective = model.params.beta + model.params.seasonality_factor * np.sin(2 * np.pi * (tick - model.params.seasonality_phase) / 365)
 ``` 
 But the cholera spec makes it seem like we might want this to vary by node/patch and also vary by year (climate vs weather) and we may want to fit to data rather than just have a simple sine wave. All of which may be better handled by pre-generating a complete data series for each location, or a partial point series for linear interpolation from.
 
