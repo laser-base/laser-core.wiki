@@ -84,6 +84,8 @@ Note that there's a branch called 'cholera' and a top-level script called choler
 
 Below are the set of input data files currently being used in the prototype. They data can easily be changed to represent different demographics. Any of the other structural details can be changed as needed. This information is provided to add clarity.
 
+![laser_diagram_io](https://github.com/user-attachments/assets/dfb29a48-e80c-4034-8033-4b30272f07df)
+
 ### Initial Populations by Node
 Total populations by LGA ([nigeria.py](https://raw.githubusercontent.com/InstituteforDiseaseModeling/laser/refs/heads/cholera/src/idmlaser_cholera/mods/nigeria.py))
 
