@@ -402,7 +402,7 @@ It was a top priority to avoid runtime reallocations.
 
 Note that we now call a function to calculate the number of new infections in each node prior to this step and the results of that is stored in ```new_infections``` array. If ```new_infections[0]``` is 10, that means the first 10 elements of new_infection_ids are set aside for node 0 to populate, and the 11th element is set aside for the first infectee id in node 1 (assuming 1 has non-zero new infections).
 
-### Non-Blocking New Infectee Calculations
+### Non-Blocking New Infectee Notifications
 
 We didn't want to kill the performance of our core transmission loop by having all the parallel threads block every time there was an infectee selected because the memory collecting this data (or even the index counter) was global. By modifying our core transmission loop to be "sharded" by node, we can have parallelization operate nodewise and as long as the section of our accumulator array for each node is known ahead of time, each node can be processed autonomously and in parallel.
 
