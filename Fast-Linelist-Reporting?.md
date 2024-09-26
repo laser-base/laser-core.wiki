@@ -403,11 +403,15 @@ It was a top priority to avoid runtime reallocations.
 Note that we now call a function to calculate the number of new infections in each node prior to this step and the results of that is stored in ```new_infections``` array. If ```new_infections[0]``` is 10, that means the first 10 elements of new_infection_ids are set aside for node 0 to populate, and the 11th element is set aside for the first infectee id in node 1 (assuming 1 has non-zero new infections).
 
 ### Non-Blocking New Infectee Calculations
-(TBD)
+
+We didn't want to kill the performance of our core transmission loop by having all the parallel threads block every time there was an infectee selected because the memory collecting this data (or even the index counter) was global. By modifying our core transmission loop to be "sharded" by node, we can have parallelization operate nodewise and as long as the section of our accumulator array for each node is known ahead of time, each node can be processed autonomously and in parallel.
 
 ### Flushing Ring-Buffer
 
-The report itself is implemented in a compiled C ctypes extension module which has a function 
+In the reporter we also wanted to avoid reallocating memory and expensive repeated writes to disk. 
+A fixed-size buffer holds multiple records before flushing them to disk. Each record contains information like agent IDs, infection ages, times, and nodes. The buffer uses a ring (circular) structure, where once the buffer is full, it is flushed to disk, and new data overwrites old data starting from the beginning of the buffer. The buffer is flushed (written to disk) when it becomes full (or when the simulation ends -- this might not be true yet!). We add records in a per-timestep batch of arrays of matching data (IDs, ages, times, and nodes).
+
+The report is implemented in a compiled C ctypes extension module which has a function:
 
 ```
 write_records_batch( infected_ids_arr, ages_at_infection, np.ones(total_infections).astype(np.uint32) * tick, # current timestep np.repeat(np.arange(num_nodes), new_infections).astype(np.uint32), total_infections ) 
