@@ -391,3 +391,44 @@ void close_writer() {
 ```
 ## Results
 This takes just over 1 minute to complete. Which is a lot better than our other solutions, but still surprisingly slower than the all-C solution. It would seem that just the act of calling the ctypes function 57 million times adds 1 minute. If we can batch these up and do 1 call each timestep, we might be close to a solution here.
+
+## Final Design & Implementation
+
+### Infected IDs Static Buffer
+
+The `infected_ids_buffer` in transmission.py plays a critical role in holding infected agent IDs. It is allocated once in the Python layer as a flat C-style array with a fixed size, chosen to be no smaller than the maximum number of infections expected during any timestep. It is populated (written to) in the compiled C module for the transmission kernel. It is read back in the Python layer at the end of the transmission step and the contents are passed to the compiled C module for the linelist reporter. The design efficiently combines Python's data handling capabilities (using NumPy) with high-performance operations using a compiled C module through `ctypes`. The infection updates are calculated using a parallelized C function, and the results are logged in a batch reporting mechanism for later analysis.
+
+It was a top priority to avoid runtime reallocations.
+
+Note that we now call a function to calculate the number of new infections in each node prior to this step and the results of that is stored in ```new_infections``` array. If ```new_infections[0]``` is 10, that means the first 10 elements of new_infection_ids are set aside for node 0 to populate, and the 11th element is set aside for the first infectee id in node 1 (assuming 1 has non-zero new infections).
+
+### Non-Blocking New Infectee Calculations
+(TBD)
+
+### Flushing Ring-Buffer
+
+The report itself is implemented in a compiled C ctypes extension module which has a function 
+
+```
+write_records_batch( infected_ids_arr, ages_at_infection, np.ones(total_infections).astype(np.uint32) * tick, # current timestep np.repeat(np.arange(num_nodes), new_infections).astype(np.uint32), total_infections ) 
+```
+
+- We populate each of those arrays from the ids returned in the new_infection_id array. This function is called once per timestep.
+- The records (infected IDs, ages, current time, and nodes) are passed in batches to a C library function (`write_records_batch`) for writing to the linelist (a log for tracking infections over time).
+- The batch-writing mechanism is efficient for both memory management and performance, avoiding frequent I/O operations by accumulating records in a buffer.
+
+#### Design Considerations:
+1. **Memory Efficiency**:
+   - The pre-allocated `infected_ids_buffer` ensures that no memory is reallocated in each timestep. This is crucial for performance when working with potentially large populations and high infection counts.
+   - Converting this buffer to a NumPy array at the reporting stage avoids unnecessary data copying, allowing efficient manipulation in Python.
+
+2. **Parallelization and Speed**:
+   - The core infection transmission logic is offloaded to a parallelized C function (`tx_inner_nodes`), which leverages OpenMP for concurrency. This reduces the computational load on the Python side and ensures fast processing even for large populations.
+
+3. **Batch Reporting**:
+   - The batch reporting (`write_records_batch`) ensures that data is written to disk efficiently, only flushing when necessary, which reduces I/O overhead and ensures smooth simulation runs.
+
+4. **Reusability**:
+   - The entire setup (especially the buffer design) is built for reusability across timesteps. The `infected_ids_buffer` is reused, and its contents are dynamically updated based on the current timestep's infections.
+
+This design ensures that the infection transmission and reporting processes are both computationally efficient and memory-conscious, key factors in large-scale simulations.
