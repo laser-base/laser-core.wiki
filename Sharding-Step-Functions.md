@@ -6,6 +6,8 @@ That approach can work but it gets pretty "chunky". Is there a better way?
 
 What if we "shard" the population (array) into a set of equal-sized blocks and process/update one block at a time? For example, if our update resolution is 7 days, we'll process 1/7th of the population (array) each timestep. After 7 timesteps we'll have processed the entire population. When we do process agents, we move them forward 7 timesteps at once. This gets us our 7x CPU benefit, but maintains a finer resolution as we have individuals reaching 0 every timestep.
 
+## Simplified Demo
+
 Here's the result of doing this in a standalone demo/example.
 
 ![image](https://github.com/user-attachments/assets/684cdfe4-19d6-4b5f-b3c9-155407e3a268)
@@ -25,6 +27,9 @@ Total time spent in Chunk Decrement step: 0.0154 seconds
 ```
 
 Sharding gets us a big win on performance while losing almost nothing in our output.
+
+## 2 Ways to Shard?
+We can use contiguous shards or "strided" shards. The former seems like a much better use of memory, but could potentially not be randomized enough. If contiguous agents tend to be in the same node, then for any given node, the effect of sharding will be "chunky", I think. Also, numba needs a delta of 1, so numba would not be an option. Some experimentation is needed.
 
 # LASER
 
