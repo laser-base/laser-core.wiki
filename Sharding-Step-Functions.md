@@ -28,4 +28,4 @@ Sharding gets us a big win on performance while losing almost nothing in our out
 
 # LASER
 
-Demonstrating this is LASER step functions like immunity timer and other time-consuming sections is TBD.
+Demonstrating this in LASER step functions like immunity timer and other time-consuming sections is TBD.
