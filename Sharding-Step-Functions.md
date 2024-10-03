@@ -18,9 +18,11 @@ We do this 3 ways:
 - Coarsely/naively: every 30th timestep we move everything forward by 30.
 - Sharding
 
+```
 Total time spent in Default Decrement step: 0.4190 seconds
 Total time spent in Sharded Decrement step: **0.0244 seconds**
 Total time spent in Chunk Decrement step: 0.0154 seconds
+```
 
 Sharding gets us a big win on performance while losing almost nothing in our output.
 
