@@ -94,4 +94,7 @@ Zoomed in:
 Strided sharding is a bit slower because it misses the benefit of zipping through purely contiguous data with an absolute minimum of cache misses, but it's still much faster than the original (8.5s vs 35s=**75%**) and maintains a nice smooth behavior.
 
 ## Optimal Delta?
-I will run with various values of delta (while still maintaining viable output) and plot the time spent.
+
+![image](https://github.com/user-attachments/assets/12aa7c0c-b50a-48bc-8447-061d3bfd535e)
+
+This plot shows the number of microseconds spent in the function as a function of the value of "delta" which is how many shards we use. As you can see, once we get to around **8**, we're in diminishing returns.
