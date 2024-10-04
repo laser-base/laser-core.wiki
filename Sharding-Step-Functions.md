@@ -33,4 +33,30 @@ We can use contiguous shards or "strided" shards. The former seems like a much b
 
 # LASER
 
-Demonstrating this in LASER step functions like immunity timer and other time-consuming sections is TBD.
+## Immunity Timer
+
+I explored the effects of applying this approach to one of the LASER step functions. I selected the immunity (susceptibility) countdown timer. The biggest time-user is transmission (~50%) and "ages" (~25%) but immunity timer is still time consuming and also has the advantage of being simple. The ages update also does a census for reporting and for transmission, so that will be explored 2nd.
+
+We'll explore behavior and performance for both contiguous sharding and strided sharding. But first, let's establish the baseline.
+
+### Baseline
+![image](https://github.com/user-attachments/assets/0763e521-33e1-4c33-b3ac-9634a5b08520)
+
+![image](https://github.com/user-attachments/assets/ba1ccb3b-8f94-4423-9a75-7effa7a76ca9)
+
+(35seconds)
+
+### Contiguous Sharding
+Delta=8
+Down to 4 seconds from 35!
+![image](https://github.com/user-attachments/assets/15d6a6e1-06fc-49d7-b5af-6da221924f1c)
+
+Gets the right basic form:
+![image](https://github.com/user-attachments/assets/f304ad55-aa78-4f2c-8616-bc5e536f32dc)
+
+But looking closer we see:
+![image](https://github.com/user-attachments/assets/e4ee6cf8-b3e5-4584-bdb4-1ec2249ee3b7)
+
+### Strided Sharding
+Delta=8
+![image](https://github.com/user-attachments/assets/0755f42d-bc06-4fa0-a45b-a38165ed0995)
