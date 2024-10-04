@@ -58,5 +58,16 @@ But looking closer we see:
 ![image](https://github.com/user-attachments/assets/e4ee6cf8-b3e5-4584-bdb4-1ec2249ee3b7)
 
 ### Strided Sharding
-Delta=8
+
+- Delta=8 (same)
+- do_susceptibility_decay=8.5s (2x slow as contiguous)
+
 ![image](https://github.com/user-attachments/assets/0755f42d-bc06-4fa0-a45b-a38165ed0995)
+
+But now everything is smooth:
+
+![image](https://github.com/user-attachments/assets/1d28fd91-2f21-438b-8f03-248b925f1257)
+
+Zoomed in:
+
+![image](https://github.com/user-attachments/assets/75efa2a2-be4d-4cfc-a64e-8a0bb43c698d)
