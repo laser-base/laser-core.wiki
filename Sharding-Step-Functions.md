@@ -47,8 +47,9 @@ We'll explore behavior and performance for both contiguous sharding and strided 
 (35seconds)
 
 ### Contiguous Sharding
-Delta=8
-Down to 4 seconds from 35!
+- Delta=8
+- Down to 4 seconds from 35!
+
 ![image](https://github.com/user-attachments/assets/15d6a6e1-06fc-49d7-b5af-6da221924f1c)
 
 Gets the right basic form:
@@ -56,6 +57,8 @@ Gets the right basic form:
 
 But looking closer we see:
 ![image](https://github.com/user-attachments/assets/e4ee6cf8-b3e5-4584-bdb4-1ec2249ee3b7)
+
+It seems that contiguous sharding is quite fast but has some of the same "chunkiness" as naive "time subsampling". The reason is that the agents in our nodes tend to be contiguous so in any given node, the agents all move forward together by delta, so we don't gain much.
 
 ### Strided Sharding
 
@@ -71,3 +74,6 @@ But now everything is smooth:
 Zoomed in:
 
 ![image](https://github.com/user-attachments/assets/75efa2a2-be4d-4cfc-a64e-8a0bb43c698d)
+
+## Observations
+
