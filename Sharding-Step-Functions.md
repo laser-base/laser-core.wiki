@@ -1,6 +1,6 @@
-Every timestep we loop over the population and do conditional updates. We have put a lot of work into getting these to execute as fast as possible. One thing we've only just started to look at is updating less frequently than once every timestep.
+Every timestep we loop over the population and do conditional updates. We have put a lot of work into getting these to execute as fast as possible. And when we can use EULAs, we get the benefit of only having to operate on a fraction of the population. But in Cholera, for example, we don't have any EULAs and so we have to do operations on 1e8 agents. One optimization we've only just started to look at is updating less frequently than once every timestep, or time sub-sampling. This maybe possible when dealing with operations that having longer timescales (weeks or months or years).
 
-For example, in a Cholera-like model, we can have millions of susceptibility_timer values which need to be decremented each timestep. But these timers are typically initialized to values measured in months or years. What if instead of looping over an array sized 1e8 every timestep to decrement each non-zero value by 1, we did this update every 7 or 30 timesteps, and then decremented by 7 (or 30)?
+In a Cholera-like model, we can have tens of millions of susceptibility_timer values which need to be decremented each timestep. These timers are typically initialized to values measured in months or years. What if instead of looping over an array sized 1e8 every timestep to decrement each non-zero value by 1, we did this update every 7 or even 30 timesteps, and then decremented by 7 (or 30)?
 
 That approach can work but it gets pretty "chunky". Is there a better way?
 
