@@ -46,19 +46,33 @@ We'll explore behavior and performance for both contiguous sharding and strided 
 
 (35seconds)
 
+### Naive Time Subsampling
+
+- Delta=8
+- Down to 3 seconds from 35 (for do_susceptibility_decay)!
+
+![image](https://github.com/user-attachments/assets/88825d42-6052-4eb2-b282-2847b8616d5f)
+
+Gets the right basic form:
+![image](https://github.com/user-attachments/assets/1198ecca-0a6c-440d-9ed2-2b3ebb1064fe)
+
+But looking closer we see:
+![image](https://github.com/user-attachments/assets/37fdae1f-9561-483e-bdad-13935c3dd12f)
+
+
 ### Contiguous Sharding
 - Delta=8
-- Down to 4 seconds from 35!
+- 4 seconds from 35!
 
 ![image](https://github.com/user-attachments/assets/15d6a6e1-06fc-49d7-b5af-6da221924f1c)
 
-Gets the right basic form:
+Gets the right basic form again:
 ![image](https://github.com/user-attachments/assets/f304ad55-aa78-4f2c-8616-bc5e536f32dc)
 
-But looking closer we see:
+But looking closer we also see:
 ![image](https://github.com/user-attachments/assets/e4ee6cf8-b3e5-4584-bdb4-1ec2249ee3b7)
 
-It seems that contiguous sharding is quite fast but has some of the same "chunkiness" as naive "time subsampling". The reason is that the agents in our nodes tend to be contiguous so in any given node, the agents all move forward together by delta, so we don't gain much.
+It seems that contiguous sharding is still quite fast like naive time sub-sampling but has some of the same "chunkiness" as naive. The reason is that the agents in our nodes tend to be contiguous so in any given node, the agents all move forward together by delta, so we don't gain much.
 
 ### Strided Sharding
 
@@ -77,3 +91,4 @@ Zoomed in:
 
 ## Observations
 
+Strided sharding is a bit slower because it misses of zipping through purely contiguous data with an absolute minimum of cache misses, but it's still much faster than the original (8.5s vs 35s=**75%**) and maintains a nice smooth behavior.
