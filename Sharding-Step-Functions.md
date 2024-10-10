@@ -98,3 +98,30 @@ Strided sharding is a bit slower because it misses the benefit of zipping throug
 ![image](https://github.com/user-attachments/assets/12aa7c0c-b50a-48bc-8447-061d3bfd535e)
 
 This plot shows the number of microseconds spent in the function as a function of the value of "delta" which is how many shards we use. As you can see, once we get to around **8**, we're in diminishing returns.
+
+# Transmission
+Time slicing the transmission code requires a bit more math than the timer functions. This is because we are:
+- Counting the number of infectious and susceptible populations (by node).
+- Doing ``delta`` days of transmission at once.
+
+The plots below show both the SEIRW traces for the largest node and also the prevalence plots for the 5 largest nodes, for deltas from 1 through 7.
+
+(Unfortunately I've lost the labeling of the value of delta for each plot, but since the plots are basically highly similar, hopefully the point still stands until I can regenerate properly labelled plots. Also, one of the 7 values of delta isn't here)
+
+The total sim duration varied from 1:19 with delta=7 and 1:35 with delta=1. So there's an opportunity to shave off 15 seconds or about 15% of wall-clock time.
+
+### Prevalence Plots across Largest Nodes
+![laser_transmission_timesl-000](https://github.com/user-attachments/assets/83b308bd-0e60-4397-84bf-b4784f5ad3e6)
+![laser_transmission_timesl-004](https://github.com/user-attachments/assets/cdc5c773-81b5-4849-881d-ffe518445d44)
+![laser_transmission_timesl-012](https://github.com/user-attachments/assets/aef83e8c-1b81-48bf-9a1a-f4349c958c5f)
+![laser_transmission_timesl-016](https://github.com/user-attachments/assets/fc9537c3-f3a4-43c2-9371-c5597baa481e)
+![laser_transmission_timesl-020](https://github.com/user-attachments/assets/5c5e02e6-cf14-45a6-93bc-dcc164806653)
+![laser_transmission_timesl-024](https://github.com/user-attachments/assets/958bc517-a5f2-4c58-beba-f4f1c0b72555)
+
+### SEIRW Plots for Largest Node
+![laser_transmission_timesl-026](https://github.com/user-attachments/assets/3ce072a0-4437-4463-8541-9f168e2d3813)
+![laser_transmission_timesl-002](https://github.com/user-attachments/assets/01b1a5b5-8bff-48ce-bd7d-8eea8e3e4299)
+![laser_transmission_timesl-006](https://github.com/user-attachments/assets/7a000a7c-29d5-4776-9d4d-7cc283ecd5c3)
+![laser_transmission_timesl-010](https://github.com/user-attachments/assets/26af1a2e-d4a4-41b6-a60f-c2affc25c5e9)
+![laser_transmission_timesl-018](https://github.com/user-attachments/assets/f11a3d1a-0fd6-41c0-9b8f-4089ef8d2a57)
+![laser_transmission_timesl-022](https://github.com/user-attachments/assets/33655aed-8f5e-47fa-861e-e09a204714a9)
