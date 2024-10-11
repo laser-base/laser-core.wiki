@@ -14,6 +14,7 @@ This page documents an initial approach that is checked in [here](https://github
   - age distribution
   - cumulative deaths
   - eula age (not applicable to Cholera)
+- Discovery and reload is done by searching through all the files with the correct suffix (.h5) in the correct directory (laser_cache) and loading the first one whose meta-parameters match the ones in the current simulation.
 - Caching is famously one of the "hard things" in software, so we'll ultimately want to revisit this a bit to make sure a user never uses a cached population file when they didn't intend to.
 
 ## Performance
