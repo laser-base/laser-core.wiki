@@ -3,7 +3,10 @@
 Even though Cholera is importantly and necessarily environmental, we want to explore contact-only transmission behavior first
 
 ## Single Node
-TBD
+We run for 5 years, seeding with a one-time initial outbreak of 0.25%. As long as the population is >~ 400,000, the outbreak seems to "take".
+![image](https://github.com/user-attachments/assets/f4c3efe9-96a6-436b-aafb-dd4dedee3181)
+
+Below explore how this varies by population and birth rate.
 
 ## 10 Nodes Varying by Population
 
