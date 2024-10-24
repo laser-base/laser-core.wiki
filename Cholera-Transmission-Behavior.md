@@ -33,3 +33,13 @@ High CBR (40):
 - As population increases, we're more likely to reach endemicity
 - As birth rate increases, we're get more susceptibles more often, we should be more likely to reach endemicity with smaller initial populations?
 - For any scenario in which endemicity is achieved, the curve and prevalence (as a fraction) are the same even as population and birth rates increase (??)
+
+# Environmental Transmission
+Now let's add environmental transmission. We won't review all the details of this additional route. The main feature is that contagion is shed into the environment and as a result doesn't decay away to nothing each timestep, but rather persists for some time.
+
+
+### S, I and Pop
+![image](https://github.com/user-attachments/assets/4c3fec17-3950-4d58-98f3-f9599253e42c)
+
+### SI Orbitals
+![image](https://github.com/user-attachments/assets/aad4b995-db13-4ba7-96e7-d4edc284c1e5)
