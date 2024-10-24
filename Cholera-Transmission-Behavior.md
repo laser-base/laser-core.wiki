@@ -23,3 +23,4 @@ TBD
 **Observations**
 - As population increases, we're more likely to reach endemicity
 - As birth rate increases, we're get more susceptibles more often, we should be more likely to reach endemicity with smaller initial populations?
+- For any scenario in which endemicity is achieved, the curve and prevalence (as a fraction) are the same even as population and birth rates increase (??)
