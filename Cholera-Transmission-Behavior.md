@@ -7,7 +7,13 @@ TBD
 
 ## 10 Nodes Varying by Population
 
-TBD
+Population varies from 1e5 to 1e7. Low Birth Rate (10):
+
+![image](https://github.com/user-attachments/assets/03a383cd-d53f-4db0-8974-34648fb2e11e)
+
+High CBR (40):
+
+![image](https://github.com/user-attachments/assets/9c2696e2-7a8b-47db-9112-fbf9e3c4d085)
 
 ## Multi-Node, NOT Spatial
 
