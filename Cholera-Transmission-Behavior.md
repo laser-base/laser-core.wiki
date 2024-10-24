@@ -42,5 +42,10 @@ Now let's add environmental transmission. We won't review all the details of thi
 Outbreak removed.
 ![image](https://github.com/user-attachments/assets/f884cce7-9686-4b5f-8ab0-e05e81ce87fa)
 
+**Sparklines!**
+(Demonstrates seasonal outbreaks)
+![image](https://github.com/user-attachments/assets/877acad1-7ce3-4f8a-9c0b-0ff2ec9435cd)
+
+
 ### SI Orbitals
 ![image](https://github.com/user-attachments/assets/aad4b995-db13-4ba7-96e7-d4edc284c1e5)
