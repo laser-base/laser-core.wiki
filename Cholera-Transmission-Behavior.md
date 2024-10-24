@@ -49,3 +49,6 @@ Outbreak removed.
 
 ### SI Orbitals
 ![image](https://github.com/user-attachments/assets/aad4b995-db13-4ba7-96e7-d4edc284c1e5)
+
+This plot compares contact-only, environmental-only, and combined transmission. It keeps y axis extents common across all plots.
+![image](https://github.com/user-attachments/assets/70537600-7de1-45e7-a9a1-74ffe02ee4a1)
