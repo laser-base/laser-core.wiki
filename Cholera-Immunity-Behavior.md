@@ -13,6 +13,8 @@ And their waning.
 
 ![image](https://github.com/user-attachments/assets/f3719aff-0a73-488d-9a14-6977f60f0994)
 
+The waning immunity curve represents the population which was initially immune (about half the population) and which declines linearly to 0. The susceptibles is a combination of the waned initial immunity and the newborns.
+
 ### Initial Immunity, No Fertility, Vaccine Immunity
 ![image](https://github.com/user-attachments/assets/b9b8a38d-c4a5-4398-b26c-70b74a2eae3c)
 
