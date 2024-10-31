@@ -9,7 +9,7 @@ We are going to explore the behavior of:
 
 And their waning.
 
-Initial Immunity + Fertility (no Maternal Immunity)
+### Initial Immunity + Fertility (no Maternal Immunity)
 
 ![image](https://github.com/user-attachments/assets/f3719aff-0a73-488d-9a14-6977f60f0994)
 
