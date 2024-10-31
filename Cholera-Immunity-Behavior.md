@@ -1,5 +1,12 @@
 # Under Construction
 
+## Purpose
+We are going to explore the behavior of:
+- Initial Immunity
+- Acquired Natural (Post-Infection) Immunity
+- Acquired Artificial (Vaccination) Immunity
+- Absence of Maternal Immunity
+
 Initial Immunity + Fertility (no Maternal Immunity)
 
 ![image](https://github.com/user-attachments/assets/f3719aff-0a73-488d-9a14-6977f60f0994)
