@@ -2,7 +2,13 @@ The WASH intervention suppresses environmental transmission. A value of 0 is a n
 
 We create a scenario with 10 identical nodes with 1 million individuals each. And we turn off contact transmission. We unleash an outbreak at t=40. We also add a new infection reporting channel and plot literally and cumulatively.
 
+With 10 identical nodes we "sweep" by using different values of WASH in each node. First, from 0 to 1.0:
+
 ![Screenshot from 2024-11-01 17-00-03](https://github.com/user-attachments/assets/037c94eb-5fea-41f4-9f0d-20ae22e1384d)
 
+Since most of the discernible effect, let's "sweep" from 90% to 100%:
+![Screenshot from 2024-11-01 16-53-22](https://github.com/user-attachments/assets/ee9b557f-793e-4c5b-8f7e-878bcc344d5d)
 
+
+Below is a non-cumulative plot zoomed in on the last two recurrent outbreaks which shows differentiation between WASH settings (0.9 to 1.0):
 ![image](https://github.com/user-attachments/assets/eab8a940-45a8-48b9-92e4-36129bd2d7d4)
