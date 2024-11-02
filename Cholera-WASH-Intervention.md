@@ -1,6 +1,6 @@
 The WASH intervention suppresses environmental transmission. A value of 0 is a no-op and a value of 1.0 is 100% suppression.
 
-We create a scenario with 10 identical nodes with 5 million individuals each, and a CBR of 40. And we turn off contact transmission. We unleash an outbreak at t=40. We also add a new infection reporting channel and plot literally and cumulatively.
+We create a scenario with 10 identical nodes with 5 million individuals each, and a CBR of 40. And we turn off contact transmission. We unleash an outbreak at t=40. We also add a "New Infections" reporting channel and plot literally and cumulatively.
 
 With 10 identical nodes we "sweep" by using different values of WASH in each node. First, from 0 to 1.0:
 
