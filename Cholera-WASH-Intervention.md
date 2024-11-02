@@ -6,7 +6,12 @@ With 10 identical nodes we "sweep" by using different values of WASH in each nod
 
 ![Screenshot from 2024-11-01 17-00-03](https://github.com/user-attachments/assets/037c94eb-5fea-41f4-9f0d-20ae22e1384d)
 
-Since most of the discernible effect, let's "sweep" from 90% to 100%:
+Observations:
+100% WASH eliminates transmission (cyan flat line) as we'd expect.
+The other values achieve a range of suppression of incidence as we might expect, though the results are perhaps more logarithmic than linear to the naked eye.
+
+Since most of the discernible effect happens after ~90%, let's "sweep" from 90% to 100%:
+
 ![Screenshot from 2024-11-01 16-53-22](https://github.com/user-attachments/assets/ee9b557f-793e-4c5b-8f7e-878bcc344d5d)
 
 
