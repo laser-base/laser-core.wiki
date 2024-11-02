@@ -15,7 +15,7 @@ Below is a non-cumulative plot, first sweeping from 0 to 1.0:
 ![Screenshot from 2024-11-01 17-02-12](https://github.com/user-attachments/assets/dd521f7c-cfac-4372-978f-a55a0e4baf55)
 
 Then from 0.9 to 1.0:
-![image](https://github.com/user-attachments/assets/eab8a940-45a8-48b9-92e4-36129bd2d7d4)
+![Screenshot from 2024-11-01 17-14-33](https://github.com/user-attachments/assets/c35900d7-4880-4f5b-afdf-f79440b55d4d)
 
 and then zoomed in on the last two recurrent outbreaks which shows differentiation between WASH settings (0.9 to 1.0):
 ![Screenshot from 2024-11-01 17-14-53](https://github.com/user-attachments/assets/54106c44-a86b-4d9b-b597-75c1ebf4d1c6)
