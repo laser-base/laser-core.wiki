@@ -24,3 +24,9 @@ Then from 0.9 to 1.0:
 
 and then zoomed in on the last two recurrent outbreaks which shows differentiation between WASH settings (0.9 to 1.0):
 ![Screenshot from 2024-11-01 17-14-53](https://github.com/user-attachments/assets/54106c44-a86b-4d9b-b597-75c1ebf4d1c6)
+
+# Mid-Sim Intervention
+
+Finally, while it's expected that a geographical region -- represented as a node or patch -- will have the same WASH value for the whole sim, we may want to test interventions which modify (usually increase) the WASH parameter. In the test below, we start with WASH values all driven from data, and then half way through we set every other node/patch to 100% (1.00). I disabled contact transmission just to make the effect more obvious. (The height of the red/prev curves seem shorted because the y axes adjusted for the fact that the S values go higher than before after the perfect WASH goes into effect).
+
+![image](https://github.com/user-attachments/assets/d96140e6-6dc1-41e2-a24b-d77a029a671c)
