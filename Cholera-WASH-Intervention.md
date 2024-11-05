@@ -27,6 +27,6 @@ and then zoomed in on the last two recurrent outbreaks which shows differentiati
 
 # Mid-Sim Intervention
 
-Finally, while it's expected that a geographical region -- represented as a node or patch -- will have the same WASH value for the whole sim, we may want to test interventions which modify (usually increase) the WASH parameter. In the test below, we start with WASH values all driven from data, and then half way through we set every other node/patch to 100% (1.00). I disabled contact transmission just to make the effect more obvious. (The height of the red/prev curves seem shorted because the y axes adjusted for the fact that the S values go higher than before after the perfect WASH goes into effect).
+Finally, while it's expected that a geographical region -- represented as a node or patch -- will have the same WASH value for the whole sim, we may want to test interventions which modify (usually increase) the WASH parameter. In the test below, we used a full SSA-like setup -- 41 nodes with varying populations and birth rates, and seasonality from data -- and we start with WASH values all driven from data, and then half way through we set every other node/patch to 100% (1.00). I disabled contact transmission just to make the effect more obvious. (The height of the red/prev curves seem shorted because the y axes adjusted for the fact that the S values go higher than before after the perfect WASH goes into effect).
 
 ![image](https://github.com/user-attachments/assets/d96140e6-6dc1-41e2-a24b-d77a029a671c)
