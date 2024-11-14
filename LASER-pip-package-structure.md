@@ -10,7 +10,7 @@ This package will contain code to build and run _a_ measles LASER model. Note th
 python -m laser_measles.get_examples
 ```
 
-And working runnable demos will be placed in your current working directory or a directory of your choice. This will include one more notebooks.
+And working runnable demos will be placed in your current working directory or a directory of your choice. This will include one or more notebooks.
 
 There will be a working measles model using Washington State (with county patches) as the default geography/demographics. 
 
@@ -21,7 +21,7 @@ The laser-measles package will include a set of components, such as:
 - intrahost (incubation progression, infection progression, and acquired immunity)
 - vaccination (RI and SIA)
 
-Note that a `component` in LASER is a standalone submodule which operates on 1 or 2 properties every timestep.
+A `component in LASER is a standalone sub-module that performs a specific epidemiological or demographic function on 1-2 properties every timestep, such as simulating contact transmission or mortality. Components are generally implemented as classes with initialization, a per-timestep function, and optionally a visualization function. Normally a component will be responsible for adding properties which it modifies, but that's not always possible as some properties are shared across components. That's a design TBD.
 
 Some of these may not be truly measles-specific and may make their way into laser-core. As of this time, there are no components in laser-core.
 
