@@ -38,3 +38,7 @@ If you're developing your own new (LASER) measles model for a given geography, f
 
 # laser-cholera-project-place-time
 Analogous to `laser-measles-project-place-time-abc` but for cholera.
+
+## Semantic Versioning
+
+Semantic versioning (semver) is a versioning strategy that provides both stability and flexibility by clearly signaling compatibility and the scope of changes in software packages. When using semver in a system with three levels of dependence—an application layer, a middle modeling layer, and a core layer—each layer can evolve independently while minimizing disruptions across the stack. In semver, version numbers follow a pattern of `MAJOR.MINOR.PATCH`, where changes in the `PATCH` version indicate bug fixes or minor improvements, `MINOR` updates add backward-compatible features, and `MAJOR` increments signal breaking changes. By adhering to this scheme, the core layer can introduce optimizations or new functions with `PATCH` or `MINOR` changes without affecting the higher layers, ensuring that application developers relying on the middle layer experience minimal disruptions. Meanwhile, the application layer can confidently build on top of the middle modeling layer, knowing that only `MAJOR` updates to the core or modeling layers will require adjustments for compatibility. This structure allows for robust, predictable software growth across each layer, with the stability required for production use and the flexibility to incorporate enhancements as the underlying packages evolve.
