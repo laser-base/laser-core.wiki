@@ -1,0 +1,40 @@
+This is the plan of record for how LASER code (and supporting files) will be decomposed across packages.
+
+# laser-core
+This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of laser-measles, laser-cholera, etc. As of this writing, it's about to be made available as a dev release.
+
+# laser-measles
+This package will contain code to build and run a measles LASER model. Note that there will never be any such thing as _the_ measles LASER model. It will have a dependency on laser-core. You will be able to install it directly. You will be able to run 
+
+```
+python -m laser_measles.get_examples
+```
+
+And working runnable demos will be placed in your current working directory or a directory of your choice. This will include one more notebooks.
+
+There will be a working measles model using Washington State (with county patches) as the default geography/demographics. 
+
+The laser-measles package will include a set of components, such as:
+- fertiliity
+- natural mortality
+- contact transmission
+- intrahost (incubation progression, infection progression, and acquired immunity)
+- vaccination (RI and SIA)
+
+Note that a `component` in LASER is a standalone submodule which operates on 1 or 2 properties every timestep.
+
+Some of these may not be truly measles-specific and may make their way into laser-core. As of this time, there are no components in laser-core.
+
+If you develop new components that are measles-specific and might be useful to others, you can contribute them to laser-measles.
+
+# laser-measles-project-place-time-abc
+
+E.g., `laser-measles-geomed-nnigeria-2024-km`
+
+If you're developing your own new (LASER) measles model for a given geography, for a particular project, you will probably want to create a new repo. You don't need to turn this into a pip installable package, but that might be a good way to go. You'll want have a requirements.txt file which specifies `laser-measles~=1.x`, if laser-measles is at major version 1 at the time you work on this project. This way you'll be able to pick up new compatible versions of laser-measles but if we push out a laser-measles 2.0, you won't accidentally pick that up.
+
+# laser-cholera
+`laser-cholera` will be analogous to laser-measles, but will likely not have any cross-dependency on laser-measles, just laser-core. 
+
+# laser-cholera-project-place-time
+Analogous to `laser-measles-project-place-time-abc` but for cholera.
