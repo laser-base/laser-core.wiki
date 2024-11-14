@@ -21,7 +21,7 @@ The laser-measles package will include a set of components, such as:
 - intrahost (incubation progression, infection progression, and acquired immunity)
 - vaccination (RI and SIA)
 
-A `component in LASER is a standalone sub-module that performs a specific epidemiological or demographic function on 1-2 properties every timestep, such as simulating contact transmission or mortality. Components are generally implemented as classes with initialization, a per-timestep function, and optionally a visualization function. Normally a component will be responsible for adding properties which it modifies, but that's not always possible as some properties are shared across components. That's a design TBD.
+A `component` in LASER is a standalone sub-module that performs a specific epidemiological or demographic function on 1-2 properties every timestep, such as simulating contact transmission or mortality. Components are generally implemented as classes with initialization, a per-timestep function, and optionally a visualization function. Normally a component will be responsible for adding properties which it modifies, but that's not always possible as some properties are shared across components. That's a design TBD.
 
 Some of these may not be truly measles-specific and may make their way into laser-core. As of this time, there are no components in laser-core.
 
