@@ -29,7 +29,7 @@ If you develop new components that are measles-specific and might be useful to o
 
 # laser-measles-project-place-time-abc
 
-E.g., `laser-measles-geomed-nnigeria-2024-km`
+E.g., `laser-measles-geomed-nnigeria-2024-kr`
 
 If you're developing your own new (LASER) measles model for a given geography, for a particular project, you will probably want to create a new repo. You don't need to turn this into a pip installable package, but that might be a good way to go. You'll want have a `requirements.txt` file which specifies `laser-measles~=1.x`, if laser-measles is at major version 1 at the time you work on this project. This way you'll be able to pick up new compatible versions of laser-measles but if we push out a laser-measles 2.0, you won't accidentally pick that up.
 
