@@ -4,7 +4,7 @@ This is the plan of record for how LASER code (and supporting files) will be dec
 This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of laser-measles, laser-cholera, etc. As of this writing, it's about to be made available as a dev release.
 
 # laser-measles
-This package will contain code to build and run a measles LASER model. Note that there will never be any such thing as _the_ measles LASER model. It will have a dependency on laser-core. You will be able to install it directly. You will be able to run 
+This package will contain code to build and run _a_ measles LASER model. Note that there will (probably) never be any such thing as _the_ measles LASER model. (The only property that will ever be truly required for all models will be `node_id`.) It will have a dependency on laser-core. You will be able to install it directly. You will be able to run 
 
 ```
 python -m laser_measles.get_examples
