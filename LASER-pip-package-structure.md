@@ -21,9 +21,9 @@ The laser-measles package will include a set of components, such as:
 - intrahost (incubation progression, infection progression, and acquired immunity)
 - vaccination (RI and SIA)
 
-A `component` in LASER is a standalone sub-module that performs a specific epidemiological or demographic function on 1-2 properties every timestep, such as simulating contact transmission or mortality. Components are generally implemented as classes with initialization, a per-timestep function, and optionally a visualization function. Normally a component will be responsible for adding properties which it modifies, but that's not always possible as some properties are shared across components. That's a design TBD.
+A `component` in LASER is a standalone sub-module that performs a specific epidemiological or demographic function on 1-2 properties every timestep, such as simulating contact transmission or mortality. Components are generally implemented as classes with initialization, a per-timestep function, and optionally a visualization function. Normally a component will be responsible for adding properties which it modifies, but that's not always possible as some properties are shared across components. (That last part, shared ownership of properties across components, is a design TBD.)
 
-Some of these may not be truly measles-specific and may make their way into laser-core. As of this time, there are no components in laser-core.
+Some of the `laser-measles` components may not be truly measles-specific and may make their way into `laser-core`. As of this time, there are no components in `laser-core`.
 
 If you develop new components that are measles-specific and might be useful to others, you can contribute them to laser-measles.
 
@@ -31,7 +31,7 @@ If you develop new components that are measles-specific and might be useful to o
 
 E.g., `laser-measles-geomed-nnigeria-2024-km`
 
-If you're developing your own new (LASER) measles model for a given geography, for a particular project, you will probably want to create a new repo. You don't need to turn this into a pip installable package, but that might be a good way to go. You'll want have a requirements.txt file which specifies `laser-measles~=1.x`, if laser-measles is at major version 1 at the time you work on this project. This way you'll be able to pick up new compatible versions of laser-measles but if we push out a laser-measles 2.0, you won't accidentally pick that up.
+If you're developing your own new (LASER) measles model for a given geography, for a particular project, you will probably want to create a new repo. You don't need to turn this into a pip installable package, but that might be a good way to go. You'll want have a `requirements.txt` file which specifies `laser-measles~=1.x`, if laser-measles is at major version 1 at the time you work on this project. This way you'll be able to pick up new compatible versions of laser-measles but if we push out a laser-measles 2.0, you won't accidentally pick that up.
 
 # laser-cholera
 `laser-cholera` will be analogous to laser-measles, but will likely not have any cross-dependency on laser-measles, just laser-core. It seems likely that we end up with a common fertility and mortality component in laser-core which is used by laser-measles, laser-cholera, etc.
