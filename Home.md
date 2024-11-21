@@ -60,7 +60,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Using idmlaser as a pip-installable Module](wiki/Using-idmlaser-as-a-pip-installable-module)
 - [Sharding Step Functions](wiki/Sharding-Step-Functions)
 - [Python Accelerations](wiki/Python-Accelerations)
-- [Modeling (wiki/Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality)
+- [Modeling (Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality)
 - [Thoughts & Lessons on SQL Modeling](wiki/Thoughts-&-Lessons-on-SQL-Modeling)
 - [Fast Linelist Reporting](wiki/Fast-Linelist-Reporting?)
 - [Caching Agent Populations (wiki/Cholera)](Caching-Agent-Populations-(Cholera))
@@ -99,4 +99,3 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ## **Visualization and Animations**
 - [Geospatial Animations and Visualization](wiki/Geospatial-Animations-and-Visualization)
-
