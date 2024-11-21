@@ -92,7 +92,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Some (Engineering‐Oriented) Thoughts on Testing](Some-(Engineering‐Oriented)-Thoughts-On-Testing)
 - [Consciously Choosing OOP‐ness](wiki/Consciously-Choosing-OOP‐ness)
 - [LASER Modeling in R](wiki/LASER-Modeling-in-R)
-- [LASER Modeling in R Part 2)](LASER-Modeling-in-R-(2))
+- [LASER Modeling in R (Part 2)](LASER-Modeling-in-R-(2))
 - [Some Thoughts on Aging](wiki/Some-Thoughts-on-Aging)
 
 ---
