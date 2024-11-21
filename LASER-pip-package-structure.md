@@ -36,6 +36,8 @@ If you're developing your own new (LASER) measles model for a given geography, f
 # laser-cholera
 `laser-cholera` will be analogous to `laser-measles`, but will likely not have any cross-dependency on `laser-measles`, just `laser-core`. It seems likely that we end up with a common fertility and mortality component in laser-core which is used by `laser-measles`, `laser-cholera`, etc.
 
+**Note**: The `laser-cholera` _repo_ is not yet where the `laser-cholera` code is housed. `laser-cholera` was started as a branch in `laser-core` and is still being developed there for the time being. package-wise, however, `laser-cholera` is as described above.
+
 # laser-cholera-project-place-time
 Analogous to `laser-measles-project-place-time-abc` but for cholera.
 
