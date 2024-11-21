@@ -23,6 +23,7 @@ Some examples of these input visualizations are:
 Other inputs which can be visualized are:
 - Initial Age Structure
 - Expected Age at Death
+- Migration Rates
 - Initial Immunity
 - Scheduled Intervention by Time and Place
 
