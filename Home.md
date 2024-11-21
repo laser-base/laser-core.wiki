@@ -99,3 +99,4 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ## **Visualization and Animations**
 - [Geospatial Animations and Visualization](wiki/Geospatial-Animations-and-Visualization)
+- [Visualization As Validation](wiki/Visualization-As-Validation)
