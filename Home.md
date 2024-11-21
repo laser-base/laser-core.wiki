@@ -15,7 +15,6 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 ## **Introduction and General Information**
 - [Status](wiki/Status)
 - [LASER Terminology](wiki/LASER-Terminology)
-- [LASER vs EMOD](wiki/LASER-vs-EMOD)
 - [LASER Decision Dependencies](wiki/LASER-Decision-Dependencies)
 
 ---
@@ -29,7 +28,6 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Fundamental LASER Model Entities](wiki/Fundamental-LASER-Model-Entities)
 - [Required Model Features](wiki/Required-Model-Features)
 - [Open Design Questions](wiki/Open-Design-Questions)
-- [EULA](wiki/EULA)
 
 ---
 
@@ -50,39 +48,40 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ---
 
-## **Data, Performance, and Validation**
+## **Performance*
 - [Notes on Performance](wiki/Notes-on-Performance)
 - [Performance Benchmarks](wiki/Performance-Benchmarks)
-- [Proposed Validation Tests](wiki/Proposed-validation-tests)
+- [LASER vs EMOD](wiki/LASER-vs-EMOD)
 
 ---
 
 ## **Implementation Notes**
+- [EULA](wiki/EULA)
 - [Using idmlaser as a pip-installable Module](wiki/Using-idmlaser-as-a-pip-installable-module)
-- [Managing Infected as a Few Queues Instead of Many Vectors](wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors)
 - [Sharding Step Functions](wiki/Sharding-Step-Functions)
 - [Python Accelerations](wiki/Python-Accelerations)
-- [To Node or Not to Node](wiki/To-Node-or-Not-to-Node)
-- [To Swap or Not to Swap](wiki/To-Swap-or-Not-to-Swap)
 - [Modeling (wiki/Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality)
 - [Thoughts & Lessons on SQL Modeling](wiki/Thoughts-&-Lessons-on-SQL-Modeling)
 - [Fast Linelist Reporting](wiki/Fast-Linelist-Reporting?)
+- [Caching Agent Populations (wiki/Cholera)](Caching-Agent-Populations-(Cholera))
 
 ---
 
 ## **Experiments**
 - [Towards a LASER Co‐Pilot](wiki/Towards-a-LASER-Co‐Pilot)
+- [To Node or Not to Node](wiki/To-Node-or-Not-to-Node)
+- [To Swap or Not to Swap](wiki/To-Swap-or-Not-to-Swap)
 - [Calibration: Early Experiments](wiki/Calibration:-Early-Experiments)
-- [Endemicity and Periodicity](wiki/Endemicity-and-Periodicity)
 - [Fast Reporting Experiments](wiki/Fast-Reporting-Experiments)
 - [RIA via Index Management](wiki/RIA-via-Index-Management)
 - [Caching Input Population Dataframes (wiki/Measles)](Caching-Input-Population-Dataframes-(Measles))
-- [Caching Agent Populations (wiki/Cholera)](Caching-Agent-Populations-(Cholera))
+- [Managing Infected as a Few Queues Instead of Many Vectors](wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors)
 
 ---
 
 ## **Testing**
 - [E&W: Scientific Benchmark List](wiki/E&W:-scientific-benchmark-list)
+- [Endemicity and Periodicity](wiki/Endemicity-and-Periodicity)
 - [CCS Testing](wiki/CCS-Testing)
 - [Proposed Validation Tests](wiki/Proposed-validation-tests)
 
@@ -101,6 +100,3 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 ## **Visualization and Animations**
 - [Geospatial Animations and Visualization](wiki/Geospatial-Animations-and-Visualization)
 
----
-
-Feel free to adjust the categories or add additional sections if necessary! This structure should help users easily navigate through your wiki.
