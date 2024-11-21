@@ -48,7 +48,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ---
 
-## **Performance*
+## **Performance**
 - [Notes on Performance](wiki/Notes-on-Performance)
 - [Performance Benchmarks](wiki/Performance-Benchmarks)
 - [LASER vs EMOD](wiki/LASER-vs-EMOD)
