@@ -13,93 +13,93 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 ---
 
 ## **Introduction and General Information**
-- [Status](Status.md)
-- [LASER Terminology](LASER-Terminology.md)
-- [LASER vs EMOD](LASER-vs-EMOD.md)
-- [LASER Decision Dependencies](LASER-Decision-Dependencies.md)
+- [Status](wiki/Status)
+- [LASER Terminology](wiki/LASER-Terminology)
+- [LASER vs EMOD](wiki/LASER-vs-EMOD)
+- [LASER Decision Dependencies](wiki/LASER-Decision-Dependencies)
 
 ---
 
 ## **Landscape Exploration**
-- [Open Source ABM Packages](Open‐Source-ABM-Packages.md)
+- [Open Source ABM Packages](wiki/Open‐Source-ABM-Packages)
 
 ---
 
 ## **Core Model Features and Concepts**
-- [Fundamental LASER Model Entities](Fundamental-LASER-Model-Entities.md)
-- [Required Model Features](Required-Model-Features.md)
-- [Open Design Questions](Open-Design-Questions.md)
-- [EULA](EULA.md)
+- [Fundamental LASER Model Entities](wiki/Fundamental-LASER-Model-Entities)
+- [Required Model Features](wiki/Required-Model-Features)
+- [Open Design Questions](wiki/Open-Design-Questions)
+- [EULA](wiki/EULA)
 
 ---
 
 ## **Architecture**
-- [LASER pip Package Structure](LASER-pip-package-structure.md)
+- [LASER pip Package Structure](wiki/LASER-pip-package-structure)
 
 ---
 
 ## **Disease-Specific Topics**
 ### **Cholera**
-- [Cholera](Cholera.md)
-- [Cholera Transmission Behavior](Cholera-Transmission-Behavior.md)
-- [Cholera Immunity Behavior](Cholera-Immunity-Behavior.md)
-- [Cholera WASH Intervention](Cholera-WASH-Intervention.md)
+- [Cholera](wiki/Cholera)
+- [Cholera Transmission Behavior](wiki/Cholera-Transmission-Behavior)
+- [Cholera Immunity Behavior](wiki/Cholera-Immunity-Behavior)
+- [Cholera WASH Intervention](wiki/Cholera-WASH-Intervention)
 
 ### **Measles**
-- [Northern Nigeria Measles Model](Northern-Nigeria-measles-model.md)
+- [Northern Nigeria Measles Model](wiki/Northern-Nigeria-measles-model)
 
 ---
 
 ## **Data, Performance, and Validation**
-- [Notes on Performance](Notes-on-Performance.md)
-- [Performance Benchmarks](Performance-Benchmarks.md)
-- [Proposed Validation Tests](Proposed-validation-tests.md)
+- [Notes on Performance](wiki/Notes-on-Performance)
+- [Performance Benchmarks](wiki/Performance-Benchmarks)
+- [Proposed Validation Tests](wiki/Proposed-validation-tests)
 
 ---
 
 ## **Implementation Notes**
-- [Using idmlaser as a pip-installable Module](Using-idmlaser-as-a-pip-installable-module.md)
-- [Managing Infected as a Few Queues Instead of Many Vectors](Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors.md)
-- [Sharding Step Functions](Sharding-Step-Functions.md)
-- [Python Accelerations](Python-Accelerations.md)
-- [To Node or Not to Node](To-Node-or-Not-to-Node.md)
-- [To Swap or Not to Swap](To-Swap-or-Not-to-Swap.md)
-- [Modeling (Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality.md)
-- [Thoughts & Lessons on SQL Modeling](Thoughts-&-Lessons-on-SQL-Modeling.md)
-- [Fast Linelist Reporting](Fast-Linelist-Reporting?.md)
+- [Using idmlaser as a pip-installable Module](wiki/Using-idmlaser-as-a-pip-installable-module)
+- [Managing Infected as a Few Queues Instead of Many Vectors](wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors)
+- [Sharding Step Functions](wiki/Sharding-Step-Functions)
+- [Python Accelerations](wiki/Python-Accelerations)
+- [To Node or Not to Node](wiki/To-Node-or-Not-to-Node)
+- [To Swap or Not to Swap](wiki/To-Swap-or-Not-to-Swap)
+- [Modeling (wiki/Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality)
+- [Thoughts & Lessons on SQL Modeling](wiki/Thoughts-&-Lessons-on-SQL-Modeling)
+- [Fast Linelist Reporting](wiki/Fast-Linelist-Reporting?)
 
 ---
 
 ## **Experiments**
-- [Towards a LASER Co‐Pilot](Towards-a-LASER-Co‐Pilot.md)
-- [Calibration: Early Experiments](Calibration:-Early-Experiments.md)
-- [Endemicity and Periodicity](Endemicity-and-Periodicity.md)
-- [Fast Reporting Experiments](Fast-Reporting-Experiments.md)
-- [RIA via Index Management](RIA-via-Index-Management.md)
-- [Caching Input Population Dataframes (Measles)](Caching-Input-Population-Dataframes-(Measles).md)
-- [Caching Agent Populations (Cholera)](Caching-Agent-Populations-(Cholera).md)
+- [Towards a LASER Co‐Pilot](wiki/Towards-a-LASER-Co‐Pilot)
+- [Calibration: Early Experiments](wiki/Calibration:-Early-Experiments)
+- [Endemicity and Periodicity](wiki/Endemicity-and-Periodicity)
+- [Fast Reporting Experiments](wiki/Fast-Reporting-Experiments)
+- [RIA via Index Management](wiki/RIA-via-Index-Management)
+- [Caching Input Population Dataframes (wiki/Measles)](Caching-Input-Population-Dataframes-(Measles))
+- [Caching Agent Populations (wiki/Cholera)](Caching-Agent-Populations-(Cholera))
 
 ---
 
 ## **Testing**
-- [E&W: Scientific Benchmark List](E&W:-scientific-benchmark-list.md)
-- [CCS Testing](CCS-Testing.md)
-- [Proposed Validation Tests](Proposed-validation-tests.md)
+- [E&W: Scientific Benchmark List](wiki/E&W:-scientific-benchmark-list)
+- [CCS Testing](wiki/CCS-Testing)
+- [Proposed Validation Tests](wiki/Proposed-validation-tests)
 
 --
 
 ## Deep Thoughts
-- [Data Input Files](Data-Input-Files.md)
-- [Some (Engineering‐Oriented) Thoughts on Testing](Some-(Engineering‐Oriented)-Thoughts-On-Testing.md)
-- [Consciously Choosing OOP‐ness](Consciously-Choosing-OOP‐ness.md)
-- [LASER Modeling in R](LASER-Modeling-in-R.md)
-- [LASER Modeling in R (2)](LASER-Modeling-in-R-(2).md)
-- [Some Thoughts on Aging](Some-Thoughts-on-Aging.md)
+- [Data Input Files](wiki/Data-Input-Files)
+- [Some (wiki/Engineering‐Oriented) Thoughts on Testing](Some-(Engineering‐Oriented)-Thoughts-On-Testing)
+- [Consciously Choosing OOP‐ness](wiki/Consciously-Choosing-OOP‐ness)
+- [LASER Modeling in R](wiki/LASER-Modeling-in-R)
+- [LASER Modeling in R (wiki/2)](LASER-Modeling-in-R-(2))
+- [Some Thoughts on Aging](wiki/Some-Thoughts-on-Aging)
 
 ---
 
 ## **Visualization and Animations**
-- [Geospatial Animations and Visualization](Geospatial-Animations-and-Visualization.md)
+- [Geospatial Animations and Visualization](wiki/Geospatial-Animations-and-Visualization)
 
 ---
 
