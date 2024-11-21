@@ -47,7 +47,6 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ### **Measles**
 - [Northern Nigeria Measles Model](Northern-Nigeria-measles-model.md)
-- [Caching Input Population Dataframes (Measles)](Caching-Input-Population-Dataframes-(Measles).md)
 
 ---
 
@@ -77,6 +76,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Endemicity and Periodicity](Endemicity-and-Periodicity.md)
 - [Fast Reporting Experiments](Fast-Reporting-Experiments.md)
 - [RIA via Index Management](RIA-via-Index-Management.md)
+- [Caching Input Population Dataframes (Measles)](Caching-Input-Population-Dataframes-(Measles).md)
 - [Caching Agent Populations (Cholera)](Caching-Agent-Populations-(Cholera).md)
 
 ---
