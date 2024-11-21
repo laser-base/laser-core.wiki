@@ -63,7 +63,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Modeling (Non‐Disease) Mortality](Modeling-(Non‐Disease)-Mortality)
 - [Thoughts & Lessons on SQL Modeling](wiki/Thoughts-&-Lessons-on-SQL-Modeling)
 - [Fast Linelist Reporting](wiki/Fast-Linelist-Reporting?)
-- [Caching Agent Populations (wiki/Cholera)](Caching-Agent-Populations-(Cholera))
+- [Caching Agent Populations (Cholera)](Caching-Agent-Populations-(Cholera))
 
 ---
 
@@ -74,7 +74,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Calibration: Early Experiments](wiki/Calibration:-Early-Experiments)
 - [Fast Reporting Experiments](wiki/Fast-Reporting-Experiments)
 - [RIA via Index Management](wiki/RIA-via-Index-Management)
-- [Caching Input Population Dataframes (wiki/Measles)](Caching-Input-Population-Dataframes-(Measles))
+- [Caching Input Population Dataframes (Measles)](Caching-Input-Population-Dataframes-(Measles))
 - [Managing Infected as a Few Queues Instead of Many Vectors](wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors)
 
 ---
@@ -89,10 +89,10 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 
 ## Deep Thoughts
 - [Data Input Files](wiki/Data-Input-Files)
-- [Some (wiki/Engineering‐Oriented) Thoughts on Testing](Some-(Engineering‐Oriented)-Thoughts-On-Testing)
+- [Some (Engineering‐Oriented) Thoughts on Testing](Some-(Engineering‐Oriented)-Thoughts-On-Testing)
 - [Consciously Choosing OOP‐ness](wiki/Consciously-Choosing-OOP‐ness)
 - [LASER Modeling in R](wiki/LASER-Modeling-in-R)
-- [LASER Modeling in R (wiki/2)](LASER-Modeling-in-R-(2))
+- [LASER Modeling in R Part 2)](LASER-Modeling-in-R-(2))
 - [Some Thoughts on Aging](wiki/Some-Thoughts-on-Aging)
 
 ---
