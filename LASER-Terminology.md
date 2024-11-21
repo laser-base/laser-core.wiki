@@ -22,6 +22,10 @@ Compartmental Model
 
 **E**pedimiologically **U**ninteresting **L**ight **A**gent
 
+### FUSION
+
+**FU**ll **S**imulation **I**n **O**ne **N**otebook
+
 ### [Julia](https://julialang.org/)
 
 "Julia is a high-level, general-purpose dynamic programming language, most commonly used for numerical analysis and computational science."
