@@ -31,4 +31,4 @@ Other inputs which can be visualized are:
 
 - There is a runtime option to display these individually to the screen or in aggregate to a pdf.
 - These are inputs, not outputs. The topic of visualization of model outputs is separate.
-- These are read-only. It's natural to look at these and start to think about integrating them.
+- These are read-only. It's natural to look at these and start to think about integrating them into a GUI and making them editable. That might be a great idea but is not scoped or scheduled work at this time.
