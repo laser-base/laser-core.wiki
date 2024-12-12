@@ -1,10 +1,10 @@
 This is the plan of record for how LASER code (and supporting files) will be decomposed across packages.
 
 # laser-core
-This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of laser-measles, laser-cholera, etc. As of this writing, it's about to be made available as a dev release. `laser-core` will be released, and be usable on its own, and there will be a `LASER-GPT` (AI Assistant) to help users write working models against it, but it will not be the "start here" point for modelers. It will be more of a foundational technology showcase. There will almost certainly be no components in laser-core because the only fixed property in LASER is node_id and almost any working component (except maybe migration) will presume the existence of one or more actual properties.
+This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of `laser-measles`, `laser-cholera`, etc. As of this writing, it's about to be made available as a dev release. `laser-core` will be released, and be usable on its own, and there will be a `LASER-GPT` (AI Assistant) to help users write working models against it, but it will not be the "start here" point for modelers. It will be more of a foundational technology showcase. There will almost certainly be no disease model components in `laser-core` because the _only_ expected property in LASER is `node_id` and almost any working component (except maybe migration) will presume the existence of one or more actual properties.
 
 # laser-generic
-This package will build on `laser-core` and mostly consist of working examples of SI, SIS, SIR, SEIR, SEIS, SEIW models. It will be publicly released and well documented and have its own AI Assistant. It will consist of some components like intrahost_progression, transmission, immunity_progression, fertility, natural mortality and migration. There will be single node and spatial examples. laser-generic will be the primary base "start here" installable for LASER modelers. There will be nothing about specific actual diseases in `laser-generic`.
+This package will build on `laser-core` and mostly consist of working examples of SI, SIS, SIR, SEIR, SEIS, SEIW models. It will be publicly released and well documented and have its own AI Assistant. It will consist of some components like intrahost_progression, transmission, immunity_progression, fertility, natural mortality and migration. There will be single node and spatial examples. `laser-generic` will be the primary base "start here" installable for LASER modelers. There will be nothing about specific actual diseases in `laser-generic`.
 
 # laser-measles
 This package will contain code to build and run _a_ measles LASER model. Note that there will (probably) never be any such thing as _the_ measles LASER model. (The only property that will ever be truly required for all models will be `node_id`.) It will have a dependency on `laser-core`. You will be able to install it directly. You will be able to run 
@@ -15,7 +15,9 @@ python -m laser_measles.get_examples
 
 And working runnable demos will be placed in your current working directory or a directory of your choice. This will include one or more notebooks.
 
-There will be a working measles model using Washington State (with county patches) as the default geography/demographics. 
+There will be a working measles model using Washington State (with county patches) as the default geography/demographics.
+
+There will also be example scenarios of the classic England and Wales mid-1940's through mid-1960's and an IDM contributed scenario of northern Nigeria at admin 2 level.
 
 The laser-measles package will include a set of components, such as:
 - fertility
@@ -44,6 +46,9 @@ If you're developing your own new (LASER) measles model for a given geography, f
 # laser-cholera-project-place-time
 Analogous to `laser-measles-project-place-time-abc` but for cholera.
 
+# laser-cohorts
+
+A package demonstrating using `laser-core` components and LASER architecture for metapopulation modeling where each patch has its own compartmental model of disease along with spatial connectivity between patches.
 
 ***
 
