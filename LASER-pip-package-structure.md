@@ -1,7 +1,10 @@
 This is the plan of record for how LASER code (and supporting files) will be decomposed across packages.
 
 # laser-core
-This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of laser-measles, laser-cholera, etc. As of this writing, it's about to be made available as a dev release.
+This package will contain code, mostly utilities and container classes, which are useful for all LASER models. You should never need to install it directly. It will be a listed dependency of laser-measles, laser-cholera, etc. As of this writing, it's about to be made available as a dev release. `laser-core` will be released, and be usable on its own, and there will be a `LASER-GPT` (AI Assistant) to help users write working models against it, but it will not be the "start here" point for modelers. It will be more of a foundational technology showcase. There will almost certainly be no components in laser-core because the only fixed property in LASER is node_id and almost any working component (except maybe migration) will presume the existence of one or more actual properties.
+
+# laser-generic
+This package will build on `laser-core` and mostly consist of working examples of SI, SIS, SIR, SEIR, SEIS, SEIW models. It will be publicly released and well documented and have its own AI Assistant. It will consist of some components like intrahost_progression, transmission, immunity_progression, fertility, natural mortality and migration. There will be single node and spatial examples. laser-generic will be the primary base "start here" installable for LASER modelers. There will be nothing about specific actual diseases in `laser-generic`.
 
 # laser-measles
 This package will contain code to build and run _a_ measles LASER model. Note that there will (probably) never be any such thing as _the_ measles LASER model. (The only property that will ever be truly required for all models will be `node_id`.) It will have a dependency on `laser-core`. You will be able to install it directly. You will be able to run 
