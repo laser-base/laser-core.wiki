@@ -30,6 +30,13 @@ Build an SI/SIS/SIR/SEIR/SEIRW agent-based spatiotemporal disease model using LA
 # Results
 Early results are very promising. We are able to get working code for simple models within 1 or 2 prompts. And we're able to get working spatial models with vital dynamics within half a dozen prompts.
 
+## Examples
+Prompt 1: 
+_Using any reference examples, give me a single-node SIR model with 100,000 agents with the output tracked, saved, and plotted. Adhere to LASER design principles and use laser-core code wherever possible._
+Response 1 (code omitted):
+**Here is a complete implementation of a single-node SIR model with 100,000 agents, following LASER design principles and using the laser-core library. The simulation will initialize a population, simulate disease transmission and recovery over time, save the results to a CSV file, and visualize the outputs.**
+Prompt 2: _We want to break our steps into individual components wherever possible. And we want to avoid the use of append() wherever possible and instead use LaserFrames, including for reporting._
+Response 2 (code omitted): **To align with LASER design principles, I have modularized the steps into individual components and eliminated the use of append(). Instead of dictionaries, LaserFrames are used for both simulation state tracking and reporting. Each component is responsible for a single step, making the model more granular and modular.**
 # Miscellaneous
 
 # Way Ahead
