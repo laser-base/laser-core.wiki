@@ -46,30 +46,31 @@ Prompt 3:
 Also, let's add vital dynamics: age structure, births, and deaths. Try to keep a constant total population. Use LASER principles and laser_core functionality wherever possible. And lots record and visualize births and deaths along with the epi data._
 
 Response 3:
-> **Here's the updated SIR model incorporating vital dynamics (age structure, births, and deaths) while adhering to LASER design principles. The laser-core functionalities are used to manage properties efficiently, and the population remains constant through births replacing deaths. I have removed the duplication in track_results by using the ReportingComponent.
+> **Here's the updated SIR model incorporating vital dynamics (age structure, births, and deaths) while adhering to LASER design principles. The laser-core functionalities are used to manage properties efficiently, and the population remains constant through births replacing deaths. I have removed the duplication in track_results by using the ReportingComponent.**
 
-> Key Updates:
+> **Key Updates:**
 
-> Vital Dynamics:
+> **Vital Dynamics:**
 
-> Aging: Each agent's age increases by 1 per timestep.
-Deaths: Agents die when their age exceeds their precomputed lifespan.
-Births: New agents replace deaths to keep the population constant. Newborns are initialized as Susceptible.
-Modular Design:
+> **Aging: Each agent's age increases by 1 per timestep.**
+**Deaths: Agents die when their age exceeds their precomputed lifespan.**
+**Births: New agents replace deaths to keep the population constant. Newborns are initialized as Susceptible.**
+**Modular Design:**
 
-> Components for Transmission, Recovery, Vital Dynamics, and Reporting are separated.
-LaserFrames:
+> **Components for Transmission, Recovery, Vital Dynamics, and Reporting are separated.
+LaserFrames:**
 
-> Used to store agent properties (age, lifespan, disease_state, etc.) and results (births, deaths, SIR data).
-Visualization:
+> **Used to store agent properties (age, lifespan, disease_state, etc.) and results (births, deaths, SIR data).
+Visualization:**
 
-> Births and deaths are plotted alongside the epidemic dynamics.
+> **Births and deaths are plotted alongside the epidemic dynamics.**
 
-> Benefits:
-> Efficient: Preallocated arrays (LaserFrame) ensure no append() operations.
-> Granular Components: Modular design makes the model extensible.
-> Vital Dynamics: Realistic aging, births, and deaths are incorporated.
-> This updated version adheres to LASER principles and is suitable for extended analyses like age-structured dynamics or policy interventions.**
+> **Benefits:
+Efficient: Preallocated arrays (LaserFrame) ensure no append() operations.
+Granular Components: Modular design makes the model extensible.
+Vital Dynamics: Realistic aging, births, and deaths are incorporated.**
+
+> **This updated version adheres to LASER principles and is suitable for extended analyses like age-structured dynamics or policy interventions.**
 
 Prompt 4: 
 > _Are we making sure that transmission only occurs in agents already born but not yet dead?_
