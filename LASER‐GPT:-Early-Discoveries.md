@@ -37,6 +37,9 @@ Prompt 2:
 
 Response 2 (code omitted):
 > **To align with LASER design principles, I have modularized the steps into individual components and eliminated the use of append(). Instead of dictionaries, LaserFrames are used for both simulation state tracking and reporting. Each component is responsible for a single step, making the model more granular and modular.**
+![image](https://github.com/user-attachments/assets/642c7cff-bf76-4e31-9077-865dca9f4b81)
+
+Not bad.
 
 # Miscellaneous
 - Reproducibility is a big issue. It's not obvious that the same input gets exactly the same output. Which makes testing (and validation) difficult. And makes bug regression difficult. And certainly slight changes in one's prompt can have importantly different code generation. And we don't really want the LASER-GPT to have just 1 correct answer to a given prompt, so what does it mean exactly to say that the GPT "is working"? What would it look like to have a standard set of prompts and the ability to test the outputs?
