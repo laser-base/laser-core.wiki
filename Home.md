@@ -76,6 +76,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [RIA via Index Management](wiki/RIA-via-Index-Management)
 - [Caching Input Population Dataframes (Measles)](Caching-Input-Population-Dataframes-(Measles))
 - [Managing Infected as a Few Queues Instead of Many Vectors](wiki/Managing-Infected-as-a-Few-Queues-instead-of-Many-Vectors)
+- [LASER-GPT: Early-Discoveries](wiki/LASER%E2%80%90GPT:-Early-Discoveries)
 
 ---
 
