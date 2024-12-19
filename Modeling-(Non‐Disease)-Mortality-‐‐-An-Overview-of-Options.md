@@ -1,4 +1,4 @@
-Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they do, and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them. This is a good list from ChatGPT.
+Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they die, and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them. This is a good list from ChatGPT.
 
 ***
 
