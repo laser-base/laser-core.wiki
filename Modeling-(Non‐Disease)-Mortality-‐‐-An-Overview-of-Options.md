@@ -8,11 +8,13 @@ Here's a comprehensive list of distinct ways to model mortality in your agent-ba
 
 **Attributes**: age, lifespan
 
-**Mechanism**: Each agent is assigned an initial age and a lifespan based on the Kaplan-Meier estimator. Mortality is checked by comparing age to lifespan at each timestep.
+**Mechanism**: Each agent is assigned an initial age and a lifespan based on the Kaplan-Meier estimator. Mortality is checked by comparing age to lifespan at each timestep. One can optionally set an "active" or "alive" type boolean flag which can be checked by other components, or one can just keep comparing age with lifespan where components care. If one wants to keep a count of new deaths, one probably needs to flip an alive bit upon death. Note that the aging and killing components are probably best merged into one.
 
 **Pros**: Simple and intuitive.
 
 **Cons**: Requires updating age every timestep.
+
+**Conclusion**: This is basically Jonathan's default approach. 
 
 ***
 
@@ -38,6 +40,8 @@ time_to_death. Check the queue each timestep to handle deaths.
 
 **Cons**: Adds overhead for maintaining a priority queue.
 
+**Conclusion**: This is basically the built-in laser-measles approach.
+
 ***
 
 ### 4. Age Progression with Event Queue
@@ -48,6 +52,8 @@ time_to_death. Check the queue each timestep to handle deaths.
 **Pros**: Combines age tracking and event scheduling; efficient for sparsely occurring deaths.
 
 **Cons**: Requires maintaining a global event queue.
+
+**Conclusion**: This seems similar to #3 but less efficient. No plans to consider this.
 
 ***
 
@@ -60,16 +66,20 @@ time_to_death. Check the queue each timestep to handle deaths.
 
 **Cons**: Stochastic, which can lead to variability in results.
 
+**Conclusion**: This is basically what EMOD historically does.
+
 ***
 
 ### 6. Precomputed Lifespan Table
-**Attributes**: age, lifespan
+**Attributes**: age, lifespan--
 
 **Mechanism**: Precompute a survival table for the population, mapping each age to a Kaplan-Meier-derived probability. Assign each agent a lifespan based on the table. Death occurs when age exceeds lifespan.
 
 **Pros**: Simplifies lifespan assignment; avoids per-agent Kaplan-Meier computation.
 
 **Cons**: Requires sufficient memory for the table.
+
+**Conclusion**: I don't really see the case for this.
 
 ***
 
