@@ -92,6 +92,8 @@ time_to_death. Check the queue each timestep to handle deaths.
 
 **Cons**: Requires updating this property for every agent every timestep.
 
+**Conclusion**: I consider this a variation on #3 and a very LASER-ish option. If the end-user is comfortable with PriorityQueues, go with #3. If the user just wants countdown timers, this approach is very simple. And the user can then choose whether to do this every timestep, or at a courser granularity, like every 30 days, which is nearly always fine for mortality.
+
 ***
 
 ### 8. Dynamic Hazard Rate (Stochastic Lifespan)
@@ -102,6 +104,8 @@ time_to_death. Check the queue each timestep to handle deaths.
 **Pros**: Allows mortality to be influenced by changing factors.
 
 **Cons**: Computationally intensive for large populations.
+
+**Conclusion**: Very unlikely that we'll want this for a LASER solution, which is "light agent" and needs to be fast for very large populations.
 
 ***
 
