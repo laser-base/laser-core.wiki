@@ -173,14 +173,13 @@ Attributes: age, alive
 
 **Cons**: Complex to implement.
 
-***
 
 ***
 
 ### 15. A note on constant-population demographics (KM)
 **Attributes**: date_of_birth
 
-**Mechanism**: Constant-population demographics (births = deaths) are commonly employed in some of the canonical examples of disease models, and can be useful in long-time-horizon simulations to prevent excessive long-term growth. This imposes an extra constraint linking total births and total mortality, which in most agent-based models will be independent processes.  One way to approach this is simply to maintain those independent processes with equal rates - the population will remain constant on average but will have stochastic fluctuation.  However, the user may prefer that the population be strictly fixed, or the fertility or mortality models may so complex that computing these overall rates is challenging.  An alternative solution is then to link the birth and death processes, such that every time an agent is born, another agent must die.  As mortality is often the more complex process, it can be useful to have mortality be the independent process, and if one doesn't care about losing the information associated with dead agents, one can simply implement mortality as reinitializing the agent as a newborn.
+**Mechanism**: Constant-population demographics (births = deaths) are commonly employed in some of the canonical examples of disease models, and can be useful in long-time-horizon simulations to prevent excessive long-term growth. This imposes an extra constraint linking total births and total mortality, which in most agent-based models will be independent processes.  One way to approach this is simply to maintain those independent processes with equal rates - the population will remain constant on average but will have stochastic fluctuation.  However, the user may prefer that the population be strictly fixed, or the fertility or mortality models may so complex that computing these overall rates is challenging.  An alternative solution is then to link the birth and death processes, such that every time an agent is born, another agent must die.  As mortality is often the more complex process, it can be useful to have mortality be the independent process, and if one doesn't care about losing the information associated with dead agents, one can simply implement mortality by reinitializing the dying agent as a newborn.  This is compatible with any of the specific approaches to mortality calculation described about.
 
 **Pros**: Simple, useful for comparing to canonical analytic models, prevents memory issues associated with long-term exponential population growth or with memory being primarily occupied by a large population of dead agents.
 
