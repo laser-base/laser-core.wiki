@@ -1,4 +1,10 @@
-Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they die (_KM: why not?  In sufficiently large, or long-running, models, that may become the size-limiting factor_), and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them. This is a good list from ChatGPT.
+Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they die (_KM: why not?  In sufficiently large, or long-running, models, that may become the size-limiting factor_), and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them.
+
+This is a good list from ChatGPT.
+
+It might be worth adding here that in most of the solutions below, the agent's death day is pre-calculated at startup. One somewhat natural optimization we can do from there, if we know how long our simulation is going to run, is to "discard" all those deaths which aren't going to occur during the lifetime of the simulation we are about to run. Whether this ends up being worth it, in each case, is left for the modeler to worry about.
+
+Several of the solutions outlined below do not fall into the realm of suitability for LASER but are retained here, and noted as such, for completeness.
 
 ***
 
@@ -96,7 +102,22 @@ time_to_death. Check the queue each timestep to handle deaths.
 
 ***
 
-### 8. Dynamic Hazard Rate (Stochastic Lifespan)
+### 8. Expected Death Date
+**Attributes**: expected_death_date (timestep)
+
+**Mechanism**: Precompute an expected_death_date for each agent based on Kaplan-Meier and their date_of_birth. Death occurs when the simulation tick reaches the expected_death_date.
+
+**Pros**: Avoids explicit age tracking; ties mortality directly to simulation ticks.
+
+**Cons**: Assumes a deterministic lifespan, which may not capture stochastic variability.
+
+**Conclusion**: Note that 1,2,7, and 8 are all just variations on the same theme, depending on how the modeler prefers to think about things, prefers to count up or down, and prefers to think about ages, birthdays, or simulation death days.
+
+***
+
+**9-14 are unlikely to be suitable for LASER.**
+
+### 9. Dynamic Hazard Rate (Stochastic Lifespan)
 **Attributes**: age, hazard_rate
 
 **Mechanism**: Assign a dynamic hazard_rate to each agent based on Kaplan-Meier. At each timestep, roll a random number to see if the agent dies (probability proportional to the hazard rate).
@@ -106,17 +127,6 @@ time_to_death. Check the queue each timestep to handle deaths.
 **Cons**: Computationally intensive for large populations.
 
 **Conclusion**: Very unlikely that we'll want this for a LASER solution, which is "light agent" and needs to be fast for very large populations.
-
-***
-
-### 9. Expected Death Date
-**Attributes**: expected_death_date
-
-**Mechanism**: Precompute an expected_death_date for each agent based on Kaplan-Meier and their date_of_birth. Death occurs when the simulation tick reaches the expected_death_date.
-
-**Pros**: Avoids explicit age tracking; ties mortality directly to simulation ticks.
-
-**Cons**: Assumes a deterministic lifespan, which may not capture stochastic variability.
 
 ***
 
