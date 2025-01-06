@@ -1,4 +1,4 @@
-Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they die, and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them. This is a good list from ChatGPT.
+Because LASER is so flexible, it doesn't dictate to the end user how to model things like natural mortality, except to say that you should not remove dead agents from the main memory space as they die (_KM: why not?  In sufficiently large, or long-running, models, that may become the size-limiting factor_), and you should not do things which are slow. Within those parameters, there are numerous options and it's worth noting what they are, and showing how LASER can support them. This is a good list from ChatGPT.
 
 ***
 
@@ -172,6 +172,19 @@ Attributes: age, alive
 **Pros**: Incorporates dynamic, external influences on mortality.
 
 **Cons**: Complex to implement.
+
+***
+
+***
+
+### 15. A note on constant-population demographics (KM)
+**Attributes**: date_of_birth
+
+**Mechanism**: Constant-population demographics (births = deaths) are commonly employed in some of the canonical examples of disease models, and can be useful in long-time-horizon simulations to prevent excessive long-term growth. This imposes an extra constraint linking total births and total mortality, which in most agent-based models will be independent processes.  One way to approach this is simply to maintain those independent processes with equal rates - the population will remain constant on average but will have stochastic fluctuation.  However, the user may prefer that the population be strictly fixed, or the fertility or mortality models may so complex that computing these overall rates is challenging.  An alternative solution is then to link the birth and death processes, such that every time an agent is born, another agent must die.  As mortality is often the more complex process, it can be useful to have mortality be the independent process, and if one doesn't care about losing the information associated with dead agents, one can simply implement mortality as reinitializing the agent as a newborn.
+
+**Pros**: Simple, useful for comparing to canonical analytic models, prevents memory issues associated with long-term exponential population growth or with memory being primarily occupied by a large population of dead agents.
+
+**Cons**: State information associated with dead agents may be lost.  Difficult to implement if there is complexity in both the fertility and mortality models (that said, if this is the case, then the constant-population assumption is probably poor).  
 
 ***
 
