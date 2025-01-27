@@ -25,17 +25,63 @@ I didn't measure exact performance impact but no noticeable slowdowns were perce
 
 ***
 
-# Personal Transmission Heterogeneity
+# Personal Transmission Heterogeneity (PTH)
 
 ## Intent
 
+Each individual will get a personal transmission heterogeneity factor (multiplier), drawn from 0.0 to floatmax and which stays constant, and determines their actual shed amount when infected. It isn't correlated with any other property.
+
 ## LASER Approach
 
-### Specific Design Concerns
+In my laser-polio prototype, infectious shedding is done in the Transmission component. Previously the "contagion" was the sum of infectious individuals by node, multiplied by an infectiousness value derived from beta or R-nought. This could be the output of a seasonality calculation.
 
-## Results & Oservations
+I started with the intuitive code:
+```
+    # Sum the tx_hetero_factor values for the infectious individuals, grouped by node
+    infectious_mask = model.population.itimer > 0
+    contagion = np.zeros(len(nodes))
+    np.add.at(contagion, model.population.nodeid[infectious_mask], model.population.tx_hetero_factor[infectious_mask])
+```
+
+But GPT recommended the faster:
+
+```
+    contagious_indices = model.population.nodeid[infectious_mask]
+    values = model.population.tx_hetero_factor[infectious_mask]
+    contagion = np.bincount(contagious_indices, weights=values, minlength=len(nodes)).astype(np.float32)
+```
+
+### Specific Design Concerns
+The transmission component tends to be the overall performance bottleneck, which isn't surprising. It's where our agents are doing all the interaction with each other. And any time we are doing centralized counting or accumulating, we have to put in a little more effort for smart and performant parallelization. So it's easy for a line of code like the above to be surprisingly slower than expected. Hence the bin count approach.
+
+## Results & Observations
+
+This seems to work as expected. There's not a lot to it. Though I haven't thought of a good way to _show_ that it's working. 
 
 ### Performance Considerations
+Depending on how good our bincount solution performs, we may want to opt for a numba or ctypes implementation. E.g.,
+
+**C**
+
+```
+#include <omp.h>
+#include <stdint.h>
+
+void accumulate_contagion(int *nodeid, double *tx_hetero_factor, uint32_t *contagion, size_t num_agents, size_t num_nodes) {
+    #pragma omp parallel for
+    for (size_t i = 0; i < num_nodes; i++) {
+        // For each node, accumulate the values for all the agents that are assigned to it
+        for (size_t j = 0; j < num_agents; j++) {
+            if (nodeid[j] == i) {
+                #pragma omp atomic
+                contagion[i] += tx_hetero_factor[j];
+            }
+        }
+    }
+}
+```
+
+We could also check for nodes of 0 prevalence and skip those altogether.
 
 ***
 
