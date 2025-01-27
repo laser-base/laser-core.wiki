@@ -73,7 +73,6 @@ void accumulate_contagion(int *nodeid, double *tx_hetero_factor, uint32_t *conta
         // For each node, accumulate the values for all the agents that are assigned to it
         for (size_t j = 0; j < num_agents; j++) {
             if (nodeid[j] == i) {
-                #pragma omp atomic
                 contagion[i] += tx_hetero_factor[j];
             }
         }
@@ -89,13 +88,41 @@ We could also check for nodes of 0 prevalence and skip those altogether.
 
 ## Intent
 
+We want to move from homogeneous mixing by age to age-based mixing (transmission/acquisition). 
+
 ## LASER Approach
+
+We can either try to do something very HINT-like (EMOD) but we need to check perf impact of doing that in LASER. We may want to resort to some age-based transmission and/or acquisition modifiers. Also, we may want to use timers to transition people between age buckets rather than age-bucketizing everyone every transmission step. (Looking up everyone's age every time they transmit, and every time they might acquire, is a non-zero cost.) It's also probably safe to say that, generally speaking, heterogeneity in acquisition is more expensive than heterogeneity in transmission.
 
 ### Specific Design Concerns
 
-## Results & Oservations
+Once again, the Transmission component tends to be our bottleneck and a lot of optimization was done in laser-polio to make this fast. It's easy to make it slower again. Age-based mixing by its nature is going to get right into the heart of the transmission code. Also, as discussed in the first section, we don't inherently have ages in our agents so the approach we use to agent ages is pretty wide open. 
+
+In the approach I took, I opted to prototype this in a standalone, rather than add to the existing laser-polio prototype. It's a runnable notebook [here](https://deepnote.com/workspace/IDM-903a8509-b110-4d4d-93be-a752fefd0d6b/project/LASER-095fb38b-bc23-4447-ab35-79eb252c9bd3/notebook/Age-Based-Mixing-b3fa6f2b0e974b888a714a6e7d3359f7).
+
+We have a normalized age-based mixing matrix, such as:
+
+```
+    self.age_mixing_matrix = np.array([[0.5, 0.3, 0.2],
+                                       [0.3, 0.5, 0.2],
+                                       [0.2, 0.2, 0.6]])
+```
+Our age bins were defined as:
+
+- Age bin 0: 0-5
+- Age bin 1: 5-20
+- Age bin 2: 20+
+
+We opted to use two timer properties and 1 age_bin property rather than an age property. What that means is that everyone was initialized with the age_bin property according to their initial age (or date of birth). And then their age_bin_countdown_timer was initialized, depending on their current bin. And we added a AgeBinComponent which counts down everyone's (non-zero) timer -- which is independent per agent's and can be done infrequently. When a timer expires, the age bin gets incremented, and reinitialized if applicable. All very trivial math and logic. The mixing matrix value lookups are done based on an agent's age_bin and we don't have to compare current ages to 2 age boundaries every time.
+
+We shed every infectious person's contagion into a bucket based on their age_bin. We expose people to each bin, using the multipliers appropriate to their age_bin, and combine. Normalization questions are left up to the implementing modeler. The biggest thing to draw attention to here is that I prefer to do transmission by calculating the number of new infections (by node) first, and then picking that number of infectees (hopefully at random!) from the current susceptibles. This tends to be faster than combining those steps, and easier to implement with fixed memory. The code to do all this ended up being relatively simple and easy to follow.
+
+## Results & Observations
+See the notebook. Here's a plot which shows age-based prevalence for 1 simulation.
+![image](https://github.com/user-attachments/assets/07321c20-a3e0-4a99-b182-fb5e47cc60a6)
 
 ### Performance Considerations
+TBD. I still need to do a deep dive on the performance cost of this and the relative benefits of numba and ctypes optimizations.
 
 ***
 
@@ -107,6 +134,6 @@ We could also check for nodes of 0 prevalence and skip those altogether.
 
 ### Specific Design Concerns
 
-## Results & Oservations
+## Results & Observations
 
 ### Performance Considerations
