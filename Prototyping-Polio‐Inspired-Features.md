@@ -21,4 +21,46 @@ In the plots above, we see some nodes where outbreaks start to take off, and get
 
 ### Performance Considerations
 
-I didn't measure exact performance impact but no noticeable slowdowns were perceived 
+I didn't measure exact performance impact but no noticeable slowdowns were perceived.
+
+***
+
+# Personal Transmission Heterogeneity
+
+## Intent
+
+## LASER Approach
+
+### Specific Design Concerns
+
+## Results & Oservations
+
+### Performance Considerations
+
+***
+
+# Age-Based Mixing
+
+## Intent
+
+## LASER Approach
+
+### Specific Design Concerns
+
+## Results & Oservations
+
+### Performance Considerations
+
+***
+
+# Vaccine Transmission & Reversion
+
+## Intent
+
+## LASER Approach
+
+### Specific Design Concerns
+
+## Results & Oservations
+
+### Performance Considerations
