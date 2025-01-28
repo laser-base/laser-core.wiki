@@ -130,10 +130,21 @@ TBD. I still need to do a deep dive on the performance cost of this and the rela
 
 ## Intent
 
+Instead of modeling infections and vaccinations as separate things, both of which can induce immunity, we want to model vaccines as a type of infection, such that the vaccines can transmit (at a lower rate) and revert, as they circulate, at which point they become identical to infections.
+
 ## LASER Approach
 
+Each individual will have a vax_delivered_timestep, set to the current timestep when someone gets vaxed (SIA). During transmission, the infectivity of an infection will be a binary function of whether their vax has reached reversion duration (low for vax, high for reverted). Upon acquisition, a person will get "vaxed" or "infected" depending on reversion of transmitted strain.
+
 ### Specific Design Concerns
+This was actually a little tricky to implement. Details TBD. Also, without an environmental reservoir, I had to hack some disease parameter values in order to demonstrate that the code was working as intended.
+
+A particular design change, and this is reminiscent of EMOD, is that with "vaccine infections" and "real infections" co-circulating in the same node, we have to use the total infectivity to calculate the number of new infections -- though this is driven primarily by the "real infections" -- and then we have to probabilistically apportion new infectees between the two kinds of infections.
+
+Another design point is that I chose to use the timestep of initial vaccine distribution as the "strain id" such that the strain id can also be used as the baseline for the reversion timer. This enabled me to avoid creating any "master table" of vaccines and reversion timers.
 
 ## Results & Observations
+DeepNote notebook with code you can run and existing plots from prior runs [here](https://deepnote.com/workspace/IDM-903a8509-b110-4d4d-93be-a752fefd0d6b/project/LASER-095fb38b-bc23-4447-ab35-79eb252c9bd3/notebook/Transmissive-and-Reverting-Vaccines-24d3afdd33a54493987c7c2b0574da22). 
 
 ### Performance Considerations
+TBD. This definitely needs to be explored.
