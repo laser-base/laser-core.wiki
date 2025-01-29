@@ -122,7 +122,7 @@ See the notebook. Here's a plot which shows age-based prevalence for 1 simulatio
 ![image](https://github.com/user-attachments/assets/07321c20-a3e0-4a99-b182-fb5e47cc60a6)
 
 ### Performance Considerations
-TBD. I still need to do a deep dive on the performance cost of this and the relative benefits of numba and ctypes optimizations.
+It looks like age-based mixing, with 3 age buckets, can triple the time we spend in the transmission step, at least in an all-python standalone prototype. Even applying speedups.
 
 ***
 
