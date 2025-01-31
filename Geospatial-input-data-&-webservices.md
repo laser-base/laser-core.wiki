@@ -1,6 +1,6 @@
 # Problem
 
-A spatial disease model needs to have easy access to (input) spatial population data. We can create and use synthetic data for certain cases but we of course want real data for real work. There are well known global population data sources. And there are sources of shape files. We can require researchers/modelers to "roll their own" solutions, but it's in our interest to provide a turnkey solution for at least a decent family of use cases so that modelers can get up and running as quickly as possible.
+A spatial disease model needs to have easy access to (input) spatial population data. We can create and use synthetic data for certain cases but we of course want real data for real work. There are well known global population data sources. And there are sources of shapefiles for administrative boundaries. While researchers could develop their own scripts to retrieve and process population data, providing a turnkey solution accelerates their workflow and ensures consistency.
 
 There is existing reliable Python code which does this sort of thing in emod-api (from Prashanth) and [RasterTools](https://github.com/InstituteforDiseaseModeling/RasterTools) (from Kurt).
 
@@ -21,16 +21,20 @@ The DN notebook code can be brought into laser-core utils. The biggest problem w
 If end users have docker installed on their machines, we can provide a docker image which has the complete environment ready-to-go and the user can do something like:
 
 ```
-docker run -v ... <pop_tool_image_name:latest> tool.sh
+docker run -v $(pwd):/data pop_tool_image:latest tool.sh --iso NGA --adm 2
 ```
 
 This approach assumes users have docker installed in some form (or are willing to). Such a requirement might add to the perception of complexity of the toolset.
 
 ## Webservices
 
-In this day and age, everyone is doing thousands of HTTP_GET calls from their computers every day. Propping up the population input file generator as a webservice enables browser, commandline, or programmatic retrieval of the data with zero setup.
+A web service allows users to retrieve population data using standard HTTP GET requests, making integration straightforward for browsers, scripts, and commandline tools. Propping up the population input file generator as a webservice enables browser, commandline, or programmatic retrieval of the data with zero setup.
 
-There is a simple prototype webservice running here: http://ipadvapp06.linux.idm.ctr:8080/popcsv
+There is a simple prototype webservice running here:
+
+```
+http://ipadvapp06.linux.idm.ctr:8080/popcsv
+```
 
 Hitting that in a browser or on the commandline with wget, gets a response like:
 
@@ -60,7 +64,7 @@ In reality, it would provide a semi-formal schema in json format. E.g.,
     }
   },
   "required": ["iso", "adm"],
-  "example": {
+  "examples": {
     "iso": "NGA",
     "adm": 2
   }
@@ -73,6 +77,7 @@ E.g.,
 ```
 import requests
 import json
+import argparse
 
 # Define the base URL of your web service
 BASE_URL = "https://ipadvapp06.linux.idm.ctr:8080/popcsv"
@@ -110,5 +115,9 @@ def get_population_data(iso3, admin_level):
 if __name__ == "__main__":
     # Example usage
     get_schema()  # Fetch schema when called with no parameters
-    get_population_data("NGA", 2)  # Fetch Nigeria's admin level 2 population data
+    parser = argparse.ArgumentParser(description="Fetch population data from the web service.")
+    parser.add_argument("iso", type=str, help="Three-letter ISO country code (e.g., 'NGA')")
+    parser.add_argument("adm", type=int, help="Administrative level (0=country, 1=state, 2=LGA)")
+    args = parser.parse_args()
+    get_population_data(args.iso, args.adm)  # Fetch Nigeria's admin level 2 population data
 ```
