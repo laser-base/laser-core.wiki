@@ -121,3 +121,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
     get_population_data(args.iso, args.adm)  # Fetch Nigeria's admin level 2 population data
 ```
+
+### Caveats
+Some caveats on this very prototype webservice:
+- You have to be on the GF VPN (and even then you might have issues if trying from home).
+- It just handles one request at a time (it's just a single instance).
+- There is very little error handling.
+- It's pretty slow handling non-cached requests.
+
+### WebServices at IDM
+There is still no great go-to solution for webservices at scale in the organization, especially not publicly facing. That's been a long-term work in progress.
