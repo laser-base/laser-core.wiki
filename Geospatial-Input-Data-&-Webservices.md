@@ -128,6 +128,7 @@ Some caveats on this very prototype webservice:
 - It just handles one request at a time (it's just a single instance).
 - There is very little error handling.
 - It's pretty slow handling non-cached requests.
+- The WS doesn't return the nice visualization you can see in the DeepNote notebook. It wouldn't be that much work to add that as an optional returned asset.
 
 ### WebServices at IDM
 There is still no great go-to solution for webservices at scale in the organization, especially not publicly facing. That's been a long-term work in progress.
