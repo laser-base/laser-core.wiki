@@ -59,7 +59,7 @@ In reality, it would provide a semi-formal schema in json format. E.g.,
       "examples": [0, 1, 2]
     }
   },
-  "required": ["iso3", "admin_level"],
+  "required": ["iso", "adm"],
   "example": {
     "iso": "NGA",
     "adm": 2
