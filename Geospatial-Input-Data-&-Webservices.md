@@ -71,55 +71,105 @@ In reality, it would provide a semi-formal schema in json format. E.g.,
 }
 ```
 
-This is perfectly sufficient for a user to give to ChatGPT to prompt: "Give me a python script which can use this webservice. <paste schema here>".
+This is perfectly sufficient for a user to give to ChatGPT to prompt: "Give me a python script which can use this webservice interactively. <paste schema here>".
 
 E.g.,
 ```
+#!/usr/bin/env python3
 import requests
+import zipfile
+import io
 import json
-import argparse
+import os
 
-# Define the base URL of your web service
-BASE_URL = "https://ipadvapp06.linux.idm.ctr:8080/popcsv"
+# Base URL of the web service
+BASE_URL = "http://ipadvapp06.linux.idm.ctr:8080"
 
-def get_schema():
-    """Fetches and prints the schema from the web service."""
-    response = requests.get(BASE_URL)
+def fetch_schema():
+    """Fetches the API schema to guide user input."""
+    response = requests.get(BASE_URL + "/")
     if response.status_code == 200:
-        schema = response.json()
-        print(json.dumps(schema, indent=2))
+        return response.json()
     else:
-        print(f"Error fetching schema: {response.status_code} - {response.text}")
+        print("[ERROR] Failed to fetch API schema. Please check if the server is running.")
+        exit(1)
 
-def get_population_data(iso3, admin_level):
-    """Fetches population input file based on ISO3 country code and admin level."""
-    params = {"iso": iso3, "adm": admin_level}
-    response = requests.get(BASE_URL, params=params)
+def get_user_input(schema):
+    """Prompts the user for ISO, admin level, and visualization option."""
+    print("\n=== Population Data Request ===")
+    
+    iso_code = input("Enter 3-letter ISO country code (e.g., KEN, NGA, ETH): ").strip().upper()
+    
+    valid_admin_levels = list(range(4))  # API says valid levels are 0-3
+    while True:
+        try:
+            adm_level = int(input(f"Enter administrative level {valid_admin_levels}: ").strip())
+            if adm_level in valid_admin_levels:
+                break
+            else:
+                print(f"[ERROR] Invalid admin level. Choose from {valid_admin_levels}.")
+        except ValueError:
+            print("[ERROR] Please enter a valid integer.")
+
+    png_option = input("Include visualization (Y/N)? ").strip().lower()
+    png_flag = "1" if png_option == "y" else "0"
+
+    return iso_code, adm_level, png_flag
+
+def fetch_population_data(iso, adm, png):
+    """Fetches population data and processes response."""
+    params = {"iso": iso.upper(), "adm": adm, "png": png}
+    print(f"[INFO] Sending request to {BASE_URL}/popcsv with parameters: {params}")
+
+    response = requests.get(BASE_URL + "/popcsv", params=params, stream=True)
 
     if response.status_code == 200:
         content_type = response.headers.get("Content-Type", "")
-        
-        if "application/json" in content_type:
-            data = response.json()
-            print(json.dumps(data, indent=2))
-        elif "application/octet-stream" in content_type or "text/csv" in content_type:
-            filename = f"{iso3}_admin{admin_level}_population.csv"
-            with open(filename, "wb") as f:
-                f.write(response.content)
-            print(f"Population data saved to {filename}")
+
+        if "application/zip" in content_type:
+            # If ZIP file is returned
+            zip_buffer = io.BytesIO(response.content)
+            with zipfile.ZipFile(zip_buffer, 'r') as zip_ref:
+                zip_ref.extractall("downloads")
+                print(f"[SUCCESS] Files saved in 'downloads/' directory.")
+                for file in zip_ref.namelist():
+                    print(f" - {file}")
+
+                # If PNG exists, display it
+                if "population_map.png" in zip_ref.namelist():
+                    try:
+                        from PIL import Image
+                        img_path = os.path.join("downloads", "population_map.png")
+                        img = Image.open(img_path)
+                        img.show()  # Opens the image using the default viewer
+                    except ImportError:
+                        print("[INFO] Install PIL (Pillow) to view images.")
         else:
-            print("Unknown response format")
+            # If CSV file is returned
+            csv_filename = f"downloads/{iso.lower()}_adm{adm}_population.csv"
+            with open(csv_filename, "wb") as f:
+                f.write(response.content)
+            print(f"[SUCCESS] CSV file saved as '{csv_filename}'")
     else:
-        print(f"Error fetching data: {response.status_code} - {response.text}")
+        print(f"[ERROR] Failed to fetch data. Status: {response.status_code}")
+        print(response.text)
+
+def main():
+    """Main loop for user interaction."""
+    schema = fetch_schema()
+
+    while True:
+        iso, adm, png = get_user_input(schema)
+        fetch_population_data(iso, adm, png)
+
+        repeat = input("\nWould you like to make another request? (Y/N): ").strip().lower()
+        if repeat != "y":
+            print("Exiting.")
+            break
 
 if __name__ == "__main__":
-    # Example usage
-    get_schema()  # Fetch schema when called with no parameters
-    parser = argparse.ArgumentParser(description="Fetch population data from the web service.")
-    parser.add_argument("iso", type=str, help="Three-letter ISO country code (e.g., 'NGA')")
-    parser.add_argument("adm", type=int, help="Administrative level (0=country, 1=state, 2=LGA)")
-    args = parser.parse_args()
-    get_population_data(args.iso, args.adm)  # Fetch Nigeria's admin level 2 population data
+    main()
+
 ```
 
 ### Caveats
