@@ -6,7 +6,7 @@
 - Kubernetes
 - Azure
 
-![image](https://github.com/user-attachments/assets/b69ffe4a-5b84-44ea-8a47-808e363ee496)
+![image](https://github.com/user-attachments/assets/3a6f5ea0-4971-4fee-b45b-1fe6f1659634)
 
 ## Summary of Your Design
 1. Local Development & Testing
