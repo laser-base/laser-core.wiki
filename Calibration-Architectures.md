@@ -8,7 +8,7 @@
 
 ![image](https://github.com/user-attachments/assets/3a6f5ea0-4971-4fee-b45b-1fe6f1659634)
 
-## Summary of Your Design
+## Design Summary
 1. Local Development & Testing
 -	The controller runs natively on your machine.
 -	The model (laser.py) and objective function run in transient Docker containers (one per worker).
@@ -65,7 +65,7 @@ Key Strengths
    **Benefit:** Researchers can **stop and restart** calibration **without losing progress**.
 
 6. **Familiarity**
-  - Our Infra Team is familiar with this approach and has experience supporting it.
+    - Our Infra Team is familiar with this approach and has experience supporting it.
 
 
 Alternatives: Pros & Cons
