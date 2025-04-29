@@ -6,7 +6,7 @@ NumPy is highly optimized for single core performance using any and all availabl
 
 Numba dynamically compiles functions into native code. Given the optimizations already in NumPy and the overhead for invoking the compiler, Numba isn't necessarily any faster than NumPy _on a single core_. Numba's advantage is that it supports distributing parallelizable code to all available CPU cores which can lead to a significant speedup.
 
-Numba has an important stealth feature: it transparently supports NumPy `random()` in its parallelized code. This is very useful since Numba only PRNG state for each _core_ rather than for each agent, which is a much more manageable amount of data.
+Numba has an important stealth feature: it transparently supports NumPy `random()` in its parallelized code. This is very useful since Numba only stores PRNG state for each _core_ rather than for each agent, which is a much more manageable amount of data.
 
 Numba can also compile to CUDA kernel code and can inter-operate with PyCUDA. We have not yet looked into using the same PRNG state for multiple agents through Numba compiled CUDA code.
 
