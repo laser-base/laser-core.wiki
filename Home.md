@@ -52,6 +52,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Notes on Performance](wiki/Notes-on-Performance)
 - [Performance Benchmarks](wiki/Performance-Benchmarks)
 - [LASER vs EMOD](wiki/LASER-vs-EMOD)
+- [Using Numba](wiki/Performance:-Friendly-Numba)
 
 ---
 
