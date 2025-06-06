@@ -28,6 +28,7 @@ Here's a proposed Table of Contents for your GitHub Wiki, organized by themes an
 - [Fundamental LASER Model Entities](wiki/Fundamental-LASER-Model-Entities)
 - [Required Model Features](wiki/Required-Model-Features)
 - [Open Design Questions](wiki/Open-Design-Questions)
+- [Notes on Contagion Migration](wiki/Notes-on-Contagion-Migration-Calculations)
 
 ---
 
