@@ -17,6 +17,7 @@ n_threads = nb.get_num_threads()
 draws = prng.random(n_threads)
 sum = draws.sum()
 counts = np.round(draws / sum * NUM_PEOPLE).astype(np.int32)
+counts[-1] = NUM_PEOPLE - counts[:-1].sum()  # Ensure total is exactly NUM_PEOPLE
 starts = np.zeros(n_threads, dtype=np.int32)
 starts[1:] = counts.cumsum()[:-1]
 
