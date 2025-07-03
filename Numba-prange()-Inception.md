@@ -68,3 +68,5 @@ Also works with the latest Numba supported NumPy:
 - `numpy==2.2.6`
 - `numba==0.61.2`
 - `llvmlite==0.44.0`
+
+Also works on Apple Silicon Macbook with 14 cores and the package versions immediately above (`numpy==2.2.6`).
