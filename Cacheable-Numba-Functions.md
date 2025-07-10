@@ -6,7 +6,13 @@ It is useful to write Numba jitted ("Numba-fied") functions that Numba can cache
 
 The following code performs a commonly seen function in LASER which is to count up the number of agents, by node, in parallel. To prevent collisions between threads/cores in the count update, we use thread local counts, i.e., one set of counters for each thread, and then sum them up at the end.
 
+----
+
+### The Problem
+
 Allocating `tl_counts` _using `nb.get_num_threads()`_ inside the function prevents Numba from caching the function.
+
+----
 
 ```python
 @nb.njit(parallel=True, cache=True)
@@ -69,7 +75,7 @@ def get_counts(num_nodes, num_people, filter_mask, node_ids, n_threads):
     return tl_counts.sum(axis=0)  # Sum across threads to get the final counts
 ```
 
-### Option #3 - Simple Wrapper
+### Option #3 - `n_threads` Wrapper
 
 Another option would be to leave the `tl_counts` allocation in the Numba-fied function, but add an `n_threads` argument which is supplied by the wrapper. This allows external code to call the [wrapper] function without thinking about the Numba issues.
 
