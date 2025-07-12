@@ -94,3 +94,19 @@ def get_counts(num_nodes, num_people, filter_mask, node_ids, tl_counts, n_thread
     return tl_counts.sum(axis=0)  # Sum across threads to get the final counts
 ```
 
+### Option #4 - Global N_THREADS
+
+Numba is also okay with and will cache the following:
+
+```python
+N_THREADS = nb.get_num_threads()
+
+@nb.njit(parallel=True, cache=True)
+def get_counts(num_nodes, num_people, filter_mask, node_ids, tl_counts):
+    tl_counts = np.zeros((N_THREADS, num_nodes), dtype=np.int32)  # Adjust size as needed
+    for i in nb.prange(num_people):
+        if not filter_mask[i]:
+            tl_counts[nb.get_thread_id(), node_ids[i]] += 1  # Local accumulation
+
+    return tl_counts.sum(axis=0)  # Sum across threads to get the final counts
+```
