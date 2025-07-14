@@ -21,7 +21,11 @@ one could do:
 pip3 install laser-leprosy[lesotho]
 ```
 
-In this case, we will install `laser-leprosy` as usual, but `laser-leprosy` also knows how to install the companion package `lesotho`, which includes the calibration scripts, configs and data for running calibrations of leprosy in Lesotho.
+In this case, we will install `laser-leprosy` as usual, but `laser-leprosy` also knows how to install the companion package `lesotho`, which includes the calibration scripts, configs and data for running calibrations of leprosy in Lesotho. We can run calibration by doing:
+
+```
+python3 -m laser-leprosy-lesotho.calibrate
+```
 
 # Use Cases
 
@@ -51,3 +55,29 @@ And then edit the laser-leprosy/pyproject.toml as follows:
 [project.optional-dependencies]
 nigeria = ["laser-polio-nigeria @ file://../laser-polio-nigeria"]
 ```
+
+## Containers
+
+### Docker/AKS
+In our current workflows, we have a use case in which we want everything we need to run a calibration fully containerized in a docker image. There are no mapped directories of customized input data. The companion package can be installed easily using the previously mentioned install option in the Dockerfile and everything just works.
+
+### Singularity/COMPS
+In our COMPS workflow, we convert the docker image to a SIF (Singularity Image File). This is fine. But then we assetize and upload the sometimes locally modified calibration scripts/data/configs. We can treat `laser_polio_lesotho/ as a Pure-Python Source Package in Assets. Rather than building and installing a .whl, we can keep our package in editable source form, upload the whole directory as an asset to COMPS, using:
+
+```
+calib_task.common_assets.add_assets(AssetCollection.from_directory("laser-leprosy-lesotho", relative_path="laser-leprosy-lesotho"))
+```
+And then set `PYTHONPATH` to include it...
+```
+Add to your WorkOrder/environment:
+"Environment": {
+  "PYTHONPATH": "$PYTHONPATH:$PWD/Assets/laser-leprosy-lesotho"
+}
+```
+
+and we can still run:
+
+```
+python -m laser_polio_nigeria.calibrate
+```
+
