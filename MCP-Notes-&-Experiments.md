@@ -11,7 +11,7 @@
 [Some official docs on querying existing third party remote servers](https://platform.openai.com/docs/guides/tools-remote-mcp)
 
 Langchain Homebrew
-- Making a RAG that consumes the laser.pdf and answers questions gives massively different results depending on which GPT model you specify. Some models actually result in "the docs don't have any information bout LASER"! This is using langchain code I've been using successfully for years as a basic RAG tool.
+- Making a RAG that consumes the laser.pdf and answers questions gives massively different results depending on which GPT model you specify. Some models actually result in "the docs don't have any information bout LASER"! This is using langchain code I've been using successfully for years as a basic RAG tool. 4o does produces plausible code. Haven't done any real experiments on non-default vector stores or chunking settings, temperature, etc.
 
 [gitmcp](https://gitmcp.io)
 - Quick experiment using the click-and-go website produced a basically useless tool.
