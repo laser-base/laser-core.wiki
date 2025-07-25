@@ -15,3 +15,5 @@ Langchain Homebrew
 
 [gitmcp](https://gitmcp.io)
 - Quick experiment using the click-and-go website produced a basically useless tool.
+
+[MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
