@@ -18,5 +18,6 @@ Langchain Homebrew
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
 
+
 [AWS MCP List](https://github.com/awslabs/mcp)
-Seems to show Amazon going all-in on MCP.
+- Seems to show Amazon going all-in on MCP.
