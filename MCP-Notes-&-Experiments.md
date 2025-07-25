@@ -6,3 +6,5 @@
 
 [JENNER As Open AI Assistant?](https://platform.openai.com/storage/vector_stores/vs_6825096f497081919f9e5900e442dd85)
 - Initial experiments show very poor results.
+
+[Some official docs on querying existing third party remote servers](https://platform.openai.com/docs/guides/tools-remote-mcp)
