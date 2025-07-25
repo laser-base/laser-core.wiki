@@ -17,3 +17,6 @@ Langchain Homebrew
 - Quick experiment using the click-and-go website produced a basically useless tool.
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
+
+[AWS MCP List](https://github.com/awslabs/mcp)
+Seems to show Amazon going all-in on MCP.
