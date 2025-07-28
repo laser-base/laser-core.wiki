@@ -21,3 +21,9 @@ Langchain Homebrew
 
 [AWS MCP List](https://github.com/awslabs/mcp)
 - Seems to show Amazon going all-in on MCP.
+
+## Personal Observations
+It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
+- Locally and Personally: This seems surprisingly common as "the way" to run an MCP server, even off-the-shelf ones. Often out of a docker container (running -d). This does NOT seem like a highly scalable solution or the Average User.
+- Organizationally Hosted: Your org can run your or a 3rd Party MCP server and make the endpoint well known.
+- Third Party Hosted: The org who built the MCP server can actually host it and users can just point to that. This is what I assumed was the norm, but apparently it's not. At least not yet.
