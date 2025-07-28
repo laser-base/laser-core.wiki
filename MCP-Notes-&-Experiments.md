@@ -23,9 +23,12 @@ Langchain Homebrew
 
 [gitmcp](https://gitmcp.io)
 - Quick experiment using the click-and-go website produced a basically useless tool.
+- Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
-
+- Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
+- KR showed me a demo of this working.
+- It's an example of propping something up locally for a power-dev.
 
 [AWS MCP List](https://github.com/awslabs/mcp)
 - Seems to show Amazon going all-in on MCP.
@@ -33,6 +36,8 @@ Langchain Homebrew
 
 ChatGPT:
 - "Just build your own hello world MCP Server with ChatGPT" is a surprisingly not-immediate-path-to-success story based on my experiments to date. Many iterations involved.
+
+
 
 ## Personal Observations
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
