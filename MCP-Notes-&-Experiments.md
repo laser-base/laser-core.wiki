@@ -47,6 +47,14 @@ Some code that GPT assumed would be useful and functional:
 - https://github.com/mgesteban/mcp-server-starter?utm_source=chatgpt.com
 - https://github.com/MatthewDailey/mcp-starter
 
+ChatGPT Connectors
+- Seems as though one is suppose to be able to use ChatGPT as an MCP client.
+- Using GPT Connectors. Was hoping to find out where to add an MCP URI. Nope.
+- Tried this:
+<img width="610" height="546" alt="image" src="https://github.com/user-attachments/assets/fe6237d0-3895-420c-8062-7dba5ee6805f" />
+- The only thing that made sense was Teams, but didn't bear any fruit. 
+- Asked around if colleagues had tried this: no.
+
 ## Personal Observations
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
 - **Locally and Personally**: This seems surprisingly common as "the way" to run an MCP server, even off-the-shelf ones. Often out of a docker container (running -d). This does NOT seem like a highly scalable solution or the Average User.
