@@ -37,7 +37,8 @@ Langchain Homebrew
 ChatGPT:
 - "Just build your own hello world MCP Server with ChatGPT" is a surprisingly not-immediate-path-to-success story based on my experiments to date. Many iterations involved.
 
-
+[Alleged Video Tutorial on Git Repo -> MCP Server](https://community.openai.com/t/how-to-set-up-a-remote-mcp-server-and-connect-it-to-chatgpt-deep-research/1278375)
+- Still need to go from "bookmark this, it looks cool" to "actually tried it out".
 
 ## Personal Observations
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
