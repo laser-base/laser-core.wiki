@@ -40,6 +40,13 @@ ChatGPT:
 [Alleged Video Tutorial on Git Repo -> MCP Server](https://community.openai.com/t/how-to-set-up-a-remote-mcp-server-and-connect-it-to-chatgpt-deep-research/1278375)
 - Still need to go from "bookmark this, it looks cool" to "actually tried it out".
 
+[Official Seeming Page](https://modelcontextprotocol.io/introduction)
+- But honestly haven't found it particularly useful yet.
+
+Some code that GPT assumed would be useful and functional:
+- https://github.com/mgesteban/mcp-server-starter?utm_source=chatgpt.com
+- https://github.com/MatthewDailey/mcp-starter
+
 ## Personal Observations
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
 - **Locally and Personally**: This seems surprisingly common as "the way" to run an MCP server, even off-the-shelf ones. Often out of a docker container (running -d). This does NOT seem like a highly scalable solution or the Average User.
