@@ -1,7 +1,7 @@
 ## Links
 
 [OpenAI: Build & Use MCP Service using FastMCP](https://platform.openai.com/docs/mcp)
-- It's not at all clear that FastMCP is useful for building a server. Mostly client code.
+- It's not at all clear at first that FastMCP is useful for building a server. Mostly client code.
 - Their example server code does run, out-of-the-box. But lots of pain doing basic client/server testing with getting basic handshaking working.
 - Using ChatGPT to write a FastMCP server is basically a waste of time. Even if you give it all the pydocs as an upload text document.
 
