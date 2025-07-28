@@ -21,6 +21,7 @@ Langchain Homebrew
 
 [AWS MCP List](https://github.com/awslabs/mcp)
 - Seems to show Amazon going all-in on MCP.
+- None of these seem to be host by Amazon -- which is sort of fascinating to me, since it's not like they don't have good infrastructure of host servers and services! They seem to be MCP Servers you'd run for yourself.
 
 ## Personal Observations
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
