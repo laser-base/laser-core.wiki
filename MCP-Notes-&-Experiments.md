@@ -1,3 +1,11 @@
+## Context
+
+JENNER produces pretty amazing results as a Custom GPT in terms of both content and working Python LASER code. But the interface is browser chat and it would be nice if users could sit there in their IDE and interact with it, without copy-pasting code, and error messages. This points to: JENNER-as-a-Service. Everything is better as a webservice. But OpenAI does not offer a solution right now to turn Custom GPTs into webservices.
+
+## Putative Goal
+
+MCPs are a way of webservicifying content-specific LLMs such that LLM clients can query them. What would it take to turn JENNER into an MCP? Note that the results need to be just as good as the results we're getting from JENNER.
+
 ## Links
 
 [OpenAI: Build & Use MCP Service using FastMCP](https://platform.openai.com/docs/mcp)
