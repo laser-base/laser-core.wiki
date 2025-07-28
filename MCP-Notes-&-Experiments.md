@@ -5,6 +5,9 @@
 - Their example server code does run, out-of-the-box. But lots of pain doing basic client/server testing with getting basic handshaking working.
 - Using ChatGPT to write a FastMCP server is basically a waste of time. Even if you give it all the pydocs as an upload text document.
 
+[OpenAI Official Intro to "Remote MCP"](https://platform.openai.com/docs/guides/tools-remote-mcp)
+- Surprisingly short and meager. Possibly useful links. Haven't tested all sample code yet. Still working through it. (Other content seems much more promising.)
+
 [JENNER As Open AI Assistant?](https://platform.openai.com/storage/vector_stores/vs_6825096f497081919f9e5900e442dd85)
 - Initial experiments show very poor results.
 
