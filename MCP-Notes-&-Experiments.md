@@ -5,13 +5,18 @@
 - Their example server code does run, out-of-the-box. But lots of pain doing basic client/server testing with getting basic handshaking working.
 - Using ChatGPT to write a FastMCP server is basically a waste of time. Even if you give it all the pydocs as an upload text document.
 
+[Some official docs on querying existing third party remote servers](https://platform.openai.com/docs/guides/tools-remote-mcp)
+- Not entirely clear how this page fits in taxonomically with the previous one.
+
 [OpenAI Official Intro to "Remote MCP"](https://platform.openai.com/docs/guides/tools-remote-mcp)
 - Surprisingly short and meager. Possibly useful links. Haven't tested all sample code yet. Still working through it. (Other content seems much more promising.)
 
 [JENNER As Open AI Assistant?](https://platform.openai.com/storage/vector_stores/vs_6825096f497081919f9e5900e442dd85)
 - Initial experiments show very poor results.
 
-[Some official docs on querying existing third party remote servers](https://platform.openai.com/docs/guides/tools-remote-mcp)
+
+[Build & Deploy Remote MCP Server (Cloudflare)](https://developers.cloudflare.com/agents/guides/remote-mcp-server/)
+- A bit Cloudflare-specific, as one might imagine, but this page has exactly the teaser title I would want.
 
 Langchain Homebrew
 - Making a RAG that consumes the laser.pdf and answers questions gives massively different results depending on which GPT model you specify. Some models actually result in "the docs don't have any information bout LASER"! This is using langchain code I've been using successfully for years as a basic RAG tool. 4o does produces plausible code. Haven't done any real experiments on non-default vector stores or chunking settings, temperature, etc.
