@@ -4,7 +4,7 @@ JENNER produces pretty amazing results as a Custom GPT in terms of both content 
 
 ## Putative Goal
 
-MCPs are a way of webservicifying content-specific LLMs such that LLM clients can query them. What would it take to turn JENNER into an MCP? Note that the results need to be just as good as the results we're getting from JENNER.
+MCPs are a way of webservicifying content-specific LLMs such that LLM clients can query them. What would it take to turn JENNER into an MCP Server? Note that the results need to be just as good as the results we're getting from JENNER.
 
 ## Links
 
