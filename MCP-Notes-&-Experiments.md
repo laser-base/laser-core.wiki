@@ -33,6 +33,7 @@ Langchain Homebrew
 - Quick experiment using the click-and-go website produced a basically useless tool.
 - Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
 - There might be something from [Context7](https://www.youtube.com/watch?v=G7gK8H6u7Rs) which does something similar.
+- Context 7: The web app to let you create an MCP server of some kind from gh repo seemed to "work": https://context7.com/institutefordiseasemodeling/laser. Now need to test integrate it with an MCP client.
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
 - Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
