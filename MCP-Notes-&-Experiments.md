@@ -39,7 +39,7 @@ Langchain Homebrew
 - Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
 - KR showed me a demo of this working.
 - It's an example of propping something up locally for a power-dev.
-- There's a LOT going on here, numerous moving parts, tons of dependencies. Not quite sure why this is all needed.
+- There's a LOT going on here, numerous moving parts, lots of dependencies. Not quite sure how it all works together.
 - Tried taking it for a spin:
 ```
 Analyzing repository: https://github.com/InstituteforDiseaseModeling/laser.git
