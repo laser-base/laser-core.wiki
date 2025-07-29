@@ -32,7 +32,7 @@ Langchain Homebrew
 - [This video](https://www.youtube.com/watch?v=YZ2f8Vzkxxw) from 2 months ago claims this tool totally works.
 - Quick experiment using the click-and-go website produced a basically useless tool.
 - Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
-- There might be something from Context7 which does something similar.
+- There might be something from [Context7](https://www.youtube.com/watch?v=G7gK8H6u7Rs) which does something similar.
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
 - Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
