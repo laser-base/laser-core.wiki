@@ -37,6 +37,17 @@ Langchain Homebrew
 - Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
 - KR showed me a demo of this working.
 - It's an example of propping something up locally for a power-dev.
+- There's a LOT going on here, numerous moving parts, tons of dependencies. Not quite sure why this is all needed.
+- Tried taking it for a spin:
+```
+Analyzing repository: https://github.com/InstituteforDiseaseModeling/laser.git
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 1.6 seconds (attempt 1/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 2.1 seconds (attempt 2/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 4.9 seconds (attempt 3/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 8.9 seconds (attempt 4/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 16.7 seconds (attempt 5/5)...
+```
+- Think I need more explanation. Meikang says she got some version of this working for someone.
 
 [AWS MCP List](https://github.com/awslabs/mcp)
 - Seems to show Amazon going all-in on MCP.
