@@ -22,7 +22,6 @@ MCPs are a way of webservicifying content-specific LLMs such that LLM clients ca
 [JENNER As Open AI Assistant?](https://platform.openai.com/storage/vector_stores/vs_6825096f497081919f9e5900e442dd85)
 - Initial experiments show very poor results.
 
-
 [Build & Deploy Remote MCP Server (Cloudflare)](https://developers.cloudflare.com/agents/guides/remote-mcp-server/)
 - A bit Cloudflare-specific, as one might imagine, but this page has exactly the teaser title I would want.
 
@@ -30,8 +29,10 @@ Langchain Homebrew
 - Making a RAG that consumes the laser.pdf and answers questions gives massively different results depending on which GPT model you specify. Some models actually result in "the docs don't have any information bout LASER"! This is using langchain code I've been using successfully for years as a basic RAG tool. 4o does produces plausible code. Haven't done any real experiments on non-default vector stores or chunking settings, temperature, etc.
 
 [gitmcp](https://gitmcp.io)
+- [This video](https://www.youtube.com/watch?v=YZ2f8Vzkxxw) from 2 months ago claims this tool totally works.
 - Quick experiment using the click-and-go website produced a basically useless tool.
 - Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
+- There might be something called Context7 which does something similar.
 
 [MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
 - Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
