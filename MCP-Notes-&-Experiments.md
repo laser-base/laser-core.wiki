@@ -20,7 +20,7 @@ MCPs are a way of webservicifying content-specific LLMs such that LLM clients ca
 - Surprisingly short and meager. Possibly useful links. Haven't tested all sample code yet. Still working through it. (Other content seems much more promising.)
 
 [JENNER As Open AI Assistant?](https://platform.openai.com/storage/vector_stores/vs_6825096f497081919f9e5900e442dd85)
-- Initial experiments show very poor results.
+- Works in the sense that one can get RAG-style answers from the docs, but as for the code produced, initial experiments show very poor results vs JENNER proper (Custom GPT).
 
 [Build & Deploy Remote MCP Server (Cloudflare)](https://developers.cloudflare.com/agents/guides/remote-mcp-server/)
 - A bit Cloudflare-specific, as one might imagine, but this page has exactly the teaser title I would want.
