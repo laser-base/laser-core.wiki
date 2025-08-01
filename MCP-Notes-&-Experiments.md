@@ -80,6 +80,8 @@ ChatGPT Connectors
 Almost every MCP experiment I've tried from the above links has been mostly a dead end. I haven't before tried using a new technology that ended up being useful which had this much dead-endery associated with my initial tryouts.
 
 It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be propped up like this...)
-- **Locally and Personally**: This seems surprisingly common as "the way" to run an MCP server, even off-the-shelf ones. Often out of a docker container (running -d). This does NOT seem like a highly scalable solution or the Average User.
+- **Locally and Personally**: This seems surprisingly common as "the way" to run an MCP server, even off-the-shelf ones. Often out of a docker container (running -d). This does NOT seem like a highly scalable solution or the Average User. Wouldn't it be easier to install a plugin?
 - **Organizationally Hosted**: Your org can run your or a 3rd Party MCP server and make the endpoint well known.
 - **Third Party Hosted**: The org who built the MCP server can actually host it and users can just point to that. This is what I assumed was the norm, but apparently it's not. At least not yet.
+
+To that point, [here's an article](https://github.blog/ai-and-ml/generative-ai/a-practical-guide-on-how-to-use-the-github-mcp-server/) (and video?) about how GitHub is moving away from "just run this MCP server as a local docker daemon" to "just point to our hosted endpoint": 
