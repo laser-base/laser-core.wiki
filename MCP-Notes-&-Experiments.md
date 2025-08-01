@@ -28,29 +28,6 @@ MCPs are a way of webservicifying content-specific LLMs such that LLM clients ca
 Langchain Homebrew
 - Making a RAG that consumes the laser.pdf and answers questions gives massively different results depending on which GPT model you specify. Some models actually result in "the docs don't have any information bout LASER"! This is using langchain code I've been using successfully for years as a basic RAG tool. 4o does produces plausible code. Haven't done any real experiments on non-default vector stores or chunking settings, temperature, etc.
 
-[gitmcp](https://gitmcp.io)
-- [This video](https://www.youtube.com/watch?v=YZ2f8Vzkxxw) from 2 months ago claims this tool totally works.
-- Quick experiment using the click-and-go website produced a basically useless tool.
-- Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
-- There might be something from [Context7](https://www.youtube.com/watch?v=G7gK8H6u7Rs) which does something similar.
-- Context 7: The web app to let you create an MCP server of some kind from gh repo seemed to "work": https://context7.com/institutefordiseasemodeling/laser. Now need to test integrate it with an MCP client.
-
-[MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
-- Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
-- KR showed me a demo of this working.
-- It's an example of propping something up locally for a power-dev.
-- There's a LOT going on here, numerous moving parts, lots of dependencies. Not quite sure how it all works together.
-- Tried taking it for a spin:
-```
-Analyzing repository: https://github.com/InstituteforDiseaseModeling/laser.git
-Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 1.6 seconds (attempt 1/5)...
-Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 2.1 seconds (attempt 2/5)...
-Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 4.9 seconds (attempt 3/5)...
-Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 8.9 seconds (attempt 4/5)...
-Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 16.7 seconds (attempt 5/5)...
-```
-- Think I need more explanation. Meikang says she got some version of this working for someone.
-
 [AWS MCP List](https://github.com/awslabs/mcp)
 - Seems to show Amazon going all-in on MCP.
 - None of these seem to be hosted by Amazon -- which is sort of fascinating to me, since it's not like they don't have good infrastructure of host servers and services! They seem to be MCP Servers you'd run for yourself.
@@ -74,6 +51,36 @@ ChatGPT Connectors
 
 - The only thing that made sense was Teams, but didn't bear any fruit. 
 - Asked around if colleagues had tried this: no.
+
+## GitHub -> MCP
+
+[MCP-Pack Experiment (Katherine)](https://github.com/InstituteforDiseaseModeling/mcp-pack)
+- Need to test this out on https://github.com/InstituteforDiseaseModeling/laser.git.
+- KR showed me a demo of this working.
+- It's an example of propping something up locally for a power-dev.
+- There's a LOT going on here, numerous moving parts, lots of dependencies. Not quite sure how it all works together.
+- Tried taking it for a spin:
+```
+Analyzing repository: https://github.com/InstituteforDiseaseModeling/laser.git
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 1.6 seconds (attempt 1/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 2.1 seconds (attempt 2/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 4.9 seconds (attempt 3/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 8.9 seconds (attempt 4/5)...
+Request error: 404 Client Error: Not Found for url: https://api.github.com/repos/InstituteforDiseaseModeling/laser.git/contents/. Retrying in 16.7 seconds (attempt 5/5)...
+```
+- Think I need more explanation. Meikang says she got some version of this working for someone.
+
+
+At this point in time, it seems to has occurred to a few people that kickstarting your own GitHub repo into an MCP Server is going to be a Thing People Want To Do, so it would be useful to provide a super-simple turnkey solution for it. There are two technologies I found claiming to do just that...
+
+[gitmcp](https://gitmcp.io)
+- [This video](https://www.youtube.com/watch?v=YZ2f8Vzkxxw) from 2 months ago claims this tool totally works.
+- Quick experiment using the click-and-go website produced a basically useless tool.
+- Proof: https://gitmcp.io/InstituteforDiseaseModeling/laser.git/chat
+
+**Context7**
+- There might be something from [Context7](https://www.youtube.com/watch?v=G7gK8H6u7Rs) which does something similar.
+- Context 7: The web app to let you create an MCP server of some kind from gh repo seemed to "work": https://context7.com/institutefordiseasemodeling/laser. Now need to test integrate it with an MCP client.
 
 
 ## Personal Observations
