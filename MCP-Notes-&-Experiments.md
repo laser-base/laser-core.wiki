@@ -101,3 +101,6 @@ No can do - disallowed by organization management.
 
 Open image in a new tab for details.
 
+## Foundation Documentation
+
+On this day I learned that we have internal docs about this whole topic: https://gatesfoundation.atlassian.net/wiki/spaces/SRE/pages/4076306456/A+Builder+s+Guide+to+MCP+Servers. I have requested access.
