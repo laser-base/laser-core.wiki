@@ -122,5 +122,5 @@ Yesterday afternoon I managed to get a functioning MCP Server which mimics JENNE
 - I used my own personal OPENAI_API_KEY. Didn't see any other options.
 - Running my mcp test client against the Render-hosted LASER MCP Server was successful. Yay.
 - Not being a big IDE guy, I asked a colleague to point his AI-enabled IDE to the server. See notes above.
-- I need to move this code into a private git repo.
+- github repo: https://github.com/InstituteforDiseaseModeling/laser-mcp
 - Prototype endpoint is here: https://laser-mcp.onrender.com/mcp
