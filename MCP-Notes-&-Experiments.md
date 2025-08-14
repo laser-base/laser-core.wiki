@@ -104,3 +104,21 @@ Open image in a new tab for details.
 ## Foundation Documentation
 
 On this day I learned that we have internal docs about this whole topic: https://gatesfoundation.atlassian.net/wiki/spaces/SRE/pages/4076306456/A+Builder+s+Guide+to+MCP+Servers. I have requested access.
+
+## A Long-Awaited Success Story
+
+**tl;dr** I was able to build a seemingly useful LASER MCP Server.
+
+Yesterday afternoon I managed to get a functioning MCP Server which mimics JENNER into a working prototype phase.
+- It's built around FastMCP.
+- FastMCP is crap software and profoundly frustrating to get working. GPT is nearly useless for this.
+- I ended up downloading the FastMCP documentation text file and creating a Custom GPT based on that file. This finally enabled me to create a working server with a couple of routes.
+- I then combined FastMCP/FastAPI with langchain to create a RAG server that was MCP compliant.
+- I then ran this locally and tested with curl. This never worked. You should always be able to test a server with curl but eventually GPT  4o concluded with me that FastMCP was simply buggy -- related to claiming I wasn't sending session IDs when I was.
+- I then resorted to a FastMCP Client as a minimal test client instead of curl and fortunately this worked. Yay.
+- I added a search route and a generate_code route. The former is for answering human-ish questions and the latter for generating large blocks or scripts of working LASER code.
+- I then dockerized my service and eventually got that working. I pushed my docker image to docker.io (should use Artifactory).
+- I then hosted this on my own personal free Render account.
+- I used my own personal OPENAI_API_KEY. Didn't see any other options.
+- Running my map test client against the Render-hosted LASER MCP Server was successful. Yay.
+- Not being a big IDE guy, I asked a colleague to point his AI-enabled IDE to the server. See notes above.
