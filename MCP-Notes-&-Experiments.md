@@ -98,3 +98,6 @@ To that point, [here's an article](https://github.blog/ai-and-ml/generative-ai/a
 No can do - disallowed by organization management.
 
 <img width="960" height="540" alt="Screenshot 2025-08-14 at 10 28 38 AM markup" src="https://github.com/user-attachments/assets/f48e4632-7868-4954-9ae3-cb78e9feba45" />
+
+Open image in a new tab for details.
+
