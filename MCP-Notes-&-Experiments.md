@@ -92,3 +92,9 @@ It seems like MCP Servers can be propped up in 3 ways. (Well, all servers can be
 - **Third Party Hosted**: The org who built the MCP server can actually host it and users can just point to that. This is what I assumed was the norm, but apparently it's not. At least not yet.
 
 To that point, [here's an article](https://github.blog/ai-and-ml/generative-ai/a-practical-guide-on-how-to-use-the-github-mcp-server/) (and video?) about how GitHub is moving away from "just run this MCP server as a local docker daemon" to "just point to our hosted endpoint": 
+
+## Enabling MCP Servers with Copilot in VSCode (clorton)
+
+No can do - disallowed by organization management.
+
+<img width="2672" height="1527" alt="Screenshot 2025-08-14 at 10 28 38 AM markup" src="https://github.com/user-attachments/assets/f48e4632-7868-4954-9ae3-cb78e9feba45" />
