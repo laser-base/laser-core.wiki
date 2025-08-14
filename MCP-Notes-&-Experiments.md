@@ -120,5 +120,6 @@ Yesterday afternoon I managed to get a functioning MCP Server which mimics JENNE
 - I then dockerized my service and eventually got that working. I pushed my docker image to docker.io (should use Artifactory).
 - I then hosted this on my own personal free Render account.
 - I used my own personal OPENAI_API_KEY. Didn't see any other options.
-- Running my map test client against the Render-hosted LASER MCP Server was successful. Yay.
+- Running my mcp test client against the Render-hosted LASER MCP Server was successful. Yay.
 - Not being a big IDE guy, I asked a colleague to point his AI-enabled IDE to the server. See notes above.
+- I need to move this code into a private git repo.
