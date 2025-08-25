@@ -8,7 +8,7 @@ Also called:
 
 - init
 
-`mkdocs new laserdisc`
+`mkdocs new laserdocs`
 
 This step is likely unnecessary if you already know what files are folders are the minimum viable system for mkdocs.
 
