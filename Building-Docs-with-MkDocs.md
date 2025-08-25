@@ -91,5 +91,15 @@ This now gave us a docker image which served as a complete runtime environment t
 docker run --rm -v "$PWD:/docs" mkdocs-pdf build
 ```
 
+- Observe Result
+
+```
+./site/site/documentation.pdf
+```
+
 ## GitHub
 The above files will be moved to this website (GitHub) soon and links will be added.
+
+## Notes
+
+Obviously the above can be tidied up but as a technology demonstrator, everything important is there.
