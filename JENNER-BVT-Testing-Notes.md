@@ -37,6 +37,19 @@ Age array:
 2. **Prompt 2:**
    *"Add a vector property called `position` with length 2 to a `LaserFrame` of capacity 20. Populate 3 agents and set each agent's position manually, then print the property."*
 
+**Sample Result 2**
+```
+python3 jenner_bvt2.py
+Position array (2D):
+[[1. 3. 5.]
+ [2. 4. 6.]]
+
+Position array (agent-wise rows):
+[[1. 2.]
+ [3. 4.]
+ [5. 6.]]
+```
+
 3. **Prompt 3:**
    *"Write a function that adds 100 agents to a `LaserFrame` with a scalar `state` property, sets the state of all agents to 1, and verifies that all entries are equal to 1."*
 
