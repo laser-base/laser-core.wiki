@@ -98,6 +98,22 @@ Key Features:
 - Ensures compatibility with later use in mortality models
 - Keeps age dynamic (instead of static scalar)
 
+**Sample Result 5**
+```
+python3 jenner_bvt5_dob.py
+First 10 agents:
+  Agent 0: age=1436 days, date_of_birth=-1436
+  Agent 1: age=25241 days, date_of_birth=-25241
+  Agent 2: age=5825 days, date_of_birth=-5825
+  Agent 3: age=9828 days, date_of_birth=-9828
+  Agent 4: age=12434 days, date_of_birth=-12434
+  Agent 5: age=21007 days, date_of_birth=-21007
+  Agent 6: age=15258 days, date_of_birth=-15258
+  Agent 7: age=12134 days, date_of_birth=-12134
+  Agent 8: age=24851 days, date_of_birth=-24851
+  Agent 9: age=25432 days, date_of_birth=-25432
+```
+
 6. **Prompt 6: Predict date_of_death with KaplanMeierEstimator**
 
 *Using KaplanMeierEstimator, predict date_of_death for all agents based on their age in days, and store it as a property in the LaserFrame.*
