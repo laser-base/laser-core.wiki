@@ -326,3 +326,7 @@ TBD
 ```
 
 ---
+
+## Conclusion and Way Ahead
+
+We see above that we can enumerate prompts which return code which can be run and produces outputs which can be measured against a reference output. The next step is to host the JENNER-MCP service at some known endpoint and run these tests automatically. It's possible that some outputs may need to be compared to the reference within some statistical bound.
