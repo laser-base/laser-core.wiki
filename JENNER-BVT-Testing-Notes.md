@@ -142,7 +142,7 @@ First 10 agents:
 ```
 ---
 
-### ✅ **Level 4: Components + Model Class Integration**
+### ✅ **Level 3: Components + Model Class Integration**
 
 7. **Prompt 7:**
     *"Define a `Model` class with a `LaserFrame`, add `infection_state` and a component that randomly infects 1% of agents at each step. Run 10 steps and count infections per step."*
@@ -238,7 +238,7 @@ Timestep |   S     I     R
 ```
 ---
 
-### ✅ **Level 5: Squashing, Snapshots, and Migration**
+### ✅ **Level 4: Squashing, Snapshots, and Migration**
 
 11. **Prompt 11:**
     *"Write a component that sets agents with `status = 2` as recovereds and squashes them from the `LaserFrame`. Print the reduced agent count."*
@@ -275,7 +275,7 @@ After migration:
 
 ---
 
-### ✅ **Level 6: Full Micro-Model**
+### ✅ **Level 5: Full Micro-Model**
 
 14. **Prompt 14: Spatial**
 
