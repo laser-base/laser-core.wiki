@@ -123,28 +123,84 @@ Key Features:
 - Introduces date_of_death
 - Sets up agents for mortality-aware step functions in Level 3
 
+** Sample Result 6**
+
+```
+python3 jenner_bvt5_dob.py
+First 10 agents:
+  Agent 0: age=1436 days, date_of_birth=-1436
+  Agent 1: age=25241 days, date_of_birth=-25241
+  Agent 2: age=5825 days, date_of_birth=-5825
+  Agent 3: age=9828 days, date_of_birth=-9828
+  Agent 4: age=12434 days, date_of_birth=-12434
+  Agent 5: age=21007 days, date_of_birth=-21007
+  Agent 6: age=15258 days, date_of_birth=-15258
+  Agent 7: age=12134 days, date_of_birth=-12134
+  Agent 8: age=24851 days, date_of_birth=-24851
+  Agent 9: age=25432 days, date_of_birth=-25432
+```
 ---
 
 ### ✅ **Level 3: Demographic Utilities (ALTERNATE)**
 
-7. **Prompt 7:**
+**Prompt 4b:**
    *"Use the `AliasedDistribution` class to sample 1,000 agents from a mock population pyramid and assign their `age` in days."*
 
-8. **Prompt 8:**
+**Prompt 5b:**
    *"Use the `KaplanMeierEstimator` to predict date of death for 100 newborn agents. Show the predicted dates."*
 
-9. **Prompt 9:**
+**Prompt 6b:**
    *"Create a population with `date_of_birth` and `date_of_death`, using `KaplanMeierEstimator` to fill both. Print the lifespan (in days) for the first 10 agents."*
 
 ---
 
 ### ✅ **Level 4: Components + Model Class Integration**
 
-10. **Prompt 10:**
+7. **Prompt 7:**
     *"Define a `Model` class with a `LaserFrame`, add `infection_state` and a component that randomly infects 1% of agents at each step. Run 10 steps and count infections per step."*
 
-11. **Prompt 11:**
+**Sample Output 7**
+```
+python3 jenner_bvt7.py
+Step 1: infected = 10
+Step 2: infected = 20
+Step 3: infected = 30
+Step 4: infected = 40
+Step 5: infected = 50
+Step 6: infected = 60
+Step 7: infected = 70
+Step 8: infected = 80
+Step 9: infected = 90
+Step 10: infected = 100
+```
+
+8. **Prompt 8:**
     *"Create a LASER model that includes a component for aging (increments `age` each day), and a component that kills agents when their `age` exceeds a lifespan threshold."*
+
+**Sample Result 8**
+```
+Step 1: alive = 100
+Step 2: alive = 100
+<snip!>
+Step 16: alive = 100
+Step 17: alive = 100
+Step 18: alive = 100
+Step 19: alive = 100
+Step 20: alive = 100
+Step 21: alive = 99
+Step 22: alive = 98
+Step 23: alive = 96
+Step 24: alive = 95
+<snip!>
+Step 74: alive = 16
+Step 75: alive = 15
+Step 76: alive = 10
+Step 77: alive = 8
+Step 78: alive = 4
+Step 79: alive = 2
+Step 80: alive = 0
+
+```
 
 ---
 
