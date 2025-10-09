@@ -66,20 +66,39 @@ After step 5: age = [5 5 5 5 5]
 
 ---
 
-### ✅ **Level 2: Adding Components and Step Logic**
+### ✅ **Level 2: Demographic Utilities**
 
-4. **Prompt 4:**
-   *"Create a simple `TimerComponent` that adds a `countdown` property to the population and decrements it each timestep. Show 5 steps of the simulation."*
+4. **Prompt 4: Sample Initial Ages from Population Pyramid**
 
-5. **Prompt 5:**
-   *"Write a component that randomly assigns an `infected` flag to 10% of a 100-agent population using the `prng()` function from `laser_core.random`."*
+“Use AliasedDistribution and load_pyramid_csv() to assign realistic ages (in days) to a new population of 1,000 agents using LASER’s bundled US 2023 pyramid.”
+Key Features:
+Tests load_pyramid_csv()
+Exercises AliasedDistribution.sample()
+Converts age bins to age-in-days
+Stores in scalar age property
 
-6. **Prompt 6:**
-   *"Create a simulation that adds `infection_state` and `recovery_timer` properties, and runs a `RecoveryComponent` that transitions agents from infected (1) to recovered (2) when the timer hits 0."*
+5. **Prompt 5: Set date_of_birth Based on Sampled Age**
+
+“Convert sampled agent ages into date_of_birth (i.e. -age_in_days) and add date_of_birth as a scalar property in a LaserFrame. Show the first 10 values.”
+
+Key Features:
+- Reinforces LASER's design: “born in the past”
+- Introduces date_of_birth as a required field for demographic realism
+- Ensures compatibility with later use in mortality models
+- Keeps age dynamic (instead of static scalar)
+
+6. **Prompt 6: Predict date_of_death with KaplanMeierEstimator**
+
+“Using KaplanMeierEstimator, predict date_of_death for all agents based on their age in days, and store it as a property in the LaserFrame.”
+
+Key Features:
+- Uses create_cumulative_deaths() helper or synthetic data
+- Introduces date_of_death
+- Sets up agents for mortality-aware step functions in Level 3
 
 ---
 
-### ✅ **Level 3: Demographic Utilities**
+### ✅ **Level 3: Demographic Utilities (ALTERNATE)**
 
 7. **Prompt 7:**
    *"Use the `AliasedDistribution` class to sample 1,000 agents from a mock population pyramid and assign their `age` in days."*
