@@ -78,6 +78,16 @@ Key Features:
 - Converts age bins to age-in-days
 - Stores in scalar age property
 
+**Sample Result 4**
+```
+python3 jenner_bvt4_realisticages.py
+First 10 sampled agent ages (in days):
+[ 3457  4743  1204 18044 27217   889 26394 26076  3436  1024]
+
+Converted to years:
+[ 9 12  3 49 74  2 72 71  9  2]
+```
+
 5. **Prompt 5: Set date_of_birth Based on Sampled Age**
 
 *Convert sampled agent ages into date_of_birth (i.e. -age_in_days) and add date_of_birth as a scalar property in a LaserFrame. Show the first 10 values.*
