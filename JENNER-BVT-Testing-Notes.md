@@ -289,9 +289,52 @@ After migration:
 
 ### ✅ **Level 6: Full Micro-Model**
 
-14. **Prompt 14:**
+14. **Prompt 14: Spatial**
+
+    *"Build a spatial SIR disease model on a 1-D ring of patches, e.g., 10 patches where the ends are connected (patch 0 neighbors patch 1 and patch 9).
+Population: Distribute populations heterogeneously across patches (e.g., patches 0–2 and 7–9 are high-density, others are sparse).
+Seeding: Infect a small fraction of agents in one high-density patch (e.g., patch 0).
+Migration: Implement agent migration between adjacent patches, with ring wraparound. Use a fixed per-tick migration probability.
+Transmission: Model SIR infection dynamics within each patch. Transmission depends on local susceptible and infectious fractions.
+Objective: Show that the infection spreads to distant patches via agent migration, not external seeding. The contagion should eventually appear in patches not directly connected to the seed."*
+
+**Sample Result 14:**
+```
+Step 1
+  Patch 0: S=1226 I=11 R=0
+  Patch 1: S=1248 I=2 R=0
+  Patch 2: S=1243 I=0 R=0
+  Patch 3: S=644 I=0 R=0
+  Patch 4: S=625 I=0 R=0
+  Patch 5: S=632 I=0 R=0
+  Patch 6: S=624 I=0 R=0
+  Patch 7: S=1220 I=0 R=0
+  Patch 8: S=1261 I=0 R=0
+  Patch 9: S=1263 I=1 R=0
+----------------------------------------
+<snip!>
+Step 50
+  Patch 0: S=508 I=213 R=486
+  Patch 1: S=507 I=194 R=389
+  Patch 2: S=534 I=243 R=252
+  Patch 3: S=681 I=136 R=113
+  Patch 4: S=649 I=65 R=27
+  Patch 5: S=715 I=11 R=17
+  Patch 6: S=786 I=59 R=36
+  Patch 7: S=713 I=173 R=125
+  Patch 8: S=630 I=242 R=329
+  Patch 9: S=528 I=198 R=441
+```
+(This prompt produced 150 lines of perfectly working LASER spatial SIR code, with above output.)
+
+15. **Prompt 15: All The Things**
+
     *"Build a minimal SIR model using `LaserFrame`, `PropertySet`, and 3 components: `SeedInfection`, `Transmission`, and `Recovery`. Run it over 30 timesteps and print S, I, R counts per day."*
 
----
+**Sample Result 15:**
 
-Would you like me to generate runnable code for one of these now, or output all of them as real test scripts in a single module?
+```
+TBD
+```
+
+---
