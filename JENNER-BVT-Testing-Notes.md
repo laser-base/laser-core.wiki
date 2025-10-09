@@ -205,7 +205,7 @@ Step 80: alive = 0
 9. **Prompt 9:**
     *"Create a LASER model that which has 2 components that interact with each other. Maybe a timer which counts down and changes state when the counter reaches 0."*
 
-**Sample Result 8**
+**Sample Result 9:**
 ```
 Step 1: infected = 20, recovered = 0
 Step 2: infected = 20, recovered = 0
@@ -218,30 +218,53 @@ Step 8: infected = 0, recovered = 20
 ```
 ---
 
+10. **Prompt 10:**
+
+   *"Create a LASER model that includes a LaserFrame for storing time-series results (per timestep). Add a reporting component that counts the number of agents in each infection state — Susceptible (0), Infected (1), and Recovered (2) — and records their fractions in a results frame. Run the model for 20 timesteps and print the values stored in the result frame at the end."*
+
+```
+python3 jenner_bvt10.py
+Timestep |   S     I     R
+       1 | 0.990 0.010 0.000
+       2 | 0.980 0.020 0.000
+       3 | 0.970 0.030 0.000
+       4 | 0.960 0.040 0.000
+       5 | 0.950 0.050 0.000
+       6 | 0.940 0.060 0.000
+       7 | 0.930 0.070 0.000
+       8 | 0.920 0.080 0.000
+       9 | 0.910 0.090 0.000
+      10 | 0.900 0.100 0.000
+      11 | 0.890 0.110 0.000
+      12 | 0.880 0.120 0.000
+      13 | 0.870 0.130 0.000
+      14 | 0.860 0.140 0.000
+      15 | 0.850 0.150 0.000
+      16 | 0.840 0.160 0.000
+      17 | 0.830 0.170 0.000
+      18 | 0.820 0.180 0.000
+      19 | 0.810 0.190 0.000
+      20 | 0.800 0.200 0.000
+```
+---
+
 ### ✅ **Level 5: Squashing, Snapshots, and Migration**
 
-10. **Prompt 10:**
+11. **Prompt 11:**
     *"Write a component that sets agents with `status = 2` as recovereds and squashes them from the `LaserFrame`. Print the reduced agent count."*
 
-11. **Prompt 11:**
+12. **Prompt 12:**
     *"Demonstrate saving a population snapshot to HDF5 using `save_snapshot()` and reloading it with `load_snapshot()`. Show that data matches before and after."*
 
-12. **Prompt 12:**
+13. **Prompt 13:**
     *"Create a migration matrix using `laser_core.migration.gravity()` with 3 nodes and use it to simulate movement of agents between nodes. Print before/after node distributions."*
 
 ---
 
 ### ✅ **Level 6: Full Micro-Model**
 
-13. **Prompt 13:**
+14. **Prompt 14:**
     *"Build a minimal SIR model using `LaserFrame`, `PropertySet`, and 3 components: `SeedInfection`, `Transmission`, and `Recovery`. Run it over 30 timesteps and print S, I, R counts per day."*
-
----
-
-## 🔁 Reuse Strategy
-
-* You can reuse `LaserFrame`, `PropertySet`, and component logic templates across most prompts.
-* Useful for **CI test suites**, **tutorials**, or **demo notebooks**.
 
 ---
 
