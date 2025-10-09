@@ -70,16 +70,17 @@ After step 5: age = [5 5 5 5 5]
 
 4. **Prompt 4: Sample Initial Ages from Population Pyramid**
 
-“Use AliasedDistribution and load_pyramid_csv() to assign realistic ages (in days) to a new population of 1,000 agents using LASER’s bundled US 2023 pyramid.”
+*Use AliasedDistribution and load_pyramid_csv() to assign realistic ages (in days) to a new population of 1,000 agents using LASER’s bundled US 2023 pyramid.*
+
 Key Features:
-Tests load_pyramid_csv()
-Exercises AliasedDistribution.sample()
-Converts age bins to age-in-days
-Stores in scalar age property
+- Tests load_pyramid_csv()
+- Exercises AliasedDistribution.sample()
+- Converts age bins to age-in-days
+- Stores in scalar age property
 
 5. **Prompt 5: Set date_of_birth Based on Sampled Age**
 
-“Convert sampled agent ages into date_of_birth (i.e. -age_in_days) and add date_of_birth as a scalar property in a LaserFrame. Show the first 10 values.”
+*Convert sampled agent ages into date_of_birth (i.e. -age_in_days) and add date_of_birth as a scalar property in a LaserFrame. Show the first 10 values.*
 
 Key Features:
 - Reinforces LASER's design: “born in the past”
@@ -89,7 +90,7 @@ Key Features:
 
 6. **Prompt 6: Predict date_of_death with KaplanMeierEstimator**
 
-“Using KaplanMeierEstimator, predict date_of_death for all agents based on their age in days, and store it as a property in the LaserFrame.”
+*Using KaplanMeierEstimator, predict date_of_death for all agents based on their age in days, and store it as a property in the LaserFrame.*
 
 Key Features:
 - Uses create_cumulative_deaths() helper or synthetic data
