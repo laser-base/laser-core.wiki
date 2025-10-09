@@ -9,6 +9,7 @@ For our set of test prompts, we want to:
 - Capture the output from running the code.
 - Compare the output of the code to an expected result.
 - Report pass/fail.
+- Note that we do not here propose testing the code by inspection, just by running and inspecting the output.
 
 We want these prompts/tests to go from something very simple to become progressively more demanding.
 
@@ -141,25 +142,12 @@ First 10 agents:
 ```
 ---
 
-### ✅ **Level 3: Demographic Utilities (ALTERNATE)**
-
-**Prompt 4b:**
-   *"Use the `AliasedDistribution` class to sample 1,000 agents from a mock population pyramid and assign their `age` in days."*
-
-**Prompt 5b:**
-   *"Use the `KaplanMeierEstimator` to predict date of death for 100 newborn agents. Show the predicted dates."*
-
-**Prompt 6b:**
-   *"Create a population with `date_of_birth` and `date_of_death`, using `KaplanMeierEstimator` to fill both. Print the lifespan (in days) for the first 10 agents."*
-
----
-
 ### ✅ **Level 4: Components + Model Class Integration**
 
 7. **Prompt 7:**
     *"Define a `Model` class with a `LaserFrame`, add `infection_state` and a component that randomly infects 1% of agents at each step. Run 10 steps and count infections per step."*
 
-**Sample Output 7**
+**Sample Result 7**
 ```
 python3 jenner_bvt7.py
 Step 1: infected = 10
