@@ -222,6 +222,8 @@ Step 8: infected = 0, recovered = 20
 
    *"Create a LASER model that includes a LaserFrame for storing time-series results (per timestep). Add a reporting component that counts the number of agents in each infection state — Susceptible (0), Infected (1), and Recovered (2) — and records their fractions in a results frame. Run the model for 20 timesteps and print the values stored in the result frame at the end."*
 
+**Sample Result 10:**
+
 ```
 python3 jenner_bvt10.py
 Timestep |   S     I     R
@@ -253,11 +255,35 @@ Timestep |   S     I     R
 11. **Prompt 11:**
     *"Write a component that sets agents with `status = 2` as recovereds and squashes them from the `LaserFrame`. Print the reduced agent count."*
 
+**Sample Results 11:**
+```
+python3 jenner_bvt_squash.py
+Before squashing: count = 100
+After squashing: count = 70
+```
+
 12. **Prompt 12:**
     *"Demonstrate saving a population snapshot to HDF5 using `save_snapshot()` and reloading it with `load_snapshot()`. Show that data matches before and after."*
 
+**TBD**
+
 13. **Prompt 13:**
     *"Create a migration matrix using `laser_core.migration.gravity()` with 3 nodes and use it to simulate movement of agents between nodes. Print before/after node distributions."*
+
+**Sample Result 13:** (Might not be correct)
+
+```
+python3 jenner_bvt_migration.py
+Before migration:
+  Node 0: 100 agents
+  Node 1: 100 agents
+  Node 2: 100 agents
+
+After migration:
+  Node 0: 153 agents
+  Node 1: 147 agents
+  Node 2: 0 agents
+```
 
 ---
 
