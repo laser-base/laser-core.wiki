@@ -53,6 +53,17 @@ Position array (agent-wise rows):
 3. **Prompt 3:**
    *"Write a function that adds 100 agents to a `LaserFrame` with a scalar `state` property, sets the state of all agents to 1, and verifies that all entries are equal to 1."*
 
+**Sample Result 3**
+
+```
+python3 jenner_bvt3.py
+After step 1: age = [1 1 1 1 1]
+After step 2: age = [2 2 2 2 2]
+After step 3: age = [3 3 3 3 3]
+After step 4: age = [4 4 4 4 4]
+After step 5: age = [5 5 5 5 5]
+```
+
 ---
 
 ### ✅ **Level 2: Adding Components and Step Logic**
