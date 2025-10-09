@@ -14,4 +14,95 @@ We want these prompts/tests to go from something very simple to become progressi
 
 ## Prompts
 
-...
+Here’s a curated set of **15 progressively complex prompt ideas** you could use to test and reuse `laser-core` features. Each prompt is designed to return **runnable Python code** that **imports and invokes at least one function or class** from `laser-core`. This suite gradually introduces core concepts, starting with minimal `LaserFrame` usage and building toward demographic modeling, components, squashing, and migration.
+
+---
+
+## 🧪 LASER Test Prompt Suite (1–15)
+
+---
+
+### ✅ **Level 1: Basics of LaserFrame**
+
+1. **Prompt 1:**
+   *"Create a minimal example that initializes a `LaserFrame` with a capacity of 10 and adds a scalar property named `age`, then populates it with 5 agents and prints the age array."*
+
+**Sample Result 1**
+```
+python3 jenner_bvt1.py
+Age array:
+[25 30 18 45 60]
+```
+
+2. **Prompt 2:**
+   *"Add a vector property called `position` with length 2 to a `LaserFrame` of capacity 20. Populate 3 agents and set each agent's position manually, then print the property."*
+
+3. **Prompt 3:**
+   *"Write a function that adds 100 agents to a `LaserFrame` with a scalar `state` property, sets the state of all agents to 1, and verifies that all entries are equal to 1."*
+
+---
+
+### ✅ **Level 2: Adding Components and Step Logic**
+
+4. **Prompt 4:**
+   *"Create a simple `TimerComponent` that adds a `countdown` property to the population and decrements it each timestep. Show 5 steps of the simulation."*
+
+5. **Prompt 5:**
+   *"Write a component that randomly assigns an `infected` flag to 10% of a 100-agent population using the `prng()` function from `laser_core.random`."*
+
+6. **Prompt 6:**
+   *"Create a simulation that adds `infection_state` and `recovery_timer` properties, and runs a `RecoveryComponent` that transitions agents from infected (1) to recovered (2) when the timer hits 0."*
+
+---
+
+### ✅ **Level 3: Demographic Utilities**
+
+7. **Prompt 7:**
+   *"Use the `AliasedDistribution` class to sample 1,000 agents from a mock population pyramid and assign their `age` in days."*
+
+8. **Prompt 8:**
+   *"Use the `KaplanMeierEstimator` to predict date of death for 100 newborn agents. Show the predicted dates."*
+
+9. **Prompt 9:**
+   *"Create a population with `date_of_birth` and `date_of_death`, using `KaplanMeierEstimator` to fill both. Print the lifespan (in days) for the first 10 agents."*
+
+---
+
+### ✅ **Level 4: Components + Model Class Integration**
+
+10. **Prompt 10:**
+    *"Define a `Model` class with a `LaserFrame`, add `infection_state` and a component that randomly infects 1% of agents at each step. Run 10 steps and count infections per step."*
+
+11. **Prompt 11:**
+    *"Create a LASER model that includes a component for aging (increments `age` each day), and a component that kills agents when their `age` exceeds a lifespan threshold."*
+
+---
+
+### ✅ **Level 5: Squashing, Snapshots, and Migration**
+
+12. **Prompt 12:**
+    *"Write a component that sets agents with `status = 2` as recovereds and squashes them from the `LaserFrame`. Print the reduced agent count."*
+
+13. **Prompt 13:**
+    *"Demonstrate saving a population snapshot to HDF5 using `save_snapshot()` and reloading it with `load_snapshot()`. Show that data matches before and after."*
+
+14. **Prompt 14:**
+    *"Create a migration matrix using `laser_core.migration.gravity()` with 3 nodes and use it to simulate movement of agents between nodes. Print before/after node distributions."*
+
+---
+
+### ✅ **Level 6: Full Micro-Model**
+
+15. **Prompt 15:**
+    *"Build a minimal SIR model using `LaserFrame`, `PropertySet`, and 3 components: `SeedInfection`, `Transmission`, and `Recovery`. Run it over 30 timesteps and print S, I, R counts per day."*
+
+---
+
+## 🔁 Reuse Strategy
+
+* You can reuse `LaserFrame`, `PropertySet`, and component logic templates across most prompts.
+* Useful for **CI test suites**, **tutorials**, or **demo notebooks**.
+
+---
+
+Would you like me to generate runnable code for one of these now, or output all of them as real test scripts in a single module?
