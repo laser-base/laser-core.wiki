@@ -202,24 +202,38 @@ Step 80: alive = 0
 
 ```
 
+9. **Prompt 9:**
+    *"Create a LASER model that which has 2 components that interact with each other. Maybe a timer which counts down and changes state when the counter reaches 0."*
+
+**Sample Result 8**
+```
+Step 1: infected = 20, recovered = 0
+Step 2: infected = 20, recovered = 0
+Step 3: infected = 20, recovered = 0
+Step 4: infected = 16, recovered = 4
+Step 5: infected = 14, recovered = 6
+Step 6: infected = 9, recovered = 11
+Step 7: infected = 6, recovered = 14
+Step 8: infected = 0, recovered = 20
+```
 ---
 
 ### ✅ **Level 5: Squashing, Snapshots, and Migration**
 
-12. **Prompt 12:**
+10. **Prompt 10:**
     *"Write a component that sets agents with `status = 2` as recovereds and squashes them from the `LaserFrame`. Print the reduced agent count."*
 
-13. **Prompt 13:**
+11. **Prompt 11:**
     *"Demonstrate saving a population snapshot to HDF5 using `save_snapshot()` and reloading it with `load_snapshot()`. Show that data matches before and after."*
 
-14. **Prompt 14:**
+12. **Prompt 12:**
     *"Create a migration matrix using `laser_core.migration.gravity()` with 3 nodes and use it to simulate movement of agents between nodes. Print before/after node distributions."*
 
 ---
 
 ### ✅ **Level 6: Full Micro-Model**
 
-15. **Prompt 15:**
+13. **Prompt 13:**
     *"Build a minimal SIR model using `LaserFrame`, `PropertySet`, and 3 components: `SeedInfection`, `Transmission`, and `Recovery`. Run it over 30 timesteps and print S, I, R counts per day."*
 
 ---
