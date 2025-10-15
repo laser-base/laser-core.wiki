@@ -124,7 +124,7 @@ Key Features:
 - Introduces date_of_death
 - Sets up agents for mortality-aware step functions in Level 3
 
-** Sample Result 6**
+**Sample Result 6**
 
 ```
 python3 jenner_bvt5_dob.py
